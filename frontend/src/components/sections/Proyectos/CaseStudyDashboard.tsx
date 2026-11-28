@@ -8,7 +8,7 @@ import {
   Settings02Icon,
   Clock01Icon,
   Coins01Icon,
-} from 'hugeicons-react';
+} from '@/components/ui/Icon';
 
 export function CaseStudyDashboard({ study }: { study: CaseStudy }) {
   // Extract main results for the bottom cards
@@ -126,7 +126,7 @@ export function CaseStudyDashboard({ study }: { study: CaseStudy }) {
 
       {/* ROI Metrics - Editorial Naked Style */}
       <div className="border-y border-white/10 py-[clamp(2rem,5vw,4rem)]">
-        <h3 className="text-[clamp(1rem,1.5vw,1.25rem)] font-mono text-zinc-500 mb-[clamp(2rem,4vw,3rem)] uppercase tracking-widest">
+        <h3 className="text-[clamp(1rem,1.5vw,1.25rem)] font-mono text-zinc-400 mb-[clamp(2rem,4vw,3rem)] uppercase tracking-widest">
           Impacto y Resultados
         </h3>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-[clamp(2rem,4vw,3rem)]">
@@ -169,7 +169,7 @@ export function CaseStudyDashboard({ study }: { study: CaseStudy }) {
                 <div key={i} className="relative z-10 flex flex-col items-center w-1/4">
                   <div className="w-[clamp(1.25rem,3.5vw,1.5rem)] h-[clamp(1.25rem,3.5vw,1.5rem)] bg-transparent border-[4px] border-brand rounded-full shadow-[0_0_20px_#00ff66] mb-[clamp(1rem,2.5vw,1.5rem)] transition-transform hover:scale-125"></div>
                   <div className="text-center px-1 md:px-4">
-                    <div className="text-[clamp(0.6rem,1.2vw,0.75rem)] text-zinc-500 font-mono mb-2 uppercase tracking-widest">
+                    <div className="text-[clamp(0.6rem,1.2vw,0.75rem)] text-zinc-400 font-mono mb-2 uppercase tracking-widest">
                       Fase {i + 1}
                     </div>
                     <div className="text-[clamp(0.75rem,1.5vw,1rem)] text-white font-bold leading-tight">

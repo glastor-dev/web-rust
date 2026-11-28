@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight } from '@/components/ui/Icon';
 import { Card } from '@/components/reutilizables/card';
 import { Button } from '@/components/reutilizables/button';
 

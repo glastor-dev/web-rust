@@ -3,12 +3,13 @@
 import { motion } from 'motion/react';
 import {
   ArrowRight01Icon,
-  ServerStack01Icon,
-  DatabaseLightningIcon,
-  RefreshIcon,
-  Message01Icon,
+  Check,
   CodeIcon,
-} from 'hugeicons-react';
+  DatabaseLightningIcon,
+  Message01Icon,
+  RefreshIcon,
+  ServerStack01Icon,
+} from '@/components/ui/Icon';
 import Link from 'next/link';
 
 type TechFilter = 'todos' | 'rust' | 'docker' | 'kubernetes' | 'postgresql';
@@ -164,7 +165,7 @@ export function RustServicesSection({ detailed = false }: { detailed?: boolean }
                 {detailed && (
                   <div className="space-y-6 mb-8">
                     <div>
-                      <h4 className="text-xs font-mono text-zinc-500 uppercase tracking-widest mb-3">
+                      <h4 className="text-xs font-mono text-zinc-400 uppercase tracking-widest mb-3">
                         Qué incluye:
                       </h4>
                       <ul className="space-y-2">
@@ -176,13 +177,14 @@ export function RustServicesSection({ detailed = false }: { detailed?: boolean }
                       </ul>
                     </div>
                     <div>
-                      <h4 className="text-xs font-mono text-zinc-500 uppercase tracking-widest mb-3">
+                      <h4 className="text-xs font-mono text-zinc-400 uppercase tracking-widest mb-3">
                         Resultados típicos:
                       </h4>
                       <ul className="space-y-2">
                         {service.results.map((result, i) => (
                           <li key={i} className="text-sm text-brand flex items-start">
-                            <span className="mr-2 mt-0.5 opacity-50">✓</span> {result}
+                            <Check className="w-3.5 h-3.5 mr-2 mt-0.5 opacity-60 shrink-0" />
+                            <span>{result}</span>
                           </li>
                         ))}
                       </ul>

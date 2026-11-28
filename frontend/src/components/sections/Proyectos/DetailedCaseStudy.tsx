@@ -1,8 +1,8 @@
 'use client';
 
+import { GithubIcon } from '@/components/ui/Icon';
 import type { CaseStudy } from '../../../lib/data/caseStudies';
-import { Building2, Calendar, Zap, ArrowUpRight, Package } from 'lucide-react';
-import { GithubIcon } from 'hugeicons-react';
+import { Building2, Calendar, Zap, ArrowUpRight, Package } from '@/components/ui/Icon';
 import { ArchitectureDiagram } from '../../ui/ArchitectureDiagram';
 import { CaseStudyDashboard } from './CaseStudyDashboard';
 import { CaseStudyTechnicalProof } from './CaseStudyTechnicalProof';
@@ -99,7 +99,7 @@ export function DetailedCaseStudy({ study }: DetailedCaseStudyProps) {
               )}
             </div>
 
-            <p className="text-sm text-zinc-500 font-mono bg-white/5 p-4 rounded-sm border border-white/5 leading-relaxed">
+            <p className="text-sm text-zinc-400 font-mono bg-white/5 p-4 rounded-sm border border-white/5 leading-relaxed">
               <strong className="block text-white mb-2">Tecnologías Clave:</strong>
               {study.technologies}
             </p>

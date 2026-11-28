@@ -5,7 +5,7 @@ import { motion } from 'motion/react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight01Icon } from 'hugeicons-react';
+import { ArrowRight01Icon } from '@/components/ui/Icon';
 
 import { ClientMarquee } from './ui/ClientMarquee';
 
@@ -40,7 +40,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero-section"
-      className="relative w-full min-h-screen flex items-center justify-center bg-transparent overflow-hidden"
+      className="relative w-full min-h-screen flex flex-col justify-between bg-transparent overflow-hidden"
     >
       {/* Subtle Background Layer / Filter */}
       <div
@@ -57,9 +57,9 @@ export default function HeroSection() {
       />
 
       {/* Hero Content (Two Columns Layout) */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 py-24 md:py-0 min-h-[85vh] grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pt-28 pb-12 lg:pt-24 lg:pb-12 flex-1 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         {/* Left Column: Text & CTA — painted immediately at opacity: 1 for sub-second LCP */}
-        <div className="text-left pt-32 pb-32 lg:pt-24 lg:pb-40">
+        <div className="text-left">
           <h1 className="text-fluid-display font-extrabold tracking-tight text-zinc-100 leading-[1.1]">
             {headlineParts.map((part, index) => (
               <span key={part} className="block">
@@ -187,7 +187,7 @@ export default function HeroSection() {
         </div>
 
         {/* Right Column: WebGL Interactive Orb or Static Logo */}
-        <div className="relative w-full h-[30vh] md:h-[50vh] lg:h-[80vh] flex items-center justify-center pb-10 md:pb-20 lg:pb-0">
+        <div className="relative w-full h-[320px] sm:h-[400px] lg:h-[620px] flex items-center justify-center">
           {/* Subtle Glow behind the Orb */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] bg-brand/10 blur-[100px] rounded-full transform-gpu pointer-events-none z-0" />
 
@@ -224,7 +224,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-0 w-full z-20">
+      <div className="relative w-full z-20 mt-auto">
         <ClientMarquee />
       </div>
     </section>

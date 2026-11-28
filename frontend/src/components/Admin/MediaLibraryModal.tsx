@@ -2,7 +2,13 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { XIcon, UploadCloudIcon, SearchIcon, ImageIcon, CheckCircle2Icon } from 'lucide-react';
+import {
+  XIcon,
+  UploadCloudIcon,
+  SearchIcon,
+  ImageIcon,
+  CheckCircle2Icon,
+} from '@/components/ui/Icon';
 
 interface MediaAsset {
   id: string;

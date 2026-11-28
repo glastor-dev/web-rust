@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Trash2Icon, LayersIcon } from 'lucide-react';
+import { Trash2Icon, LayersIcon } from '@/components/ui/Icon';
 
 export interface ProductOption {
   id: string;

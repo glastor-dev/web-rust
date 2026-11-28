@@ -43,7 +43,7 @@ export default function Proyectos() {
                   <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-brand" />
-                  <span className="text-[10px] font-mono text-zinc-500 ml-2">
+                  <span className="text-[10px] font-mono text-zinc-400 ml-2">
                     glastor-core v1.0.0
                   </span>
                 </div>
@@ -52,7 +52,7 @@ export default function Proyectos() {
                 </span>
               </div>
               <div className="font-mono text-xs text-zinc-300 space-y-2">
-                <p className="text-zinc-500">// Benchmarks en caliente</p>
+                <p className="text-zinc-400">// Benchmarks en caliente</p>
                 <p>
                   <span className="text-brand">$</span> hyper64::encode_simd(payload)
                 </p>
@@ -90,7 +90,7 @@ export default function Proyectos() {
             </Fragment>
           ))
         ) : (
-          <div className="py-24 text-center text-zinc-500 font-mono">
+          <div className="py-24 text-center text-zinc-400 font-mono">
             No se encontraron proyectos para esta categoría.
             <br />
             <button

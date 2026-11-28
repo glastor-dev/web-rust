@@ -12,7 +12,7 @@ import {
   SettingsIcon,
   TypeIcon,
   LayersIcon,
-} from 'lucide-react';
+} from '@/components/ui/Icon';
 import { RichTextEditor } from './RichTextEditor';
 import { MediaLibraryModal } from './MediaLibraryModal';
 import { VariantEngine, ProductOption, ProductVariant } from './VariantEngine';

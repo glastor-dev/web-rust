@@ -46,7 +46,7 @@ export function ProjectsFilterSection({
   }, []);
 
   return (
-    <section 
+    <section
       className={`py-6 border-b border-white/10 bg-[#050505]/95 backdrop-blur-sm sticky z-40 transition-all duration-300 ${
         hidden ? 'top-0' : 'top-14'
       }`}
@@ -66,14 +66,12 @@ export function ProjectsFilterSection({
                 }`}
               >
                 {category}
-                <span className="text-[10px] font-mono text-zinc-500 ml-2">
+                <span className="text-[10px] font-mono text-zinc-400 ml-2">
                   {counts[category] ?? 0}
                 </span>
               </button>
             ))}
           </div>
-
-
         </div>
       </div>
     </section>

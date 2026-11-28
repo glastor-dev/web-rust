@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { PlusIcon } from '@/components/ui/Icon';
 
 const stackData = [
   {
@@ -80,7 +81,7 @@ export default function PhilosophySection() {
                 >
                   <div className="flex items-center gap-6">
                     <span
-                      className={`text-sm md:text-lg font-mono tracking-widest transition-colors duration-300 ${isActive ? 'text-brand' : 'text-zinc-600 group-hover:text-brand/50'}`}
+                      className={`text-sm md:text-lg font-mono tracking-widest transition-colors duration-300 ${isActive ? 'text-brand' : 'text-zinc-400 group-hover:text-brand/50'}`}
                     >
                       {item.id}
                     </span>
@@ -94,21 +95,7 @@ export default function PhilosophySection() {
                   <div
                     className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-500 ${isActive ? 'border-brand text-brand rotate-45 bg-brand/10 shadow-[0_0_15px_rgba(0,255,102,0.2)]' : 'border-white/10 text-white/50 group-hover:border-brand/50 group-hover:text-brand/50'}`}
                   >
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M6 1V11M1 6H11"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    <PlusIcon className="w-4 h-4" />
                   </div>
                 </button>
 

@@ -1,8 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowUpIcon } from 'lucide-react';
+import { ArrowUpIcon } from '@/components/ui/Icon';
 
 export function FooterBottom() {
   const scrollToTop = () => {
@@ -11,68 +10,32 @@ export function FooterBottom() {
 
   return (
     <div className="flex flex-col lg:flex-row justify-between items-center gap-6 relative">
-      {/* Left: Copyright - Unified Responsive */}
+      {/* Left: Copyright & Legal Info */}
       <div className="text-zinc-400 font-mono tracking-widest flex flex-col gap-1 order-2 lg:order-1 text-[10px] sm:text-xs text-center lg:text-left">
         <span>© 2010-{new Date().getFullYear()} GLASTOR®. Todos los derechos reservados.</span>
         <span>Marca registrada ante el INPI (Reg. 4559568 y 4559567).</span>
-        <span>Los precios están expresados en moneda local e incluyen IVA.</span>
         <span>CUIT 23-25316566-9 | Resp. Inscripto | IB: Convenio Multilateral</span>
         <span className="text-zinc-400 mt-2">
           GLASTOR® Core & Enterprise Engineering | v.
           {process.env.NEXT_PUBLIC_APP_VERSION || '1.0.0'}
         </span>
         <span className="mt-2 text-brand font-bold uppercase tracking-widest">
-          Exclusivo B2B / Pagos por Transferencia.
+          Exclusivo B2B · Transferencia Bancaria (SEPA / SWIFT / ARS Oficial)
         </span>
       </div>
 
-      {/* Right: Social, Legal & Payments */}
+      {/* Right: Legal & Billing Badges */}
       <div className="flex flex-col items-center lg:items-end gap-3 order-1 lg:order-2 w-full lg:w-auto pr-0 lg:pr-16">
-        {/* Legal Links */}
         <div className="flex gap-4 text-[10px] md:text-xs font-mono tracking-widest">
           <Link href="/legales" className="text-zinc-400 hover:text-brand transition-colors">
             Portal Legal
           </Link>
         </div>
 
-        {/* Medios de Pago */}
-        <div className="flex flex-wrap justify-center lg:justify-end items-center gap-4 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
-          <Image
-            src="/icons/visa.svg"
-            alt="Visa"
-            width={40}
-            height={24}
-            className="h-6 object-contain"
-          />
-          <Image
-            src="/icons/mastercard.svg"
-            alt="Mastercard"
-            width={40}
-            height={24}
-            className="h-6 object-contain"
-          />
-          <Image
-            src="/icons/american-express.svg"
-            alt="American Express"
-            width={40}
-            height={24}
-            className="h-6 object-contain"
-          />
-          <div className="w-px h-5 bg-white/20 mx-1 hidden sm:block"></div>
-          <Image
-            src="/icons/bitcoin.svg"
-            alt="Bitcoin"
-            width={40}
-            height={24}
-            className="h-6 object-contain"
-          />
-          <Image
-            src="/icons/tether.svg"
-            alt="Tether"
-            width={40}
-            height={24}
-            className="h-6 object-contain"
-          />
+        <div className="flex flex-wrap justify-center lg:justify-end items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-zinc-400">
+          <span className="px-2.5 py-1 border border-white/10 bg-white/[0.02]">EUR / ARS B2B</span>
+          <span className="px-2.5 py-1 border border-white/10 bg-white/[0.02]">SEPA · SWIFT</span>
+          <span className="px-2.5 py-1 border border-white/10 bg-white/[0.02]">Factura A / E</span>
         </div>
       </div>
 

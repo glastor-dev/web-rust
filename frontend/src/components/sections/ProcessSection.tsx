@@ -190,7 +190,7 @@ function Card({ index, step, progress, range, targetScale, isLast }: CardProps) 
             <h3 className="text-3xl md:text-4xl font-extrabold text-white mb-4 leading-tight">
               {step.title}
             </h3>
-            <p className="text-zinc-500 font-mono text-xs uppercase tracking-widest">
+            <p className="text-zinc-400 font-mono text-xs uppercase tracking-widest">
               Duración estimada:
               <br />
               <span className="text-zinc-300">{step.duration}</span>
@@ -204,7 +204,7 @@ function Card({ index, step, progress, range, targetScale, isLast }: CardProps) 
             </p>
 
             <div className="mb-8">
-              <h4 className="text-xs font-mono text-zinc-500 uppercase tracking-widest mb-4">
+              <h4 className="text-xs font-mono text-zinc-400 uppercase tracking-widest mb-4">
                 Puntos Clave:
               </h4>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">

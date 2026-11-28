@@ -1,8 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
-import { GithubIcon } from 'hugeicons-react';
+import { ArrowUpRight, Check, GithubIcon, X } from '@/components/ui/Icon';
 import { AnimatedCounter } from '../ui/AnimatedCounter';
 import { RustCodeShowcase } from '../ui/RustCodeShowcase';
 
@@ -34,7 +33,7 @@ export function RustBenchmarksSection() {
           <div className="space-y-12 glass-panel p-6 md:p-10 border-editorial">
             {benchmarks.map((benchmark, bIdx) => (
               <div key={bIdx}>
-                <h3 className="text-xs font-mono text-zinc-500 uppercase tracking-widest mb-6 border-b border-white/5 pb-2">
+                <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-widest mb-6 border-b border-white/5 pb-2">
                   {benchmark.title}
                 </h3>
                 <div className="space-y-4">
@@ -128,19 +127,7 @@ export function RustBenchmarksSection() {
                 {advantages.map((adv, idx) => (
                   <li key={idx} className="flex items-start">
                     <div className="mt-1 bg-brand/20 p-1 rounded-full mr-4 shrink-0">
-                      <svg
-                        className="w-4 h-4 text-brand"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={3}
-                          d="M5 13l4 4L19 7"
-                        />
-                      </svg>
+                      <Check className="w-4 h-4 text-brand" />
                     </div>
                     <div>
                       <strong className="text-white block font-display tracking-wide">
@@ -160,19 +147,19 @@ export function RustBenchmarksSection() {
               </p>
               <ul className="space-y-3 font-mono text-xs text-zinc-300">
                 <li className="flex items-center">
-                  <span className="text-red-500 mr-3">✕</span> Sin null pointer exceptions
+                  <X className="w-3.5 h-3.5 text-red-500 mr-3" /> Sin null pointer exceptions
                 </li>
                 <li className="flex items-center">
-                  <span className="text-red-500 mr-3">✕</span> Sin data races en concurrencia
+                  <X className="w-3.5 h-3.5 text-red-500 mr-3" /> Sin data races en concurrencia
                 </li>
                 <li className="flex items-center">
-                  <span className="text-red-500 mr-3">✕</span> Sin memory leaks
+                  <X className="w-3.5 h-3.5 text-red-500 mr-3" /> Sin memory leaks
                 </li>
                 <li className="flex items-center">
-                  <span className="text-red-500 mr-3">✕</span> Sin buffer overflows
+                  <X className="w-3.5 h-3.5 text-red-500 mr-3" /> Sin buffer overflows
                 </li>
                 <li className="flex items-center">
-                  <span className="text-red-500 mr-3">✕</span> Sin undefined behavior
+                  <X className="w-3.5 h-3.5 text-red-500 mr-3" /> Sin undefined behavior
                 </li>
               </ul>
               <div className="mt-6 pt-6 border-t border-white/10 text-sm text-white italic">

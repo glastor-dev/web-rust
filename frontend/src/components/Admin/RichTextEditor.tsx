@@ -11,7 +11,7 @@ import {
   List,
   ListOrdered,
   Quote,
-} from 'lucide-react';
+} from '@/components/ui/Icon';
 import { useEffect } from 'react';
 
 interface RichTextEditorProps {

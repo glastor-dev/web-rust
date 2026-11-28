@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Terminal } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Terminal } from '@/components/ui/Icon';
 import type { CaseStudy } from '@/lib/data/caseStudies';
 
 interface CaseStudyTechnicalProofProps {

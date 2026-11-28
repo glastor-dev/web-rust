@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { CheckCircle2Icon } from 'lucide-react';
+import { CheckCircle2Icon, MaterialIcon } from '@/components/ui/Icon';
 import { MISSION_BULLETS as bullets, CORPORATE_INFO } from '@/lib/constants/aboutData';
 
 export function MissionVision() {
@@ -16,7 +16,7 @@ export function MissionVision() {
 
           <h2 className="text-5xl md:text-7xl font-extrabold tracking-tight leading-[0.85] mb-8 text-white">
             Tecnología <br />
-            <span className="text-zinc-500">al Servicio</span> <br />
+            <span className="text-zinc-400">al Servicio</span> <br />
             <span className="text-brand">de Todos</span>
           </h2>
 
@@ -43,7 +43,7 @@ export function MissionVision() {
                 <CheckCircle2Icon className="text-brand w-5 h-5 shrink-0 mt-0.5" />
                 <span className="text-zinc-300 text-sm md:text-base">
                   <strong className="text-white font-medium">{bullet.title}</strong> —{' '}
-                  <span className="text-zinc-500">{bullet.desc}</span>
+                  <span className="text-zinc-400">{bullet.desc}</span>
                 </span>
               </motion.li>
             ))}
@@ -59,21 +59,7 @@ export function MissionVision() {
           className="bg-[#0A0D0B] border border-brand/10 p-8 md:p-12 rounded-2xl sticky top-24 lg:mt-24"
         >
           <div className="flex items-center gap-3 mb-10">
-            <svg
-              viewBox="0 0 24 24"
-              width="24"
-              height="24"
-              stroke="currentColor"
-              strokeWidth="2"
-              fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="text-brand"
-            >
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-              <line x1="8" y1="21" x2="16" y2="21"></line>
-              <line x1="12" y1="17" x2="12" y2="21"></line>
-            </svg>
+            <MaterialIcon name="monitor" className="w-6 h-6 text-brand" />
             <h3 className="text-white font-bold tracking-widest text-sm">
               Información Corporativa
             </h3>
@@ -82,7 +68,7 @@ export function MissionVision() {
           <div className="space-y-6">
             {CORPORATE_INFO.map((info, idx) => (
               <div key={idx} className="border-b border-white/5 pb-6">
-                <span className="text-zinc-500 font-mono text-[10px] uppercase tracking-widest font-bold block mb-1">
+                <span className="text-zinc-400 font-mono text-[10px] uppercase tracking-widest font-bold block mb-1">
                   {info.label}
                 </span>
                 <span className="text-white font-bold text-sm">{info.value}</span>
@@ -90,7 +76,7 @@ export function MissionVision() {
             ))}
 
             <div className="pt-2">
-              <span className="text-zinc-500 font-mono text-[10px] uppercase tracking-widest font-bold block mb-1">
+              <span className="text-zinc-400 font-mono text-[10px] uppercase tracking-widest font-bold block mb-1">
                 Contacto Directo
               </span>
               <a

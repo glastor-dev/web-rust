@@ -10,7 +10,7 @@ import { GuaranteesSection } from '@/components/sections/GuaranteesSection';
 import { FinalCTA } from '@/components/sections/FinalCTA';
 
 export const metadata: Metadata = {
-  title: 'Servicios de Ingeniería en Rust & Sistemas Críticos | Glastor',
+  title: 'Servicios de Ingeniería en Rust & Sistemas Críticos',
   description:
     'Desarrollo de backend en Rust, optimización de infraestructura de alto rendimiento, migraciones de sistemas críticos y arquitectura cloud determinística.',
 };

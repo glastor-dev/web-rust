@@ -8,7 +8,7 @@ import { CompanyStatsHero } from '@/components/sections/Nosotros/CompanyStatsHer
 import { FinalCTA } from '@/components/sections/FinalCTA';
 
 export const metadata: Metadata = {
-  title: 'Nuestra Visión y Evolución | Glastor',
+  title: 'Nuestra Visión y Evolución',
   description:
     'Conoce la evolución, liderazgo y el núcleo operativo de Glastor. Expertos en infraestructura de alto rendimiento.',
 };

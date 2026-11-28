@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react';
 import { Button } from '../reutilizables/button';
-import { Mail, Calendar } from 'lucide-react';
+import { Mail, Calendar } from '@/components/ui/Icon';
 
 export function FinalCTA() {
   return (

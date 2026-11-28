@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from '@/components/ui/Icon';
 import { Button } from '@/components/reutilizables/button';
 
 export default function NotFound() {

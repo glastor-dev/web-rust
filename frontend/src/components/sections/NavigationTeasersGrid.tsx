@@ -2,7 +2,12 @@
 
 import { motion } from 'motion/react';
 import Link from 'next/link';
-import { ArrowRight01Icon, ChartHistogramIcon, Rocket01Icon, UserGroupIcon } from 'hugeicons-react';
+import {
+  ArrowRight01Icon,
+  ChartHistogramIcon,
+  Rocket01Icon,
+  UserGroupIcon,
+} from '@/components/ui/Icon';
 
 const teasers = [
   {
@@ -55,7 +60,7 @@ export function NavigationTeasersGrid() {
                 <p className="text-zinc-400 font-light leading-relaxed mb-8 flex-grow">
                   {teaser.description}
                 </p>
-                <div className="mt-auto flex items-center text-sm font-mono text-zinc-500 uppercase tracking-widest group-hover:text-white transition-colors duration-300">
+                <div className="mt-auto flex items-center text-sm font-mono text-zinc-400 uppercase tracking-widest group-hover:text-white transition-colors duration-300">
                   Explorar
                   <ArrowRight01Icon className="w-4 h-4 ml-2 transform group-hover:translate-x-2 transition-transform duration-300 text-brand" />
                 </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Terminal, Copy, Check, Cpu, Zap, ShieldCheck } from 'lucide-react';
+import { Terminal, Copy, Check, Cpu, Zap, ShieldCheck } from '@/components/ui/Icon';
 
 interface CodeSnippet {
   id: string;

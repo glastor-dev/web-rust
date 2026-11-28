@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Casos de Éxito y Proyectos | Glastor',
+  title: 'Casos de Éxito y Proyectos',
   description:
     'Descubre cómo Glastor ha optimizado infraestructuras industriales pesadas en distintos sectores con resultados medibles.',
 };

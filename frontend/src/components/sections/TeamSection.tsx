@@ -2,8 +2,7 @@
 
 import { motion } from 'motion/react';
 import Link from 'next/link';
-import { ArrowUpRight, Mail } from 'lucide-react';
-import { GithubIcon } from 'hugeicons-react';
+import { ArrowUpRight, Mail, GithubIcon } from '@/components/ui/Icon';
 import { SectionHeader } from '../ui/SectionHeader';
 import { TEAM_MEMBERS as teamMembers } from '@/lib/constants/aboutData';
 
@@ -46,6 +45,8 @@ export const TeamSection = () => {
                 <img
                   src={member.image}
                   alt={member.name}
+                  width={600}
+                  height={750}
                   className="w-full h-full object-cover object-top filter grayscale contrast-125 opacity-90 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700 scale-100 group-hover:scale-105"
                 />
               </div>

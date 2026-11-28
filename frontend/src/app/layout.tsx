@@ -73,6 +73,82 @@ export const metadata: Metadata = {
 import { PremiumBackground } from '@/components/ui/PremiumBackground';
 import { NoiseOverlay } from '@/components/ui/NoiseOverlay';
 
+const MATERIAL_SYMBOLS_ICONS = [
+  'add',
+  'alt_route',
+  'apartment',
+  'arrow_back',
+  'arrow_forward',
+  'arrow_upward',
+  'auto_awesome',
+  'bar_chart',
+  'bolt',
+  'bookmark',
+  'calculate',
+  'calendar_today',
+  'chat_bubble',
+  'check',
+  'check_circle',
+  'chevron_right',
+  'close',
+  'cloud',
+  'cloud_sync',
+  'cloud_upload',
+  'code',
+  'content_copy',
+  'database',
+  'delete',
+  'dns',
+  'edit',
+  'expand_more',
+  'favorite',
+  'format_bold',
+  'format_h1',
+  'format_h2',
+  'format_italic',
+  'format_list_bulleted',
+  'format_list_numbered',
+  'format_quote',
+  'gpp_maybe',
+  'group',
+  'hub',
+  'image',
+  'inventory_2',
+  'layers',
+  'local_fire_department',
+  'local_shipping',
+  'lock',
+  'logout',
+  'mail',
+  'memory',
+  'menu',
+  'menu_book',
+  'monitor',
+  'monitoring',
+  'north_east',
+  'payments',
+  'progress_activity',
+  'public',
+  'refresh',
+  'remove',
+  'rocket_launch',
+  'save',
+  'schedule',
+  'search',
+  'settings',
+  'shopping_cart',
+  'star',
+  'star_half',
+  'strikethrough_s',
+  'swap_horiz',
+  'terminal',
+  'title',
+  'verified_user',
+  'warning',
+].join(',');
+
+const MATERIAL_SYMBOLS_URL = `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=${MATERIAL_SYMBOLS_ICONS}&display=block`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -80,15 +156,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`dark ${redHatText.variable} ${redHatDisplay.variable} ${redHatMono.variable}`}
     >
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={MATERIAL_SYMBOLS_URL} />
         <link rel="preconnect" href="https://us.i.posthog.com" />
         <link rel="preconnect" href="https://res.cloudinary.com" />
       </head>
       <body className="bg-transparent min-h-screen text-white font-sans overflow-x-hidden selection:bg-brand selection:text-black relative">
-        <PremiumBackground
-          baseColor="#141416"
-          textureUrl="https://www.transparenttextures.com/patterns/darth-stripe.png"
-          textureOpacity={0.4}
-        />
+        <PremiumBackground baseColor="#050505" />
         <NoiseOverlay />
         <ClientLayout>{children}</ClientLayout>
       </body>

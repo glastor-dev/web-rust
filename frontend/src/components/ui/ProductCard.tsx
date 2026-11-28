@@ -1,15 +1,22 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { ArrowRight01Icon, PlusSignIcon, MinusSignIcon, Loading02Icon, Tick01Icon, ShoppingCart01Icon } from 'hugeicons-react';
-import Link from 'next/link';
-import Image from 'next/image';
 import { toast } from 'sonner';
 import { useCartStore } from '../../store/cartStore';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { MagneticButton } from './MagneticButton';
-import { Bookmark } from 'lucide-react';
+import {
+  ArrowRight01Icon,
+  Bookmark,
+  Loading02Icon,
+  MinusSignIcon,
+  PlusSignIcon,
+  ShoppingCart01Icon,
+  Tick01Icon,
+} from '@/components/ui/Icon';
+import Link from 'next/link';
+import Image from 'next/image';
 import { useWishlistStore } from '../../store/wishlistStore';
 
 export interface Product {
@@ -98,10 +105,12 @@ export function ProductCard({
         whileHover={{ backgroundColor: 'rgba(255, 255, 255, 0.03)' }}
         className="group relative flex items-center bg-[#080808] border border-white/5 hover:border-brand/30 transition-colors p-4 gap-6"
       >
-        <div
-          className="relative w-24 h-24 shrink-0 bg-[#030303] flex items-center justify-center p-2 rounded-md overflow-hidden group"
-        >
-          <Link href={`/tienda/${product.id}`} onMouseEnter={handlePrefetch} className="absolute inset-0 z-10">
+        <div className="relative w-24 h-24 shrink-0 bg-[#030303] flex items-center justify-center p-2 rounded-md overflow-hidden group">
+          <Link
+            href={`/tienda/${product.id}`}
+            onMouseEnter={handlePrefetch}
+            className="absolute inset-0 z-10"
+          >
             <Image
               src={product.image || '/images/glastor-logo.webp'}
               alt={product.name}
@@ -115,11 +124,15 @@ export function ProductCard({
               e.preventDefault();
               e.stopPropagation();
               toggleItem(product.id);
-              toast.success(isSaved ? 'Removido de tus listas' : 'Guardado en tus proyectos', { description: product.name });
+              toast.success(isSaved ? 'Removido de tus listas' : 'Guardado en tus proyectos', {
+                description: product.name,
+              });
             }}
             className="absolute top-1 right-1 z-20 w-6 h-6 flex items-center justify-center bg-black/60 backdrop-blur-md border border-white/10 rounded-sm hover:border-brand/50 transition-colors"
           >
-            <Bookmark className={`w-3 h-3 ${isSaved ? 'fill-brand text-brand' : 'text-zinc-400'}`} />
+            <Bookmark
+              className={`w-3 h-3 ${isSaved ? 'fill-brand text-brand' : 'text-zinc-400'}`}
+            />
           </button>
         </div>
 
@@ -130,7 +143,11 @@ export function ProductCard({
           >
             {product.category}
           </Link>
-          <Link href={`/tienda/${product.id}`} onMouseEnter={handlePrefetch} className="hover:text-brand transition-colors">
+          <Link
+            href={`/tienda/${product.id}`}
+            onMouseEnter={handlePrefetch}
+            className="hover:text-brand transition-colors"
+          >
             <h3 className="text-lg font-bold text-white tracking-tight truncate">{product.name}</h3>
           </Link>
           <p className="text-sm text-zinc-400 font-mono mt-1">
@@ -171,7 +188,9 @@ export function ProductCard({
               onClick={handleAddToCart}
               disabled={product.stock <= 0 || addState !== 'idle'}
               className={`h-10 px-6 font-bold text-sm transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center min-w-30 ${
-                addState === 'success' ? 'bg-white text-black' : 'bg-brand text-black hover:bg-white'
+                addState === 'success'
+                  ? 'bg-white text-black'
+                  : 'bg-brand text-black hover:bg-white'
               }`}
             >
               {addState === 'loading' ? (
@@ -201,10 +220,12 @@ export function ProductCard({
       onHoverEnd={() => setIsHovered(false)}
       className="group relative flex flex-col bg-[#080808] border border-white/5 hover:border-brand/30 transition-colors"
     >
-      <div
-        className="relative aspect-square overflow-hidden bg-[#030303] flex items-center justify-center p-4 sm:p-8"
-      >
-        <Link href={`/tienda/${product.id}`} onMouseEnter={handlePrefetch} className="absolute inset-0 z-10">
+      <div className="relative aspect-square overflow-hidden bg-[#030303] flex items-center justify-center p-4 sm:p-8">
+        <Link
+          href={`/tienda/${product.id}`}
+          onMouseEnter={handlePrefetch}
+          className="absolute inset-0 z-10"
+        >
           <Image
             src={product.image || '/images/glastor-logo.webp'}
             alt={product.name}
@@ -219,13 +240,15 @@ export function ProductCard({
             Agotado
           </div>
         )}
-        
+
         <button
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
             toggleItem(product.id);
-            toast.success(isSaved ? 'Removido de tus listas' : 'Guardado en tus proyectos', { description: product.name });
+            toast.success(isSaved ? 'Removido de tus listas' : 'Guardado en tus proyectos', {
+              description: product.name,
+            });
           }}
           className="absolute top-4 left-4 z-20 w-8 h-8 flex items-center justify-center bg-black/40 backdrop-blur-md border border-white/10 rounded-sm hover:border-brand/50 transition-colors group-hover:scale-110"
         >

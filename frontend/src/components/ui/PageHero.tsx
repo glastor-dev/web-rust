@@ -91,6 +91,8 @@ export function PageHero({
             <img
               src={backgroundImage}
               alt="Hero Background"
+              width={1920}
+              height={1080}
               className="w-full h-full object-cover opacity-80"
             />
             <div className="absolute inset-0 bg-linear-to-b from-transparent via-[#050505]/50 to-[#050505] pointer-events-none" />
@@ -170,7 +172,7 @@ export function PageHero({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3, duration: 0.5 }}
-                className={`text-xs font-mono text-zinc-500 uppercase tracking-widest border-t border-white/10 pt-4 w-full ${isAsymmetrical ? 'text-left' : 'text-center max-w-sm mx-auto'}`}
+                className={`text-xs font-mono text-zinc-400 uppercase tracking-widest border-t border-white/10 pt-4 w-full ${isAsymmetrical ? 'text-left' : 'text-center max-w-sm mx-auto'}`}
               >
                 {socialProof}
               </motion.div>

@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
+import { Sparkles } from '@/components/ui/Icon';
 
 interface ServiceDetailProps {
   bullets: string[];
@@ -25,7 +26,7 @@ export function ServiceDetail({ bullets, weeks }: ServiceDetailProps) {
           <ul className="space-y-6">
             {bullets.map((bullet, idx) => (
               <li key={idx} className="flex items-start gap-4">
-                <span className="text-brand font-mono text-lg mt-[-2px]">✦</span>
+                <Sparkles className="w-4 h-4 text-brand mt-1 shrink-0" />
                 <span className="text-zinc-400 text-sm md:text-base leading-relaxed">{bullet}</span>
               </li>
             ))}

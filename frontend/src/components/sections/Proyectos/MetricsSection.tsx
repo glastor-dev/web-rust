@@ -25,7 +25,7 @@ export function MetricsSection() {
               <span className="text-4xl font-black text-white mb-2">
                 <AnimatedCounter from={0} to={99.999} duration={3} decimals={3} suffix="%" />
               </span>
-              <span className="text-xs font-mono uppercase tracking-widest text-zinc-500">
+              <span className="text-xs font-mono uppercase tracking-widest text-zinc-400">
                 Uptime Garantizado
               </span>
             </CardContent>
@@ -36,7 +36,7 @@ export function MetricsSection() {
               <span className="text-4xl font-black text-brand mb-2">
                 <AnimatedCounter from={10} to={2} duration={2} prefix="< " suffix="ms" />
               </span>
-              <span className="text-xs font-mono uppercase tracking-widest text-zinc-500">
+              <span className="text-xs font-mono uppercase tracking-widest text-zinc-400">
                 Latencia P99
               </span>
             </CardContent>
@@ -47,7 +47,7 @@ export function MetricsSection() {
               <span className="text-4xl font-black text-white mb-2">
                 <AnimatedCounter from={0} to={10} duration={2.5} suffix="k+" />
               </span>
-              <span className="text-xs font-mono uppercase tracking-widest text-zinc-500">
+              <span className="text-xs font-mono uppercase tracking-widest text-zinc-400">
                 Transacciones por Segundo
               </span>
             </CardContent>

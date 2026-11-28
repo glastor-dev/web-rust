@@ -6,8 +6,8 @@ import {
   CloudCogIcon,
   UsersIcon,
   ShieldCheckIcon,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+} from '@/components/ui/Icon';
+import type { LucideIcon } from '@/components/ui/Icon';
 
 export const tabs = ['Startups', 'Enterprise', 'Sistemas Críticos'];
 

@@ -5,8 +5,7 @@ import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
-import { GithubIcon } from 'hugeicons-react';
+import { Menu, X, ArrowUpRight, GithubIcon } from '@/components/ui/Icon';
 import { Button } from './reutilizables/button';
 
 export default function Header() {
@@ -190,7 +189,7 @@ export default function Header() {
             >
               <Link href="/arquitectura">
                 <span>Cotizar</span>
-                <ArrowUpRight className="w-3 h-3 hidden sm:inline" />
+                <ArrowUpRight className="w-3.5 h-3.5 hidden sm:inline-flex" />
               </Link>
             </Button>
 
@@ -309,9 +308,10 @@ export default function Header() {
                   href="https://github.com/glastor-core"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-brand transition-colors"
+                  className="hover:text-brand transition-colors inline-flex items-center gap-1"
                 >
-                  GitHub @glastor-core ↗
+                  <span>GitHub @glastor-core</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>

@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react';
 import { Card } from '../../reutilizables/card';
-import { CheckIcon, Search } from 'lucide-react';
+import { CheckIcon, Search } from '@/components/ui/Icon';
 import { useConfiguratorStore } from '../../../store/configuratorStore';
 import { formatArsFromEur, useEurToArsRate } from '../../../hooks/useEurToArsRate';
 
@@ -37,11 +37,14 @@ export function ModuleGrid() {
               <Search className="h-4 w-4 text-zinc-500" />
             </div>
             <input
+              id="module-search"
+              name="module_search"
+              aria-label="Buscar módulo por título o descripción"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar módulo por título o descripción..."
-              className="w-full bg-black border border-white/10 rounded-none py-3 pl-12 pr-4 text-white placeholder-zinc-500 focus:outline-none focus:border-brand font-mono text-xs uppercase tracking-widest"
+              className="w-full bg-black border border-white/10 rounded-none py-3 pl-12 pr-4 text-white placeholder-zinc-400 focus:outline-none focus:border-brand font-mono text-xs uppercase tracking-widest"
             />
           </div>
           <div className="flex gap-2 overflow-x-auto">
@@ -103,13 +106,13 @@ export function ModuleGrid() {
                   {module.category}
                 </div>
 
-                <h3
+                <h2
                   className={`text-xl font-extrabold tracking-tight mb-3 transition-colors ${
                     isSelected ? 'text-white' : 'text-zinc-300'
                   }`}
                 >
                   {module.title}
-                </h3>
+                </h2>
 
                 <p className="text-zinc-400 text-sm leading-relaxed mb-8 grow">
                   {module.description}

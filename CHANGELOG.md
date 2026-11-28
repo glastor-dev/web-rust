@@ -19,27 +19,72 @@ Este proyecto se adhiere a:
 
 ### Categorías de Cambios
 
-- **Added** ✨ - Nuevas características o funcionalidades
-- **Changed** 🔄 - Cambios en funcionalidades existentes
-- **Deprecated** ⚠️ - Características que serán eliminadas en el futuro
-- **Removed** 🗑️ - Características eliminadas en esta versión
-- **Fixed** 🐛 - Correcciones de errores
-- **Security** 🔒 - Correcciones de vulnerabilidades de seguridad
+- **Added** - Nuevas características o funcionalidades
+- **Changed** - Cambios en funcionalidades existentes
+- **Deprecated** - Características que serán eliminadas en el futuro
+- **Removed** - Características eliminadas en esta versión
+- **Fixed** - Correcciones de errores
+- **Security** - Correcciones de vulnerabilidades de seguridad
 
 ---
 
 ## [Unreleased]
 
-### ✨ Added
+---
 
-- **Navegación Core:** Sistema de rutas adaptado a las necesidades B2B e E-Commerce (Inicio `/`, Tienda `/tienda`, Desarrollo en Rust `/home`).
-- **Protección de Código:** Establecimiento del frontend como repositorio privado y sin licencia (`UNLICENSED`) dentro de `package.json` para prevenir forks no autorizados en DigitalOcean y GitHub.
-- **Metadata Corporativa:** Actualización de los datos del Founder ("CEO & Arquitecto Jefe") en la sección de Nosotros.
+## [1.1.0] - 2026-11-28
 
-### 🐛 Fixed
+**Nombre del Release:** "Arquitectura Dual-Core, RFDs Técnicos, Crates.io, Cotizador EUR/ARS & Lighthouse 100"
+**Tipo de Release:** Minor Production Release
 
-- **Base de Datos & Panel Admin:** Resolución de _500 Database Error_ oculto (causado por colisiones de valores vacíos en el índice único de slugs de Postgres) que impedía guardar ediciones de precios en `ProductEditorModal`.
-- **Interacciones de UI:** Refactorización de inputs numéricos en el administrador para admitir decimales fluidos (`step="any"`) previniendo cuelgues locales por `NaN`.
+### Added
+
+- **Biblioteca de RFDs Técnicos (`/recursos/[slug]`):** 6 artículos técnicos reales generados estáticamente (SSG con `generateStaticParams`, `generateMetadata`, JSON-LD `TechArticle`, índice sticky, diagramas de arquitectura y visor de código copiable `CodeBlockCard`):
+  - `RFD-001`: Gestión de memoria en Rust en microservicios críticos.
+  - `RFD-002`: Imágenes Docker de 15MB con `cargo-chef` y `distroless`.
+  - `RFD-003`: Orquestación Zero-Downtime en Kubernetes con `with_graceful_shutdown`.
+  - `RFD-004`: Optimización de SQLx y PostgreSQL para 100k RPS.
+  - `RFD-005`: WebSockets a escala masiva con Tokio + Axum.
+  - `RFD-006`: Migración de Oracle/ERP Legacy con patrón *Strangler Fig* y tráfico sombra.
+- **Integración Oficial con `crates.io` y Benchmarks Reproducibles:**
+  - Enlaces directos y badges verificables a [`hyper64`](https://crates.io/crates/hyper64), [`byte-gauge`](https://crates.io/crates/byte-gauge) y [`glastor-aria-core`](https://crates.io/crates/glastor-aria-core) en Home y `/proyectos`.
+  - Enlace al harness público reproducible [`glastor-core/benchmarks`](https://github.com/glastor-core/benchmarks) (`k6`, `wrk`, Docker Compose) desde `RustBenchmarksSection`.
+- **Cotización EUR → ARS en Vivo (`/arquitectura`):** Hook static-first `useEurToArsRate` consultando Euro Oficial (venta) vía DolarAPI con fallback a Bluelytics y caché de 30 min en React Query + `localStorage`, reflejado en tarjetas (`ModuleGrid`), carrito (`EstimatorCart`) y PDF descargable (`SOWTemplate`).
+- **Pruebas Técnicas Reproducibles en `/proyectos`:** Nuevo componente `CaseStudyTechnicalProof` con comandos copiables (`cargo add`, `cargo install`, `run-all.sh`) y salidas de verificación estructuradas.
+- **Versionado Automático SemVer + Git SHA:** `next.config.ts` compone `NEXT_PUBLIC_APP_VERSION` automáticamente (`v.1.1.0+<sha>`) desde `package.json` + `GITHUB_SHA` / `git rev-parse --short HEAD`.
+- **Auditoría de Huérfanos Automatizada:** Nuevo script `frontend/scripts/check-orphans.mjs` (`bun run check:orphans`) integrado en CI/CD.
+
+### Changed
+
+- **Navbar Híbrido Brutalista Responsive (`Header.tsx`):** Breakpoint de escritorio elevado a `xl` (1280px+) para evitar colisiones en tablets, scroll-lock nativo, soporte para tecla `Escape`, panel móvil HUD con índices `01.-05.` y marca **`GLASTOR®`** alineada a la altura de la `R`.
+- **Hero & Orbe 3D (`HeroSection.tsx`):** Flujo vertical `flex-col justify-between` con `ClientMarquee` en flujo normal (evitando superposición con el Orbe en tablet/móvil), pintado instantáneo del `<h1>` LCP y carga diferida de `DataOrb` vía `next/dynamic({ ssr: false })`.
+- **Sistema de Iconos Unificado (`Icon.tsx`):** Migrados los 37 archivos de `frontend/src` (incluyendo `ArchitectureDiagram.tsx`, que antes usaba `import * as HugeIcons`) a **Google Material Symbols Outlined** con subsetting alfabético `&icon_names=...` en `layout.tsx` + `GithubIcon` vectorial (`thesvg.org`), logrando **0 dependencias npm de iconos** (`lucide-react` y `hugeicons-react` eliminados de `frontend/package.json`).
+- **Footer B2B y CTAs (`FooterCTA.tsx`, `FooterBottom.tsx`, `FinalCTA.tsx`):** Eliminado botón duplicado en footer, refinado el tamaño de los CTAs a `h-12` sin `animate-pulse` y unificada la facturación B2B (`EUR / ARS B2B`, `SEPA · SWIFT`, `Factura A / E`).
+- **Liderazgo Directo (`/nosotros`):** `TeamSection` adaptado a formato horizontal *Founder Spotlight* centrado en el fundador real (**Andres A. Cardoso**).
+- **Linter & CI/CD:** `npm run lint` migrado de `next lint` a `oxlint -A react/only-export-components --deny-warnings src`, `.husky/pre-commit` actualizado para Husky v10, y `.github/workflows/deploy.yml` actualizado con quality gate (`lint`, `test`, `check:orphans`) y contenedor `node:22-alpine`.
+- **GEO (`public/llms.txt`) y Sitemap (`sitemap.ts`):** Actualizados con `https://glastor.es`, los 6 RFDs, los crates en `crates.io` y contacto unificado `founder@glastor.es`.
+
+### Removed
+
+- Eliminado `SplashScreen.tsx` (bloqueo de 3.3s en primera visita) y duplicación de `NoiseOverlay` en `ClientLayout.tsx`.
+- Eliminada textura externa `transparenttextures.com` de `layout.tsx` (0 dependencias externas de fondo).
+- Eliminados perfiles ficticios en `/nosotros` (*Elena Silva*, *David Torres*) y citas anónimas en `/proyectos` (`CaseStudyTestimonial.tsx`).
+- Eliminados **38 componentes huérfanos**, **26 logos/iconos sin uso** en `public/` y el archivo duplicado `public/robots.txt`.
+- Desactivadas llamadas legacy `500` al backend antiguo (`/api/analytics/*`, `/api/modules`, `/api/sow/send`) dejando el sitio 100% *static-first*.
+
+### Fixed
+
+- **PDF SOW + Tailwind CSS v4 (`SOWTemplate.tsx`, `arquitectura/page.tsx`):** Resuelto el error `Attempting to parse an unsupported color function "oklab"` de `html2canvas` aislando el template PDF con estilos inline `#hex`/`rgba()` y limpiando hojas de estilo en `onclone`.
+- **Totales en `€0` al recargar `/arquitectura` (`configuratorStore.ts`):** Extraído `calculateTotals()` para recalcular precios, descuentos y semanas automáticamente al hidratar desde `localStorage`.
+- **SEO `<title>` duplicados (`| Glastor | Glastor`):** Corregidos en 9 páginas/layouts y resuelto el conflicto HTTP `500` de `/robots.txt`.
+- **Lighthouse 100/100 en Home, `/servicios` y `/arquitectura`:** Corregidos contrastes WCAG AAA (`text-zinc-400`), jerarquía de encabezados (`heading-order`), `aria-hidden="true"` en borrador PDF, `id`/`name`/`aria-label` en sliders e inputs y dimensiones explícitas en `<img>`.
+- **Enlace de Recursos (`/recursos`):** Vinculada la tarjeta *"Hablar con un ingeniero"* a `mailto:founder@glastor.es`.
+
+### Security
+
+- Habilitadas cabeceras HTTP de seguridad globales en `next.config.ts` (`Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`) y `ignoreBuildErrors: false`.
+- Reparado `.gitignore` en UTF-8 protegiendo `.env`, `deploy_frontend.ps1`, `*.tar.gz` y `*.tsbuildinfo`.
+- Activada protección de rama `master` en GitHub (`allow_force_pushes: false`, `allow_deletions: false`, `required_conversation_resolution: true`).
 
 ---
 

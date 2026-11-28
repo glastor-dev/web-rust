@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, Copy, Terminal } from 'lucide-react';
+import { Check, Copy, Terminal } from '@/components/ui/Icon';
 
 interface CodeBlockCardProps {
   filename: string;

@@ -3,7 +3,7 @@
 import { motion } from 'motion/react';
 import { Card } from '../../reutilizables/card';
 import { Button } from '../../reutilizables/button';
-import { CalculatorIcon, ArrowRightIcon } from 'lucide-react';
+import { CalculatorIcon, ArrowRightIcon } from '@/components/ui/Icon';
 import { useConfiguratorStore } from '../../../store/configuratorStore';
 import {
   formatArsFromEur,
@@ -41,13 +41,13 @@ export function EstimatorCart({ onGenerate }: EstimatorCartProps) {
         </div>
 
         {selectedModuleIds.length === 0 ? (
-          <div className="text-zinc-500 text-sm text-center py-12 font-mono border border-dashed border-white/10">
+          <div className="text-zinc-400 text-sm text-center py-12 font-mono border border-dashed border-white/10">
             [ SELECCIONA MÓDULOS PARA CALCULAR ]
           </div>
         ) : (
           <div className="space-y-6">
             <div className="flex flex-col gap-2">
-              <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
+              <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest">
                 Inversión Base Estimada
               </span>
               <motion.div
@@ -95,7 +95,7 @@ export function EstimatorCart({ onGenerate }: EstimatorCartProps) {
             </div>
 
             <div className="flex flex-col gap-2">
-              <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
+              <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest">
                 Roadmap de Ejecución
               </span>
               <motion.div
@@ -120,7 +120,7 @@ export function EstimatorCart({ onGenerate }: EstimatorCartProps) {
                   className="group-hover:translate-x-2 transition-transform shrink-0"
                 />
               </Button>
-              <p className="text-zinc-500 text-[10px] font-mono text-center mt-4 uppercase tracking-widest leading-relaxed">
+              <p className="text-zinc-400 text-[10px] font-mono text-center mt-4 uppercase tracking-widest leading-relaxed">
                 * Estimación orientativa. Sujeta a validación en Discovery.
               </p>
             </div>

@@ -2,6 +2,7 @@
 
 import { useRef, useEffect } from 'react';
 import gsap from 'gsap';
+import { Sparkles } from '@/components/ui/Icon';
 
 const trustSignals = [
   { name: 'SISTEMAS DE ALTA CONCURRENCIA' },
@@ -68,24 +69,20 @@ export function TrustBar({ variant = 'trust' }: { variant?: 'trust' | 'tech' }) 
                     <img
                       src={signal.icon}
                       alt={signal.name}
+                      width={56}
+                      height={56}
                       className="w-10 h-10 md:w-14 md:h-14 object-contain"
                     />
-                    <span
-                      className="text-2xl md:text-4xl font-extrabold tracking-tight transition-colors duration-500 text-white/10 cursor-default block py-1 leading-normal"
-                      style={{ WebkitTextStroke: '1px rgba(255, 255, 255, 0.6)' }}
-                    >
+                    <span className="text-2xl md:text-4xl font-extrabold tracking-tight transition-colors duration-500 text-zinc-300 hover:text-white cursor-default block py-1 leading-normal">
                       {signal.name}
                     </span>
                   </div>
                 ) : (
-                  <span
-                    className="text-2xl md:text-4xl font-extrabold tracking-tight transition-colors duration-500 text-white/10 cursor-default block py-1 leading-normal"
-                    style={{ WebkitTextStroke: '1px rgba(255, 255, 255, 0.6)' }}
-                  >
+                  <span className="text-2xl md:text-4xl font-extrabold tracking-tight transition-colors duration-500 text-zinc-300 hover:text-white cursor-default block py-1 leading-normal">
                     {signal.name}
                   </span>
                 )}
-                <span className="text-brand opacity-60 text-2xl">✦</span>
+                <Sparkles className="w-5 h-5 text-brand opacity-60 shrink-0" />
               </div>
             </div>
           ))}

@@ -2,7 +2,7 @@
 
 import { useState, useLayoutEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Star, StarHalf, Truck, Heart, ChevronDown } from 'lucide-react';
+import { Star, StarHalf, Truck, Heart, ChevronDown } from '@/components/ui/Icon';
 import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
 import { toast } from 'sonner';
@@ -34,7 +34,7 @@ export function ProductCheckout({
   const addItem = useCartStore((state) => state.addItem);
   const toggleDrawer = useCartStore((state) => state.toggleDrawer);
   const router = useRouter();
-  
+
   const { toggleItem: toggleWishlistItem, hasItem: hasWishlistItem } = useWishlistStore();
   const isWishlisted = product ? hasWishlistItem(product.id) : false;
 
@@ -159,7 +159,8 @@ export function ProductCheckout({
               </span>
             </div>
             <p className="text-brand text-sm font-mono font-bold mt-1">
-              Ahorro estimado en esta orden: $ {Math.floor((product.price * quantity) * 0.15).toLocaleString('es-AR')}
+              Ahorro estimado en esta orden: ${' '}
+              {Math.floor(product.price * quantity * 0.15).toLocaleString('es-AR')}
             </p>
           </div>
         )}

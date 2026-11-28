@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react';
 import { Button } from '../../reutilizables/button';
-import { ArrowRightIcon } from 'lucide-react';
+import { ArrowRightIcon } from '@/components/ui/Icon';
 import { COMPANY_STATS } from '@/lib/constants/aboutData';
 
 export function CompanyStatsHero() {

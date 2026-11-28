@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { SectionHeader } from '../ui/SectionHeader';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown } from '@/components/ui/Icon';
 import { ServiceDetail } from './ServiceDetail';
 import { tabs, services } from '../../data/services.data';
 
@@ -34,9 +34,10 @@ export default function ServicesListSection() {
             return (
               <button
                 key={tab}
+                type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`relative px-4 md:px-6 py-2 md:py-3 rounded-full text-xs md:text-sm font-bold uppercase tracking-widest transition-colors duration-300 z-10 ${
-                  isActive ? 'text-black' : 'text-zinc-500 hover:text-white'
+                className={`relative px-4 md:px-6 py-2 md:py-3 rounded-full text-xs md:text-sm font-bold uppercase tracking-widest transition-colors duration-300 z-10 cursor-pointer ${
+                  isActive ? 'text-black' : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 {isActive && (
@@ -89,13 +90,13 @@ export default function ServicesListSection() {
                       className={`w-14 h-14 flex items-center justify-center rounded-sm transition-colors duration-300 ${
                         isActive
                           ? 'bg-brand/20 text-brand'
-                          : 'bg-white/5 text-zinc-500 group-hover:text-white group-hover:bg-white/10'
+                          : 'bg-white/5 text-zinc-400 group-hover:text-white group-hover:bg-white/10'
                       }`}
                     >
                       <Icon size={28} />
                     </div>
                     <div>
-                      <span className="text-[10px] font-mono text-zinc-500 tracking-widest mb-2 block">
+                      <span className="text-[10px] font-mono text-zinc-400 tracking-widest mb-2 block">
                         {service.level}
                       </span>
                       <h3
@@ -116,7 +117,7 @@ export default function ServicesListSection() {
 
                   <div className="md:w-4/12 flex justify-between items-center">
                     <div className="flex flex-col">
-                      <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mb-1">
+                      <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest mb-1">
                         Impacto Esperado
                       </span>
                       <span className="text-brand font-mono font-bold tracking-tight text-lg">
@@ -128,7 +129,7 @@ export default function ServicesListSection() {
                       className={`w-10 h-10 rounded-full flex items-center justify-center border transition-all duration-500 ${
                         isActive
                           ? 'border-brand text-brand rotate-180 bg-brand/10'
-                          : 'border-white/10 text-zinc-500 group-hover:border-white/30 group-hover:text-white'
+                          : 'border-white/10 text-zinc-400 group-hover:border-white/30 group-hover:text-white'
                       }`}
                     >
                       <ChevronDown size={20} />

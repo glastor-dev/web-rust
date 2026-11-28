@@ -7,7 +7,9 @@ import { NavigationTeasersGrid } from '@/components/sections/NavigationTeasersGr
 import { WhyGlastorSection } from '@/components/sections/WhyGlastorSection';
 
 export const metadata: Metadata = {
-  title: 'Glastor | Ingeniería de Software en Rust & Creadores de @glastor-core',
+  title: {
+    absolute: 'Glastor | Ingeniería de Software en Rust & Creadores de @glastor-core',
+  },
   description:
     'Consultora de ingeniería de software en Rust. Creadores del ecosistema open-source GLASTOR® Core: motores SIMD (hyper64), runtimes de sub-milisegundo y arquitecturas backend de misión crítica.',
   openGraph: {

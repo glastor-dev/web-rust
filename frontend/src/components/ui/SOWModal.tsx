@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Turnstile } from '@marsidev/react-turnstile';
 import { motion, AnimatePresence } from 'motion/react';
-import { X } from 'lucide-react';
+import { X } from '@/components/ui/Icon';
 import { z } from 'zod';
 
 const sowSchema = z.object({
@@ -65,9 +65,11 @@ export function SOWModal({ isOpen, onClose, onSubmit, isGenerating }: SOWModalPr
             className="bg-[#050505] border border-brand/30 w-full max-w-md p-8 relative shadow-[0_0_50px_rgba(0,255,102,0.1)]"
           >
             <button
+              type="button"
               onClick={onClose}
               disabled={isGenerating}
-              className="absolute top-4 right-4 text-zinc-500 hover:text-white transition-colors"
+              aria-label="Cerrar modal"
+              className="absolute top-4 right-4 text-zinc-400 hover:text-white transition-colors cursor-pointer"
             >
               <X size={24} />
             </button>
@@ -82,10 +84,15 @@ export function SOWModal({ isOpen, onClose, onSubmit, isGenerating }: SOWModalPr
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div>
-                <label className="block text-[10px] text-zinc-500 font-mono uppercase tracking-widest mb-1">
+                <label
+                  htmlFor="sow-name"
+                  className="block text-[10px] text-zinc-400 font-mono uppercase tracking-widest mb-1"
+                >
                   Tu Nombre
                 </label>
                 <input
+                  id="sow-name"
+                  name="name"
                   type="text"
                   disabled={isGenerating}
                   value={formData.name}
@@ -99,10 +106,15 @@ export function SOWModal({ isOpen, onClose, onSubmit, isGenerating }: SOWModalPr
               </div>
 
               <div>
-                <label className="block text-[10px] text-zinc-500 font-mono uppercase tracking-widest mb-1">
+                <label
+                  htmlFor="sow-company"
+                  className="block text-[10px] text-zinc-400 font-mono uppercase tracking-widest mb-1"
+                >
                   Empresa
                 </label>
                 <input
+                  id="sow-company"
+                  name="company"
                   type="text"
                   disabled={isGenerating}
                   value={formData.company}
@@ -116,10 +128,15 @@ export function SOWModal({ isOpen, onClose, onSubmit, isGenerating }: SOWModalPr
               </div>
 
               <div>
-                <label className="block text-[10px] text-zinc-500 font-mono uppercase tracking-widest mb-1">
+                <label
+                  htmlFor="sow-email"
+                  className="block text-[10px] text-zinc-400 font-mono uppercase tracking-widest mb-1"
+                >
                   Email de Destino
                 </label>
                 <input
+                  id="sow-email"
+                  name="email"
                   type="email"
                   disabled={isGenerating}
                   value={formData.email}

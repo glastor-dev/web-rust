@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 export const metadata: Metadata = {
-  title: 'Recursos, RFDs y Deep-Dives en Rust | Glastor Labs',
+  title: 'Recursos, RFDs y Deep-Dives en Rust',
   description:
     'Artículos de ingeniería de sistemas, RFDs técnicos, patrones de producción en Rust, Tokio, Axum, SQLx, Docker distroless y Kubernetes.',
 };

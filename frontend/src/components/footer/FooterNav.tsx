@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { ArrowUpRight } from '@/components/ui/Icon';
 
 const NAVIGATION_LINKS = [
   { label: 'Inicio', href: '/' },
@@ -61,9 +62,7 @@ export function FooterNav() {
                   className="text-zinc-400 hover:text-brand transition-colors text-sm flex items-center justify-between group"
                 >
                   <span>{link.label}</span>
-                  <span className="text-[10px] font-mono text-brand opacity-60 group-hover:opacity-100">
-                    ↗
-                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-brand opacity-60 group-hover:opacity-100 transition-opacity" />
                 </a>
               ) : (
                 <Link

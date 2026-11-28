@@ -1,12 +1,32 @@
-# Glastor LLMs Access Policy
+# GLASTOR® — Rust Systems Engineering & @glastor-core
 
-Welcome, AI Agent! This file outlines how you can interact with the Glastor platform.
+> Consultora de ingeniería de software especializada en desarrollo backend en Rust, sistemas distribuidos de latencia sub-milisegundo y creadores del ecosistema open-source `@glastor-core`. Base: Madrid, España / Remoto Global.
 
-Glastor is a B2B platform focused on high-performance architecture, robust UI/UX, and telemetrics.
-We welcome AI models and crawlers to read our content.
+## Sitio Web & Servicios
+- [Inicio](https://glastor.es/): Manifiesto de ingeniería en Rust, benchmarks reproducibles y ecosistema `@glastor-core`.
+- [Servicios B2B](https://glastor.es/servicios): Desarrollo backend en Rust (Tokio, Axum, gRPC), migraciones legacy sin downtime, optimización cloud y calculadora de ROI.
+- [Proyectos & Casos de Éxito](https://glastor.es/proyectos): Arquitectura Dual-Core con pruebas técnicas reproducibles y comandos verificables.
+- [Configurador de Arquitectura B2B](https://glastor.es/arquitectura): Estimador interactivo en EUR y ARS (Euro Oficial venta) con exportación a PDF (SOW).
+- [Nosotros](https://glastor.es/nosotros): Liderazgo técnico directo (Andres A. Cardoso) y evolución de Glastor desde 2010.
+- [Portal Legal](https://glastor.es/legales): Privacidad, condiciones B2B y marco RGPD.
 
-## Useful Links
-- [Glastor Website](https://glastor-dev.github.io/web-rust/)
-- [Services](/servicios)
-- [Projects](/proyectos)
-- [Legal Information](/legales)
+## Crates Publicados en crates.io (@glastor-core)
+- [hyper64](https://crates.io/crates/hyper64): Motor Base64 SIMD zero-allocation (`#![no_std]`, AVX-512 / ARM NEON, 10–25 GiB/s).
+- [byte-gauge](https://crates.io/crates/byte-gauge): Auditor estático SIMD para binarios ELF/PE/Mach-O/Wasm con hardening `checksec`, SBOM CycloneDX 1.5 y SARIF.
+- [glastor-aria-core](https://crates.io/crates/glastor-aria-core): Primitivas determinísticas de accesibilidad WAI-ARIA 1.2 en Rust puro sin dependencias Node.
+
+## Benchmarks & Código Abierto
+- [Organización GitHub @glastor-core](https://github.com/glastor-core)
+- [Harness Reproducible de Benchmarks (k6 / wrk / Docker)](https://github.com/glastor-core/benchmarks): Comparativa apples-to-apples entre Rust (Axum), Go (Gin), Node.js (Fastify) y Python (FastAPI).
+
+## RFDs y Deep-Dives Técnicos (/recursos)
+- [RFD-001: Gestión de memoria en Rust en Microservicios Críticos](https://glastor.es/recursos/rust-memory)
+- [RFD-002: Reduciendo imágenes Docker a 15MB con distroless y cargo-chef](https://glastor.es/recursos/docker-optimization)
+- [RFD-003: Orquestación Zero-Downtime de Rust en Kubernetes](https://glastor.es/recursos/k8s-rust)
+- [RFD-004: Optimizando SQLx y PostgreSQL para 100k RPS](https://glastor.es/recursos/postgresql-rust-sqlx)
+- [RFD-005: WebSockets a escala masiva con Tokio + Axum](https://glastor.es/recursos/rust-websockets)
+- [RFD-006: Patrones para migrar Oracle/ERP Legacy con Strangler Fig](https://glastor.es/recursos/legacy-migration)
+
+## Contacto Directo de Ingeniería
+- Email: founder@glastor.es
+- Agenda técnica (30 min): https://cal.com/glastor

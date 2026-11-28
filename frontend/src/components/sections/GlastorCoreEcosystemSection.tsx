@@ -12,8 +12,8 @@ import {
   ExternalLink,
   GitBranch,
   Package,
-} from 'lucide-react';
-import { GithubIcon } from 'hugeicons-react';
+  GithubIcon,
+} from '@/components/ui/Icon';
 
 interface EcosystemRepo {
   name: string;
@@ -295,7 +295,8 @@ export function GlastorCoreEcosystemSection() {
                   className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors"
                 >
                   <GithubIcon className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>GitHub ↗</span>
+                  <span>GitHub</span>
+                  <ExternalLink className="w-3 h-3" />
                 </a>
 
                 <div className="flex items-center gap-1.5">
@@ -306,7 +307,8 @@ export function GlastorCoreEcosystemSection() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 px-2 py-0.5 bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 hover:bg-emerald-400 hover:text-black font-bold transition-colors"
                     >
-                      <span>Demo WASM ↗</span>
+                      <span>Demo WASM</span>
+                      <ExternalLink className="w-3 h-3" />
                     </a>
                   )}
                   {repo.cratesUrl ? (
@@ -317,7 +319,8 @@ export function GlastorCoreEcosystemSection() {
                       className="inline-flex items-center gap-1 px-2 py-0.5 bg-brand/10 border border-brand/40 text-brand hover:bg-brand hover:text-black font-bold transition-colors"
                     >
                       <Package className="w-3 h-3" aria-hidden="true" />
-                      <span>crates.io ↗</span>
+                      <span>crates.io</span>
+                      <ExternalLink className="w-3 h-3" />
                     </a>
                   ) : (
                     !repo.demoUrl && <span className="text-zinc-400">OSS</span>

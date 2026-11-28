@@ -8,10 +8,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import dynamic from 'next/dynamic';
 import { PostHogProvider } from '@/providers/PostHogProvider';
 
-const NoiseOverlay = dynamic(
-  () => import('@/components/ui/NoiseOverlay').then((mod) => mod.NoiseOverlay),
-  { ssr: false },
-);
 const CustomCursor = dynamic(
   () => import('@/components/ui/CustomCursor').then((mod) => mod.CustomCursor),
   { ssr: false },
@@ -30,10 +26,6 @@ const PageTransitionWrapper = dynamic(() =>
 const Toaster = dynamic(() => import('@/components/ui/sonner').then((mod) => mod.Toaster), {
   ssr: false,
 });
-const SplashScreen = dynamic(
-  () => import('@/components/ui/SplashScreen').then((mod) => mod.SplashScreen),
-  { ssr: false },
-);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -79,9 +71,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <PostHogProvider>
         <SmoothScroll>
-          <SplashScreen />
           <FlashlightEffect />
-          <NoiseOverlay />
           <CustomCursor />
 
           <Header />

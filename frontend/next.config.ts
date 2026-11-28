@@ -1,15 +1,37 @@
 import type { NextConfig } from 'next';
+import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 
-import { readFileSync } from 'fs';
 const pkg = JSON.parse(readFileSync('./package.json', 'utf8'));
+
+function resolveAppVersion(): string {
+  const baseVersion: string = pkg.version || '1.0.0';
+  const envSha = process.env.GITHUB_SHA || process.env.VERCEL_GIT_COMMIT_SHA;
+  if (envSha) {
+    return `${baseVersion}+${envSha.slice(0, 7)}`;
+  }
+  try {
+    const sha = execSync('git rev-parse --short HEAD', {
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+      .toString()
+      .trim();
+    if (sha) {
+      return `${baseVersion}+${sha}`;
+    }
+  } catch {
+    // Fallback to base SemVer when git metadata is unavailable
+  }
+  return baseVersion;
+}
 
 const nextConfig: NextConfig = {
   env: {
-    NEXT_PUBLIC_APP_VERSION: pkg.version,
+    NEXT_PUBLIC_APP_VERSION: resolveAppVersion(),
   },
   output: 'standalone',
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   images: {
     loader: 'custom',
@@ -69,6 +91,31 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: '/(.*)',
+        headers: [
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff',
+          },
+          {
+            key: 'X-Frame-Options',
+            value: 'DENY',
+          },
+          {
+            key: 'Referrer-Policy',
+            value: 'strict-origin-when-cross-origin',
+          },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=()',
+          },
+          {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=63072000; includeSubDomains; preload',
+          },
+        ],
+      },
       {
         source: '/images/:all*',
         headers: [

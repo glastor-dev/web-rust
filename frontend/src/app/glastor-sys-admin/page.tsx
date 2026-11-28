@@ -18,7 +18,7 @@ import {
   LockIcon,
   LogOutIcon,
   ShoppingCartIcon,
-} from 'lucide-react';
+} from '@/components/ui/Icon';
 import { ProductEditorModal } from '@/components/Admin/ProductEditorModal';
 
 interface User {

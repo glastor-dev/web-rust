@@ -11,7 +11,7 @@ import {
   ShieldAlert,
   Sparkles,
   Terminal,
-} from 'lucide-react';
+} from '@/components/ui/Icon';
 import {
   TECH_ARTICLES,
   getArticleBySlug,
@@ -37,12 +37,12 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 
   if (!article) {
     return {
-      title: 'Artículo no encontrado | Glastor Labs',
+      title: 'Artículo no encontrado',
     };
   }
 
   return {
-    title: `${article.title} | Glastor Labs (${article.rfdId})`,
+    title: `${article.title} (${article.rfdId})`,
     description: article.subtitle,
     openGraph: {
       title: article.title,

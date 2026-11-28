@@ -71,16 +71,19 @@ export const ROICalculator = () => {
       />
       <div className="absolute inset-0 bg-brand/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
-      <h3 className="text-xl font-bold tracking-tight text-white mb-8">
+      <h2 className="text-xl font-bold tracking-tight text-white mb-8">
         Calculadora de ROI (Rust vs Node)
-      </h3>
+      </h2>
 
       <div className="mb-12 relative">
-        <label className="block text-sm font-mono text-zinc-400 mb-4">
+        <label htmlFor="roi-requests-slider" className="block text-sm font-mono text-zinc-400 mb-4">
           Volumen Mensual de Peticiones:{' '}
           <span className="text-white font-bold">{users.toLocaleString('es-ES')}</span>
         </label>
         <input
+          id="roi-requests-slider"
+          name="monthly_requests"
+          aria-label="Volumen mensual de peticiones"
           type="range"
           min="10000"
           max="1000000"
@@ -93,7 +96,7 @@ export const ROICalculator = () => {
 
       <div className="grid grid-cols-2 gap-8 border-t border-white/10 pt-8">
         <div>
-          <span className="block text-xs font-mono text-zinc-500 uppercase tracking-widest mb-2">
+          <span className="block text-xs font-mono text-zinc-400 uppercase tracking-widest mb-2">
             Ahorro Servidores (Anual)
           </span>
           <div
@@ -104,7 +107,7 @@ export const ROICalculator = () => {
           </div>
         </div>
         <div>
-          <span className="block text-xs font-mono text-zinc-500 uppercase tracking-widest mb-2">
+          <span className="block text-xs font-mono text-zinc-400 uppercase tracking-widest mb-2">
             Reducción Latencia (Mensual)
           </span>
           <div
@@ -120,11 +123,11 @@ export const ROICalculator = () => {
       <div className="mt-10 p-6 bg-brand/5 border border-brand/20 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden group/cta hover:border-brand/40 transition-colors">
         <div className="absolute inset-0 bg-brand/5 blur-xl -z-10 opacity-0 group-hover/cta:opacity-100 transition-opacity"></div>
         <div>
-          <h4 className="text-white font-bold text-lg mb-1 tracking-tight">
+          <h3 className="text-white font-bold text-lg mb-1 tracking-tight">
             {users > 500000
               ? '¿Escalando un sistema de alto volumen?'
               : '¿Quieres alcanzar estos números?'}
-          </h4>
+          </h3>
           <p className="text-zinc-400 text-sm">
             {users > 500000
               ? 'Descarga la Guía de Migración a Rust para reducir costes un 70% sin perder uptime.'

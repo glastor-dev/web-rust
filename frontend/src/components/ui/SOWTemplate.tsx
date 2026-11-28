@@ -18,6 +18,7 @@ export const SOWTemplate = React.forwardRef<HTMLDivElement, { company: string; n
     // 100% inline hex/rgba styles so html2canvas never parses Tailwind v4 oklab/oklch functions
     return (
       <div
+        aria-hidden="true"
         style={{
           position: 'fixed',
           top: 0,

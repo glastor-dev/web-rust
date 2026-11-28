@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { CheckmarkCircle01Icon } from 'hugeicons-react';
+import { CheckmarkCircle01Icon } from '@/components/ui/Icon';
 
 interface GuaranteeItem {
   title: string;

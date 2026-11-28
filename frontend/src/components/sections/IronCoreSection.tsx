@@ -1,7 +1,7 @@
 'use client';
 
 import { Card, CardHeader, CardDescription, CardContent } from '../reutilizables/card';
-import { Database, Activity, Zap } from 'lucide-react';
+import { Database, Activity, Zap } from '@/components/ui/Icon';
 import { AnimatedCounter } from '../ui/AnimatedCounter';
 
 export function IronCoreSection() {

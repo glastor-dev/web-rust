@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Star, StarHalf } from 'lucide-react';
+import { Star, StarHalf } from '@/components/ui/Icon';
 import type { Product } from '@/components/ui/ProductCard';
 
 interface ProductTabsProps {

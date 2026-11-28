@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { GithubIcon, InstagramIcon, Mail, TelegramIcon, WhatsAppIcon } from '@/components/ui/Icon';
 
 export function FooterSocial() {
   return (
@@ -11,70 +12,48 @@ export function FooterSocial() {
             target="_blank"
             rel="noopener noreferrer"
             title="GLASTOR Core en GitHub"
-            className="opacity-50 hover:opacity-100 hover:scale-110 transition-all"
+            aria-label="GLASTOR Core en GitHub"
+            className="text-zinc-400 hover:text-brand hover:scale-110 transition-all inline-flex items-center justify-center"
           >
-            <Image
-              src="/icons/github.svg"
-              alt="GitHub"
-              width={20}
-              height={20}
-              className="w-5 h-5 invert"
-            />
+            <GithubIcon className="w-5 h-5" />
           </a>
           <a
             href="https://wa.me/5491132578591"
             target="_blank"
             rel="noopener noreferrer"
-            className="opacity-50 hover:opacity-100 hover:text-brand hover:scale-110 transition-all"
+            title="Contactar por WhatsApp"
+            aria-label="Contactar por WhatsApp"
+            className="text-zinc-400 hover:text-brand hover:scale-110 transition-all inline-flex items-center justify-center"
           >
-            <Image
-              src="/icons/whatsapp.svg"
-              alt="WhatsApp"
-              width={20}
-              height={20}
-              className="w-5 h-5"
-            />
+            <WhatsAppIcon className="w-5 h-5" />
           </a>
           <a
             href="https://t.me/zerhocool"
             target="_blank"
             rel="noopener noreferrer"
-            className="opacity-50 hover:opacity-100 hover:text-brand hover:scale-110 transition-all"
+            title="Contactar por Telegram"
+            aria-label="Contactar por Telegram"
+            className="text-zinc-400 hover:text-brand hover:scale-110 transition-all inline-flex items-center justify-center"
           >
-            <Image
-              src="/icons/telegram.svg"
-              alt="Telegram"
-              width={20}
-              height={20}
-              className="w-5 h-5 invert"
-            />
+            <TelegramIcon className="w-5 h-5" />
           </a>
           <a
             href="https://instagram.com/glastorgroup"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Instagram"
-            className="opacity-50 hover:opacity-100 hover:scale-110 transition-all"
+            title="GLASTOR en Instagram"
+            aria-label="GLASTOR en Instagram"
+            className="text-zinc-400 hover:text-brand hover:scale-110 transition-all inline-flex items-center justify-center"
           >
-            <Image
-              src="/icons/instagram.svg"
-              alt="Instagram"
-              width={20}
-              height={20}
-              className="w-5 h-5 invert"
-            />
+            <InstagramIcon className="w-5 h-5" />
           </a>
           <a
             href="mailto:founder@glastor.es"
-            className="opacity-50 hover:opacity-100 hover:scale-110 transition-all"
+            title="Enviar correo a founder@glastor.es"
+            aria-label="Enviar correo a founder@glastor.es"
+            className="text-zinc-400 hover:text-brand hover:scale-110 transition-all inline-flex items-center justify-center"
           >
-            <Image
-              src="/icons/aws-res-amazon-simple-email-service-email.svg"
-              alt="Email"
-              width={20}
-              height={20}
-              className="w-5 h-5"
-            />
+            <Mail className="w-5 h-5" />
           </a>
         </div>
 

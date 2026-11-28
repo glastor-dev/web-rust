@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { PageHero } from '@/components/ui/PageHero';
 import { FinalCTA } from '@/components/sections/FinalCTA';
-import { Clock, ArrowUpRight, BookOpen, Terminal, Mail, ChevronDown } from 'lucide-react';
+import { Clock, ArrowUpRight, BookOpen, Terminal, Mail, ChevronDown } from '@/components/ui/Icon';
 import { TECH_ARTICLES, type TechFilter, type Intent } from '@/data/articles.data';
 
 const PILLAR_ITEMS: { id: Intent; label: string; description: string }[] = [
