@@ -32,12 +32,15 @@ Este monorepo impulsa **glastor.es**, combinando estética brutalista dark-tech 
 
 ## Funcionalidades Principales
 
-- **RFDs y Deep-Dives Técnicos (`/recursos/[slug]`):** 6 artículos técnicos SSG (`RFD-001` a `RFD-006`) con código Rust real, diagramas de arquitectura, checklist de producción, índice sticky y JSON-LD `TechArticle`.
+- **RFDs y Deep-Dives Técnicos (`/recursos/[slug]` + `/rss.xml`):** 7 artículos técnicos SSG (`RFD-001` a `RFD-007`, incluyendo `pii-veil`) con feed RSS 2.0/Atom, código Rust real, diagramas de arquitectura, checklist de producción y JSON-LD `TechArticle`.
+- **Playground Interactivo `pii-veil` en Vivo:** Sandbox 100% local en navegador (Home, `/proyectos` y `/en`) demostrando anonimización reversible de PII/secretos en microsegundos con vault de tokens.
+- **Oferta de Entrada Cerrada (Auditoría Rust 5 Días):** Bloque de conversión B2B (€2.500 precio fijo + Discovery técnico de 20 min en Cal.com) y **Manifiesto del Fundador** en primera persona.
+- **Landing Internacional (`/en`):** Versión ejecutiva en inglés con `hreflang` (`es` / `en` / `x-default`) y selector `ES / EN` en el header.
 - **Configurador de Arquitectura B2B (`/arquitectura`):** Estimación modular interactiva en **EUR** con conversión en vivo a **Pesos Argentinos (ARS — Euro Oficial venta)** vía DolarAPI/Bluelytics + caché local, descuentos automáticos por bundle y exportación de **Statement of Work (SOW) en PDF**.
 - **Casos de Éxito Verificables (`/proyectos`):** Pruebas técnicas reproducibles con comandos copiables (`cargo add`, `cargo install`, `run-all.sh`) y enlaces directos a `crates.io` y GitHub.
 - **Calculadora de ROI (`/servicios`):** Comparativa interactiva de ahorro cloud y latencia Rust vs. Node.js.
 - **Versionado Automático:** El footer inyecta automáticamente `v.<SemVer>+<git-sha>` en cada build y despliegue a DigitalOcean.
-- **SEO & GEO (`llms.txt`):** `sitemap.xml` dinámico, `robots.ts`, cabeceras de seguridad HTTP (`HSTS`, `X-Frame-Options`, `nosniff`, `Permissions-Policy`) y `public/llms.txt` actualizado para motores generativos.
+- **SEO & GEO (`llms.txt`):** `sitemap.xml` dinámico, `robots.ts`, `/rss.xml`, cabeceras de seguridad HTTP (`HSTS 1 año`, `X-Frame-Options`, `nosniff`, `Permissions-Policy`, sin `X-Powered-By`) y `public/llms.txt` actualizado para motores generativos.
 
 ---
 

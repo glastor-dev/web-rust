@@ -1,25 +1,30 @@
 # GLASTOR® — Rust Systems Engineering & @glastor-core
 
-> Consultora de ingeniería de software especializada en desarrollo backend en Rust, sistemas distribuidos de latencia sub-milisegundo y creadores del ecosistema open-source `@glastor-core`. Base: Madrid, España / Remoto Global.
+> Boutique independiente de ingeniería de software en Rust fundada por Andrés A. Cardoso en 2010. Especialistas en sistemas distribuidos de latencia sub-milisegundo, AI Privacy (DLP para LLMs/MCP) y creadores del ecosistema open-source `@glastor-core`. Base: Madrid, España / Remoto Global.
 
 ## Sitio Web & Servicios
-- [Inicio](https://glastor.es/): Manifiesto de ingeniería en Rust, benchmarks reproducibles y ecosistema `@glastor-core`.
-- [Servicios B2B](https://glastor.es/servicios): Desarrollo backend en Rust (Tokio, Axum, gRPC), migraciones legacy sin downtime, optimización cloud y calculadora de ROI.
-- [Proyectos & Casos de Éxito](https://glastor.es/proyectos): Arquitectura Dual-Core con pruebas técnicas reproducibles y comandos verificables.
+- [Inicio (ES)](https://glastor.es/): Manifiesto del Fundador, benchmarks reproducibles, playground en vivo de `pii-veil`, Auditoría Rust de 5 días y ecosistema `@glastor-core`.
+- [International Landing (EN)](https://glastor.es/en): English executive overview for Europe & US CTOs, live `pii-veil` sandbox, crates.io proof, and 5-Day Fixed-Price Rust Audit.
+- [Servicios B2B](https://glastor.es/servicios): Desarrollo backend en Rust (Tokio, Axum, gRPC), AI Privacy & MCP DLP, migraciones legacy sin downtime, calculadora de ROI y Auditoría Rust & Latencia en 5 Días (€2.500 precio fijo).
+- [Proyectos & Casos de Éxito](https://glastor.es/proyectos): Arquitectura Dual-Core con pruebas técnicas reproducibles, comandos verificables y playground interactivo `pii-veil`.
 - [Configurador de Arquitectura B2B](https://glastor.es/arquitectura): Estimador interactivo en EUR y ARS (Euro Oficial venta) con exportación a PDF (SOW).
-- [Nosotros](https://glastor.es/nosotros): Liderazgo técnico directo (Andres A. Cardoso) y evolución de Glastor desde 2010.
+- [Nosotros](https://glastor.es/nosotros): Liderazgo técnico directo del fundador (Andrés A. Cardoso — sin intermediarios ni delegación a juniors) y trayectoria desde 2010.
 - [Portal Legal](https://glastor.es/legales): Privacidad, condiciones B2B y marco RGPD.
 
-## Crates Publicados en crates.io (@glastor-core)
+## Oferta de Entrada Rápida (Precio Fijo)
+- **Auditoría Rust & Latencia en 5 Días (€2.500 EUR):** Profiling real de CPU/memoria y latencia p99, auditoría de seguridad (`unsafe`, RustSec, `byte-gauge` SBOM CycloneDX), hoja de ruta ejecutable y sesión técnica de 60 min con tu CTO. 100% acreditable si avanzas a implementación.
+
+## Crates & Repositorios Open-Source (@glastor-core)
+- [pii-veil](https://crates.io/crates/pii-veil) ([Demo WASM](https://pii-veil.glastor.es) · [GitHub](https://github.com/glastor-core/pii-veil)): Anonimizador reversible de PII y secretos en Rust para LLMs, agentes MCP y streams SSE (165 µs · ~212x más rápido que Microsoft Presidio).
 - [hyper64](https://crates.io/crates/hyper64): Motor Base64 SIMD zero-allocation (`#![no_std]`, AVX-512 / ARM NEON, 10–25 GiB/s).
 - [byte-gauge](https://crates.io/crates/byte-gauge): Auditor estático SIMD para binarios ELF/PE/Mach-O/Wasm con hardening `checksec`, SBOM CycloneDX 1.5 y SARIF.
 - [glastor-aria-core](https://crates.io/crates/glastor-aria-core): Primitivas determinísticas de accesibilidad WAI-ARIA 1.2 en Rust puro sin dependencias Node.
-
-## Benchmarks & Código Abierto
-- [Organización GitHub @glastor-core](https://github.com/glastor-core)
+- [spec-stream](https://github.com/glastor-core/spec-stream): Streaming determinístico y validación de contratos para pipelines de ingeniería.
 - [Harness Reproducible de Benchmarks (k6 / wrk / Docker)](https://github.com/glastor-core/benchmarks): Comparativa apples-to-apples entre Rust (Axum), Go (Gin), Node.js (Fastify) y Python (FastAPI).
 
-## RFDs y Deep-Dives Técnicos (/recursos)
+## RFDs y Deep-Dives Técnicos (/recursos · RSS)
+- [Feed RSS 2.0 / Atom de todos los RFDs](https://glastor.es/rss.xml)
+- [RFD-007: Anonimizador PII reversible en 165 µs para LLMs y MCP en Rust (pii-veil)](https://glastor.es/recursos/pii-veil-sub-millisecond-llm-anonymizer)
 - [RFD-001: Gestión de memoria en Rust en Microservicios Críticos](https://glastor.es/recursos/rust-memory)
 - [RFD-002: Reduciendo imágenes Docker a 15MB con distroless y cargo-chef](https://glastor.es/recursos/docker-optimization)
 - [RFD-003: Orquestación Zero-Downtime de Rust en Kubernetes](https://glastor.es/recursos/k8s-rust)
@@ -27,6 +32,7 @@
 - [RFD-005: WebSockets a escala masiva con Tokio + Axum](https://glastor.es/recursos/rust-websockets)
 - [RFD-006: Patrones para migrar Oracle/ERP Legacy con Strangler Fig](https://glastor.es/recursos/legacy-migration)
 
-## Contacto Directo de Ingeniería
-- Email: founder@glastor.es
-- Agenda técnica (30 min): https://cal.com/glastor
+## Contacto Directo de Ingeniería (Sin Comerciales)
+- Email directo del fundador: founder@glastor.es
+- Agenda técnica Discovery (20 min): https://cal.com/glastor
+- GitHub Open-Source: https://github.com/glastor-core

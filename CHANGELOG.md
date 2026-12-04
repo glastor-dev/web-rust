@@ -30,6 +30,21 @@ Este proyecto se adhiere a:
 
 ## [Unreleased]
 
+### Added
+- **Landing Internacional (`/en`):** Versión ejecutiva en inglés con `hreflang` (`es`/`en`/`x-default`), selector `ES / EN` en `Header.tsx` y entrada en `sitemap.ts`.
+- **Feed RSS 2.0 / Atom (`/rss.xml`):** Distribución estática de los 7 RFDs (`RFD-001`..`RFD-007`) con enlace `<link rel="alternate">` en `layout.tsx`.
+- **Playground Interactivo `pii-veil` (`PiiVeilPlayground.tsx`):** Sandbox local en navegador (0% red) en Home, `/proyectos` y `/en` con anonimización reversible en microsegundos y vault de tokens.
+- **Auditoría Rust & Latencia en 5 Días (`RustAuditOfferSection.tsx`):** Oferta B2B de entrada cerrada (€2.500 fijo) + CTA directo de Discovery 20 min en Cal.com.
+- **Manifiesto del Fundador (`FounderManifestoSection.tsx`):** Bloque en primera persona en Home y `/en`, protagonismo en posición #2 de `/nosotros` y bio actualizada vinculada a `@glastor-core`.
+
+### Changed
+- **Hardening & Seguridad:** `poweredByHeader: false` en `next.config.ts`, HSTS 12 meses (`max-age=31536000`) en Cloudflare, `overrides` de seguridad en `frontend/package.json` (`cross-spawn`, `dompurify`, `vite`), consolidación en `bun.lock` único (eliminando `pnpm-lock.yaml` duplicado) y actualización completa de `public/llms.txt`.
+- **Archivo de Tienda Legacy (`archive/store-v1`):** Rutas `/tienda`, `/checkout`, `/cuenta` y `/glastor-sys-admin` archivadas en la rama `archive/ecommerce-store` y tag `archive/store-v1`, dejando `master` 100% estático (22/22 rutas SSG) mientras se conservan intactos `/arrepentimiento` y `DATAWEB` de AFIP.
+
+### Fixed
+- **Marquee `TrustBar.tsx`:** Envuelto `<img>` en contenedor `shrink-0` fijo para eliminar el solapamiento con `<Sparkles />` en responsive (`/servicios`).
+- **Coherencia de Sede & Footer:** Corregida sede a `Madrid, España · Remoto Global` en `WhyGlastorSection.tsx` y eliminado el sello decorativo `ISO 27001` en `FooterSocial.tsx`.
+
 ---
 
 ## [1.1.0] - 2026-11-28
