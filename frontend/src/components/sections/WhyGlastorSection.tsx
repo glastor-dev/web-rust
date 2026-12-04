@@ -63,15 +63,15 @@ const reasons = [
     ],
   },
   {
-    title: 'Marca registrada y profesionalidad',
+    title: 'Boutique independiente y marca registrada',
     description:
-      'En 2025 registramos Glastor como marca en el INPI. No somos aficionados, somos profesionales comprometidos con la excelencia.',
+      'En 2025 registramos GLASTOR® en el INPI y publicamos nuestro core en @glastor-core. No somos una consultora masiva que delega a juniors: lidero personalmente cada arquitectura.',
     points: [
       'Marca registrada INPI 2025',
-      'Empresa establecida desde 2010',
-      'Sede en Girona desde 2023',
-      'Equipo técnico dedicado',
-      'Metodología probada y documentada',
+      'Trayectoria ininterrumpida desde 2010',
+      'Sede en Madrid, España · Remoto Global',
+      'Ejecución directa del fundador (sin intermediarios)',
+      'Código open-source auditable en @glastor-core',
     ],
   },
 ];

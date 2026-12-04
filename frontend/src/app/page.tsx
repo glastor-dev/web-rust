@@ -5,6 +5,7 @@ import { RustBenchmarksSection } from '@/components/sections/RustBenchmarksSecti
 import { GlastorCoreEcosystemSection } from '@/components/sections/GlastorCoreEcosystemSection';
 import { PiiVeilPlayground } from '@/components/sections/PiiVeilPlayground';
 import { RustAuditOfferSection } from '@/components/sections/RustAuditOfferSection';
+import { FounderManifestoSection } from '@/components/sections/FounderManifestoSection';
 import { NavigationTeasersGrid } from '@/components/sections/NavigationTeasersGrid';
 import { WhyGlastorSection } from '@/components/sections/WhyGlastorSection';
 
@@ -68,6 +69,7 @@ export default function HomePage() {
       <GlastorCoreEcosystemSection />
       <PiiVeilPlayground />
       <RustAuditOfferSection />
+      <FounderManifestoSection />
       <NavigationTeasersGrid />
       <WhyGlastorSection />
     </main>

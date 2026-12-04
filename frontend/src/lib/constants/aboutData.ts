@@ -1,11 +1,11 @@
 export const TEAM_MEMBERS = [
   {
-    name: 'Andres A. Cardoso',
-    role: 'Fundador, CEO & Arquitecto Jefe',
+    name: 'Andrés A. Cardoso',
+    role: 'Fundador & Arquitecto de Sistemas Rust',
     image:
       'https://res.cloudinary.com/dzualplqi/image/upload/v1783985243/andres-fundador_o9kzlf.png',
-    specialty: 'Rust y sistemas distribuidos',
-    bio: 'Lidera la ejecución de arquitecturas críticas y la reducción de latencia en producción.',
+    specialty: 'Rust · SIMD · Sistemas Distribuidos · AI Privacy (@glastor-core)',
+    bio: 'Fundé GLASTOR® en 2010 porque me cansé de ver proyectos críticos arruinados por capas comerciales y código delegado a juniors. Hoy diseño, perfilo y escribo personalmente cada arquitectura en Rust y mantengo en abierto el ecosistema @glastor-core (pii-veil, hyper64, byte-gauge, glastor-aria-core). Si trabajas con Glastor, hablas y construyes directamente conmigo.',
   },
 ];
 

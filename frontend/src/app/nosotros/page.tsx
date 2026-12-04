@@ -17,14 +17,15 @@ export default function Nosotros() {
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
       <CompanyStatsHero />
+
+      {/* 2. Liderazgo Técnico Directo (Fundador en posición protagonista) */}
+      <TeamSection />
+
       <MissionVision />
       <EvolutionTimeline />
       <PhilosophySection />
 
-      {/* 4. Liderazgo y Núcleo Operativo */}
-      <TeamSection />
-
-      {/* 5. Cierre y Conversión Directa */}
+      {/* 6. Cierre y Conversión Directa */}
       <FinalCTA />
     </div>
   );

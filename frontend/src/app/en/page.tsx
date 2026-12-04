@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/Icon';
 import { PiiVeilPlayground } from '@/components/sections/PiiVeilPlayground';
 import { RustAuditOfferSection } from '@/components/sections/RustAuditOfferSection';
+import { FounderManifestoSection } from '@/components/sections/FounderManifestoSection';
 
 export const metadata: Metadata = {
   title: {
@@ -314,6 +315,9 @@ export default function EnglishHomePage() {
 
       {/* 5-Day Fixed-Price Audit */}
       <RustAuditOfferSection lang="en" />
+
+      {/* Founder Manifesto */}
+      <FounderManifestoSection lang="en" />
 
       {/* RFDs & RSS Footer Banner */}
       <section className="py-16 px-6 md:px-12 max-w-7xl mx-auto border-t border-white/10">

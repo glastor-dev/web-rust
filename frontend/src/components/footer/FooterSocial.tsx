@@ -62,6 +62,7 @@ export function FooterSocial() {
             href="https://auth.afip.gob.ar/contribuyente_/login.xhtml"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Data Fiscal AFIP"
             className="relative block h-14 w-10 opacity-60 hover:opacity-100 transition-opacity"
           >
             <Image
@@ -72,13 +73,6 @@ export function FooterSocial() {
               className="object-contain rounded-sm grayscale hover:grayscale-0 transition-all duration-300"
             />
           </a>
-          <Image
-            src="https://res.cloudinary.com/dzualplqi/image/upload/f_auto,q_auto,w_60/v1783566465/iso-27001_hzcz5n.webp"
-            alt="ISO 27001 Certified"
-            width={100}
-            height={100}
-            className="h-14 w-auto object-contain opacity-60 hover:opacity-100 transition-opacity rounded-sm grayscale hover:grayscale-0"
-          />
         </div>
       </div>
     </div>

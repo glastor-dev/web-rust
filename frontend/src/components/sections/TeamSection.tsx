@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react';
 import Link from 'next/link';
-import { ArrowUpRight, Mail, GithubIcon } from '@/components/ui/Icon';
+import { ArrowUpRight, Calendar, GithubIcon, Mail } from '@/components/ui/Icon';
 import { SectionHeader } from '../ui/SectionHeader';
 import { TEAM_MEMBERS as teamMembers } from '@/lib/constants/aboutData';
 
@@ -75,14 +75,15 @@ export const TeamSection = () => {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-4 border-t border-white/10 pt-6">
-                  <Link
-                    href="/servicios"
-                    className="inline-flex items-center gap-1.5 text-brand hover:text-white transition-colors text-xs font-mono uppercase tracking-widest"
+                  <a
+                    href="https://cal.com/glastor"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand text-black font-bold hover:bg-white transition-colors text-xs font-mono uppercase tracking-widest"
                   >
-                    <span>Ver servicios</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
-                  <span className="text-white/15">|</span>
+                    <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Discovery 20 min</span>
+                  </a>
                   <a
                     href="mailto:founder@glastor.es"
                     className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-brand transition-colors text-xs font-mono"
@@ -100,6 +101,14 @@ export const TeamSection = () => {
                     <GithubIcon className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>@glastor-core</span>
                   </a>
+                  <span className="text-white/15">|</span>
+                  <Link
+                    href="/servicios"
+                    className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-brand transition-colors text-xs font-mono uppercase tracking-widest"
+                  >
+                    <span>Servicios</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
             </motion.div>
