@@ -7,6 +7,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Rutas activas de Glastor (Consultora e Ingeniería de Software en Rust)
   const routes = [
     { route: '', priority: 1.0, changeFrequency: 'weekly' as const },
+    { route: '/en', priority: 0.95, changeFrequency: 'weekly' as const },
     { route: '/servicios', priority: 0.9, changeFrequency: 'weekly' as const },
     { route: '/proyectos', priority: 0.9, changeFrequency: 'weekly' as const },
     { route: '/nosotros', priority: 0.8, changeFrequency: 'monthly' as const },

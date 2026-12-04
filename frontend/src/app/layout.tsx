@@ -159,6 +159,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href={MATERIAL_SYMBOLS_URL} />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="GLASTOR® RFDs & Ingeniería Rust"
+          href="https://glastor.es/rss.xml"
+        />
         <link rel="preconnect" href="https://us.i.posthog.com" />
         <link rel="preconnect" href="https://res.cloudinary.com" />
       </head>

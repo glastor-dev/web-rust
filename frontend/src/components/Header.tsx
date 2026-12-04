@@ -154,7 +154,15 @@ export default function Header() {
           </nav>
 
           {/* Desktop Right CTAs - Active from xl (1280px+) */}
-          <div className="hidden xl:flex items-center gap-4">
+          <div className="hidden xl:flex items-center gap-3">
+            <Link
+              href={pathname === '/en' ? '/' : '/en'}
+              aria-label={pathname === '/en' ? 'Cambiar a Español' : 'Switch to English'}
+              className="px-2.5 py-1.5 font-mono text-[11px] tracking-widest uppercase border border-white/10 hover:border-brand/40 text-zinc-400 hover:text-brand transition-colors"
+            >
+              {pathname === '/en' ? 'ES' : 'EN'}
+            </Link>
+
             <a
               href="https://github.com/glastor-core"
               target="_blank"
@@ -181,6 +189,13 @@ export default function Header() {
 
           {/* Compact / Mobile Actions & Menu Toggle (shown below xl) */}
           <div className="xl:hidden flex items-center gap-2 sm:gap-3">
+            <Link
+              href={pathname === '/en' ? '/' : '/en'}
+              aria-label={pathname === '/en' ? 'Cambiar a Español' : 'Switch to English'}
+              className="px-2.5 h-8 sm:h-9 inline-flex items-center justify-center font-mono text-[10px] sm:text-xs tracking-widest uppercase border border-white/10 hover:border-brand/40 text-zinc-400 hover:text-brand transition-colors"
+            >
+              {pathname === '/en' ? 'ES' : 'EN'}
+            </Link>
             <Button
               asChild
               variant="default"

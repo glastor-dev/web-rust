@@ -63,22 +63,24 @@ export function TrustBar({ variant = 'trust' }: { variant?: 'trust' | 'tech' }) 
               key={idx}
               className="flex items-center group-hover:opacity-100 opacity-80 hover:opacity-100! transition-opacity duration-300"
             >
-              <div className="flex items-center gap-8 md:gap-24 pl-8 md:pl-24">
+              <div className="flex items-center gap-10 md:gap-20 pl-10 md:pl-20 shrink-0">
                 {variant === 'tech' && 'icon' in signal && typeof signal.icon === 'string' ? (
-                  <div className="flex items-center gap-4 md:gap-6">
-                    <img
-                      src={signal.icon}
-                      alt={signal.name}
-                      width={56}
-                      height={56}
-                      className="w-10 h-10 md:w-14 md:h-14 object-contain"
-                    />
-                    <span className="text-2xl md:text-4xl font-extrabold tracking-tight transition-colors duration-500 text-zinc-300 hover:text-white cursor-default block py-1 leading-normal">
+                  <div className="flex items-center gap-4 md:gap-6 shrink-0">
+                    <div className="w-10 h-10 md:w-14 md:h-14 shrink-0 flex items-center justify-center">
+                      <img
+                        src={signal.icon}
+                        alt={signal.name}
+                        width={56}
+                        height={56}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    <span className="text-2xl md:text-4xl font-extrabold tracking-tight transition-colors duration-500 text-zinc-300 hover:text-white cursor-default block py-1 leading-normal shrink-0">
                       {signal.name}
                     </span>
                   </div>
                 ) : (
-                  <span className="text-2xl md:text-4xl font-extrabold tracking-tight transition-colors duration-500 text-zinc-300 hover:text-white cursor-default block py-1 leading-normal">
+                  <span className="text-2xl md:text-4xl font-extrabold tracking-tight transition-colors duration-500 text-zinc-300 hover:text-white cursor-default block py-1 leading-normal shrink-0">
                     {signal.name}
                   </span>
                 )}

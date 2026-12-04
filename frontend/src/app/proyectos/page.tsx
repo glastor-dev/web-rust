@@ -9,6 +9,7 @@ import type { ProjectCategory } from '@/lib/data/caseStudies';
 import { ProjectsFilterSection } from '@/components/sections/Proyectos/ProjectsFilterSection';
 import { DetailedCaseStudy } from '@/components/sections/Proyectos/DetailedCaseStudy';
 import { GlobalMetricsSection } from '@/components/sections/Proyectos/GlobalMetricsSection';
+import { PiiVeilPlayground } from '@/components/sections/PiiVeilPlayground';
 import { FinalCTA } from '@/components/sections/FinalCTA';
 
 export default function Proyectos() {
@@ -102,6 +103,9 @@ export default function Proyectos() {
           </div>
         )}
       </div>
+
+      {/* Playground interactivo pii-veil */}
+      <PiiVeilPlayground />
 
       {/* Métricas Globales */}
       <GlobalMetricsSection />

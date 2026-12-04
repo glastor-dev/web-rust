@@ -26,6 +26,7 @@ function resolveAppVersion(): string {
 }
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   env: {
     NEXT_PUBLIC_APP_VERSION: resolveAppVersion(),
   },

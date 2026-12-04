@@ -3,6 +3,8 @@ import HeroSection from '@/components/HeroSection';
 import { IronCoreSection } from '@/components/sections/IronCoreSection';
 import { RustBenchmarksSection } from '@/components/sections/RustBenchmarksSection';
 import { GlastorCoreEcosystemSection } from '@/components/sections/GlastorCoreEcosystemSection';
+import { PiiVeilPlayground } from '@/components/sections/PiiVeilPlayground';
+import { RustAuditOfferSection } from '@/components/sections/RustAuditOfferSection';
 import { NavigationTeasersGrid } from '@/components/sections/NavigationTeasersGrid';
 import { WhyGlastorSection } from '@/components/sections/WhyGlastorSection';
 
@@ -12,6 +14,14 @@ export const metadata: Metadata = {
   },
   description:
     'Consultora de ingeniería de software en Rust. Creadores del ecosistema open-source GLASTOR® Core: motores SIMD (hyper64), runtimes de sub-milisegundo y arquitecturas backend de misión crítica.',
+  alternates: {
+    canonical: 'https://glastor.es/',
+    languages: {
+      es: 'https://glastor.es/',
+      en: 'https://glastor.es/en',
+      'x-default': 'https://glastor.es/',
+    },
+  },
   openGraph: {
     title: 'Glastor | Ingeniería de Software en Rust & Ecosistema GLASTOR® Core',
     description:
@@ -56,6 +66,8 @@ export default function HomePage() {
       <IronCoreSection />
       <RustBenchmarksSection />
       <GlastorCoreEcosystemSection />
+      <PiiVeilPlayground />
+      <RustAuditOfferSection />
       <NavigationTeasersGrid />
       <WhyGlastorSection />
     </main>
