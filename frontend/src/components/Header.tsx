@@ -61,13 +61,23 @@ export default function Header() {
     setMobileMenuOpen(false);
   }, [pathname]);
 
-  const navLinks = [
-    { name: 'Inicio', path: '/' },
-    { name: 'Servicios', path: '/servicios' },
-    { name: 'Proyectos', path: '/proyectos' },
-    { name: 'Nosotros', path: '/nosotros' },
-    { name: 'Recursos', path: '/recursos' },
-  ];
+  const isEn = pathname === '/en';
+
+  const navLinks = isEn
+    ? [
+        { name: 'Home', path: '/en' },
+        { name: 'Services', path: '/servicios' },
+        { name: 'Projects', path: '/proyectos' },
+        { name: 'About', path: '/nosotros' },
+        { name: 'Resources', path: '/recursos' },
+      ]
+    : [
+        { name: 'Inicio', path: '/' },
+        { name: 'Servicios', path: '/servicios' },
+        { name: 'Proyectos', path: '/proyectos' },
+        { name: 'Nosotros', path: '/nosotros' },
+        { name: 'Recursos', path: '/recursos' },
+      ];
 
   const closeMenu = useCallback(() => setMobileMenuOpen(false), []);
 
@@ -181,7 +191,7 @@ export default function Header() {
               className="px-6 tracking-widest text-xs font-bold uppercase rounded-none h-10 bg-brand text-black hover:bg-white hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(0,255,102,0.15)] hover:shadow-[0_0_25px_rgba(0,255,102,0.3)] transition-all flex items-center gap-2"
             >
               <Link href="/arquitectura">
-                Configurador B2B
+                {isEn ? 'B2B Configurator' : 'Configurador B2B'}
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </Button>
@@ -203,7 +213,7 @@ export default function Header() {
               className="px-3 sm:px-4 h-8 sm:h-9 text-[10px] sm:text-xs font-mono uppercase tracking-widest bg-brand text-black font-bold rounded-none hover:bg-white hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5"
             >
               <Link href="/arquitectura">
-                <span>Cotizar</span>
+                <span>{isEn ? 'Quote' : 'Cotizar'}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 hidden sm:inline-flex" />
               </Link>
             </Button>
@@ -290,7 +300,9 @@ export default function Header() {
                   onClick={closeMenu}
                 >
                   <Link href="/arquitectura">
-                    <span>Configurar Arquitectura B2B</span>
+                    <span>
+                      {isEn ? 'Configure B2B Architecture' : 'Configurar Arquitectura B2B'}
+                    </span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </Button>

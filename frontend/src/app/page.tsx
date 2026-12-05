@@ -6,6 +6,7 @@ import { GlastorCoreEcosystemSection } from '@/components/sections/GlastorCoreEc
 import { PiiVeilPlayground } from '@/components/sections/PiiVeilPlayground';
 import { RustAuditOfferSection } from '@/components/sections/RustAuditOfferSection';
 import { FounderManifestoSection } from '@/components/sections/FounderManifestoSection';
+import { ClientTestimonialsSection } from '@/components/sections/ClientTestimonialsSection';
 import { NavigationTeasersGrid } from '@/components/sections/NavigationTeasersGrid';
 import { WhyGlastorSection } from '@/components/sections/WhyGlastorSection';
 
@@ -69,6 +70,7 @@ export default function HomePage() {
       <GlastorCoreEcosystemSection />
       <PiiVeilPlayground />
       <RustAuditOfferSection />
+      <ClientTestimonialsSection />
       <FounderManifestoSection />
       <NavigationTeasersGrid />
       <WhyGlastorSection />

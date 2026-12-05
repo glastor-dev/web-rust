@@ -58,7 +58,6 @@ export default function Legales() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <meta name="robots" content="noindex" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="mb-16">
@@ -72,9 +71,9 @@ export default function Legales() {
           {/* Sidebar / Menu */}
           <div className="w-full md:w-1/3 lg:w-1/4 shrink-0">
             <div className="sticky top-32">
-              <h3 className="text-zinc-500 font-mono text-xs uppercase tracking-widest mb-6">
+              <h2 className="text-zinc-400 font-mono text-xs uppercase tracking-widest mb-6">
                 Documentos
-              </h3>
+              </h2>
 
               <nav className="flex flex-col space-y-2">
                 {legalDocuments.map((doc) => {

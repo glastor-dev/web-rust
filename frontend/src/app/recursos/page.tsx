@@ -81,6 +81,22 @@ export default function Recursos() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Sidebar */}
           <aside className="lg:col-span-4 xl:col-span-4 space-y-6">
+            <div className="border border-brand/30 bg-[#0a0a0a] p-5 flex items-center justify-between gap-4">
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-brand block mb-1">
+                  // FEED RSS 2.0 / ATOM
+                </span>
+                <p className="text-xs text-zinc-400">Recibe cada nuevo RFD en tu lector técnico.</p>
+              </div>
+              <a
+                href="/rss.xml"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-brand text-black font-mono text-[11px] font-bold uppercase tracking-widest hover:bg-white transition-colors shrink-0"
+              >
+                <span>RSS</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
+
             <div className="border border-white/10 bg-[#0a0a0a] p-6">
               <div className="flex items-center gap-2 text-brand mb-4">
                 <BookOpen className="w-4 h-4" aria-hidden="true" />

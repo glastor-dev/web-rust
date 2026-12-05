@@ -8,6 +8,7 @@ import ServicesListSection from '@/components/sections/ServicesListSection';
 import { ProcessSection } from '@/components/sections/ProcessSection';
 import { GuaranteesSection } from '@/components/sections/GuaranteesSection';
 import { RustAuditOfferSection } from '@/components/sections/RustAuditOfferSection';
+import { ClientTestimonialsSection } from '@/components/sections/ClientTestimonialsSection';
 import { FinalCTA } from '@/components/sections/FinalCTA';
 
 export const metadata: Metadata = {
@@ -51,6 +52,9 @@ export default function Servicios() {
 
       {/* 5.5 Oferta de Entrada Cerrada: Auditoría Rust 5 Días */}
       <RustAuditOfferSection />
+
+      {/* 5.8 Resultados y Feedback B2B */}
+      <ClientTestimonialsSection />
 
       {/* 6. Llamada a la Acción B2B */}
       <FinalCTA />

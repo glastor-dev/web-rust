@@ -64,13 +64,20 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     init_db(&pool).await?;
 
-    let resend_api_key = env::var("RESEND_API_KEY").unwrap_or_else(|_| "fake_key".to_string());
+    let resend_api_key = env::var("RESEND_API_KEY").unwrap_or_else(|_| {
+        tracing::warn!("RESEND_API_KEY is not set; email delivery will be disabled");
+        String::new()
+    });
     let resend_from_email =
         env::var("RESEND_FROM_EMAIL").unwrap_or_else(|_| "founder@glastor.es".to_string());
-    let analytics_salt =
-        env::var("ANALYTICS_SALT").unwrap_or_else(|_| "glastor_default_salt_2026".to_string());
-    let turnstile_secret_key = env::var("TURNSTILE_SECRET_KEY")
-        .unwrap_or_else(|_| "1x0000000000000000000000000000000AA".to_string());
+    let analytics_salt = env::var("ANALYTICS_SALT").unwrap_or_else(|_| {
+        tracing::warn!("ANALYTICS_SALT is not set; generating ephemeral per-boot salt");
+        uuid::Uuid::new_v4().to_string()
+    });
+    let turnstile_secret_key = env::var("TURNSTILE_SECRET_KEY").unwrap_or_else(|_| {
+        tracing::warn!("TURNSTILE_SECRET_KEY is not set; Turnstile verification will reject requests");
+        String::new()
+    });
 
     let state = Arc::new(AppState {
         http_client: Client::new(),
