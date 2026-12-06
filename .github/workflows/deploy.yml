@@ -145,10 +145,11 @@ jobs:
 
               cat << 'EOF' > Dockerfile
             FROM debian:bookworm-slim
-            RUN apt-get update && apt-get install -y libssl3 ca-certificates sqlite3 && rm -rf /var/lib/apt/lists/*
+            RUN apt-get update && apt-get install -y --no-install-recommends libssl3 ca-certificates && rm -rf /var/lib/apt/lists/* && useradd --system --uid 10001 --create-home appuser
             WORKDIR /app
             COPY backend-binary /usr/local/bin/backend
-            COPY migrations ./migrations
+            COPY --chown=appuser:appuser migrations ./migrations
+            USER appuser
             EXPOSE 3001
             CMD ["backend"]
             EOF
