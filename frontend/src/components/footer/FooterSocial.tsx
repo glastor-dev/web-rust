@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { GithubIcon, InstagramIcon, Mail, TelegramIcon, WhatsAppIcon } from '@/components/ui/Icon';
+import { GithubIcon, InstagramIcon, Mail, WhatsAppIcon } from '@/components/ui/Icon';
 
 export function FooterSocial() {
   return (
@@ -28,17 +28,7 @@ export function FooterSocial() {
             <WhatsAppIcon className="w-5 h-5" />
           </a>
           <a
-            href="https://t.me/zerhocool"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Contactar por Telegram"
-            aria-label="Contactar por Telegram"
-            className="text-zinc-400 hover:text-brand hover:scale-110 transition-all inline-flex items-center justify-center"
-          >
-            <TelegramIcon className="w-5 h-5" />
-          </a>
-          <a
-            href="https://instagram.com/glastorgroup"
+            href="https://www.instagram.com/glastorgroup/"
             target="_blank"
             rel="noopener noreferrer"
             title="GLASTOR en Instagram"
