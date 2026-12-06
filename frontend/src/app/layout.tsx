@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Red_Hat_Text, Red_Hat_Display, Red_Hat_Mono } from 'next/font/google';
 import '../index.css';
 import { ClientLayout } from './ClientLayout';
+import { SEO } from '@/components/SEO';
 
 const redHatText = Red_Hat_Text({
   subsets: ['latin'],
@@ -167,6 +168,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <link rel="preconnect" href="https://us.i.posthog.com" />
         <link rel="preconnect" href="https://res.cloudinary.com" />
+        <SEO />
       </head>
       <body className="bg-transparent min-h-screen text-white font-sans overflow-x-hidden selection:bg-brand selection:text-black relative">
         <PremiumBackground baseColor="#050505" />
