@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
+import { captureClientException } from '@/providers/PostHogProvider';
 import { Button } from '@/components/reutilizables/button';
 import { Card } from '@/components/reutilizables/card';
 
@@ -65,6 +66,7 @@ export default function Arrepentimiento() {
       toast.success('Solicitud de revocación registrada correctamente.');
     } catch (err) {
       console.error(err);
+      captureClientException(err, { area: 'arrepentimiento_form' });
       const fallbackMsg =
         'No pudimos registrar la solicitud automáticamente. Puedes enviarla de inmediato por correo a founder@glastor.es indicando tu ID de contrato.';
       setSubmitError(fallbackMsg);

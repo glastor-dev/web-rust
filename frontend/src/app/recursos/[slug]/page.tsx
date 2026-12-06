@@ -44,6 +44,9 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   return {
     title: `${article.title} (${article.rfdId})`,
     description: article.subtitle,
+    alternates: {
+      canonical: `https://glastor.es/recursos/${article.id}`,
+    },
     openGraph: {
       title: article.title,
       description: article.subtitle,

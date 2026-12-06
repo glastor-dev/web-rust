@@ -31,19 +31,38 @@ Este proyecto se adhiere a:
 ## [Unreleased]
 
 ### Added
-- **Landing Internacional (`/en`):** Versión ejecutiva en inglés con `hreflang` (`es`/`en`/`x-default`), selector `ES / EN` en `Header.tsx` y entrada en `sitemap.ts`.
-- **Feed RSS 2.0 / Atom (`/rss.xml`):** Distribución estática de los 7 RFDs (`RFD-001`..`RFD-007`) con enlace `<link rel="alternate">` en `layout.tsx`.
-- **Playground Interactivo `pii-veil` (`PiiVeilPlayground.tsx`):** Sandbox local en navegador (0% red) en Home, `/proyectos` y `/en` con anonimización reversible en microsegundos y vault de tokens.
+- **HUD Rail & Command Palette (`Header.tsx`, `CommandPalette.tsx`):** Rediseño del header como HUD Rail compacto (`h-14`) con barra de progreso de lectura (`#00ff66`), píldora activa animada (`layoutId`), controles `h-9` unificados, objetivos táctiles WCAG `44×44px` en móvil y paleta de comandos bilingüe (`⌘K` / `Ctrl+K`) con navegación por teclado (`↑↓`/`↵`/`ESC`) y búsqueda instantánea sobre rutas, los 7 RFDs, crates `@glastor-core` y acciones rápidas.
+- **Consentimiento de Cookies RGPD/AEPD (`CookieConsentBanner.tsx`):** Banner brutalista bilingüe en esquina inferior izquierda sin *dark patterns* (`Solo esenciales` y `Aceptar analítica` con igual peso visual + enlace a `/legales#cookies`), gating estricto de `PostHogProvider.tsx` bajo `glastor_cookie_consent === 'analytics'`.
+- **Observabilidad de Errores Opt-In (`PostHogProvider.tsx`):** Habilitado PostHog Exception Autocapture (`capture_exceptions`) y helper `captureClientException()` conectado al generador PDF SOW (`/arquitectura`) y formulario de `/arrepentimiento`.
+- **Landing Internacional (`/en`):** Versión ejecutiva en inglés con etiquetas contextuales en Header, `hreflang` (`es`/`en`/`x-default`), selector `ES / EN` y alternancias en `sitemap.ts`.
+- **Feed RSS 2.0 / Atom (`/rss.xml`):** Distribución estática de los 7 RFDs (`RFD-001`..`RFD-007`) con enlace `<link rel="alternate">` en `layout.tsx` y cobertura de tests unitarios (`route.test.ts`).
+- **Playground Interactivo `pii-veil` (`PiiVeilPlayground.tsx`, `piiVeilEngine.ts`):** Sandbox local en navegador (0% red) en Home, `/proyectos` y `/en` con anonimización reversible en microsegundos, vault de tokens y suite unitaria dedicada (`piiVeilEngine.test.ts`).
 - **Auditoría Rust & Latencia en 5 Días (`RustAuditOfferSection.tsx`):** Oferta B2B de entrada cerrada (€2.500 fijo) + CTA directo de Discovery 20 min en Cal.com.
-- **Manifiesto del Fundador (`FounderManifestoSection.tsx`):** Bloque en primera persona en Home y `/en`, protagonismo en posición #2 de `/nosotros` y bio actualizada vinculada a `@glastor-core`.
+- **Manifiesto del Fundador & Testimonios B2B (`FounderManifestoSection.tsx`, `ClientTestimonialsSection.tsx`):** Bloque en primera persona en Home, `/en` y posición #2 de `/nosotros`, junto a sección bilingüe de testimonios verificables.
+- **Versión y Fecha Automática en `/legales`:** Inyección en build-time de `NEXT_PUBLIC_BUILD_DATE` (`resolveBuildDate()` en `next.config.ts`) junto a `NEXT_PUBLIC_APP_VERSION`, reemplazando la fecha fija `"Julio 2026"`.
+- **Calidad, Dead-Code & Accesibilidad Automatizada:** Integración de `knip` (`frontend/knip.json`, `bun run check:deadcode`), `@axe-core/playwright` (`frontend/e2e/a11y.spec.ts`, `bun run test:a11y`), 6 nuevos tests unitarios (total 9/9 en Vitest) y `backend/deny.toml` (`cargo-deny`).
+- **Healthcheck & Graceful Shutdown en Rust (`backend/src/main.rs`):** Endpoint `GET /api/health` y apagado ordenado (`with_graceful_shutdown` para `Ctrl+C` y `SIGTERM` + `db_pool.close().await`).
 
 ### Changed
-- **Hardening & Seguridad:** `poweredByHeader: false` en `next.config.ts`, HSTS 12 meses (`max-age=31536000`) en Cloudflare, `overrides` de seguridad en `frontend/package.json` (`cross-spawn`, `dompurify`, `vite`), consolidación en `bun.lock` único (eliminando `pnpm-lock.yaml` duplicado) y actualización completa de `public/llms.txt`.
-- **Archivo de Tienda Legacy (`archive/store-v1`):** Rutas `/tienda`, `/checkout`, `/cuenta` y `/glastor-sys-admin` archivadas en la rama `archive/ecommerce-store` y tag `archive/store-v1`, dejando `master` 100% estático (22/22 rutas SSG) mientras se conservan intactos `/arrepentimiento` y `DATAWEB` de AFIP.
+- **Escaparate `@glastor-core` Expandible (`GlastorCoreEcosystemSection.tsx`):** Muestra inicialmente los 4 repos flagship en grilla simétrica 1×4 con botón `Ver ecosistema completo (+6 repos)` / `Mostrar menos`.
+- **Home Optimizada para Conversión (`page.tsx`):** Reducida de 10 a 8 secciones de alto impacto (eliminando bloques redundantes `NavigationTeasersGrid` y `WhyGlastorSection`) y garantizando estrictamente un único `<h1>` por página.
+- **SEO Técnico 10/10:** Añadidos `alternates.canonical` y `openGraph` dedicados en `/servicios`, `/proyectos`, `/arquitectura`, `/nosotros`, `/recursos` y `/recursos/[slug]`, además de `alternates.languages` (`es`/`en`) en `sitemap.ts` y actualización completa de `public/llms.txt`.
+- **Docker & Build Rust de Producción (`backend/Dockerfile`, `backend/Cargo.toml`):** Migración a build multi-stage con `cargo-chef`, usuario *non-root* (`appuser`), features mínimos de `tokio` y perfil `[profile.release]` (`lto = "thin"`, `codegen-units = 1`, `strip = true`, `panic = "abort"`).
+- **CI/CD Condicional y Endurecido (`.github/workflows/deploy.yml`):** Detección condicional de cambios en `backend/` para ejecutar `cargo clippy --all-targets -- -D warnings`, `cargo test` y `cargo-deny-action@v2`, junto a `check:deadcode` en frontend, `permissions: { contents: read }`, `concurrency`, `timeout-minutes: 20` y `persist-credentials: false`.
+- **Archivo de Tienda Legacy (`archive/store-v1`):** Rutas `/tienda`, `/checkout`, `/cuenta` y `/glastor-sys-admin` archivadas en la rama `archive/ecommerce-store` y tag `archive/store-v1`, consolidación en `bun.lock` único y limpieza de 5 dependencias npm sin uso + `meilisearch-sdk` y 3 binarios seed del backend, conservando intactos `/arrepentimiento` y `DATAWEB` de AFIP.
+
+### Removed
+- Eliminada ruta redundante `/home` y componentes redundantes `NavigationTeasersGrid.tsx` y `WhyGlastorSection.tsx`.
+- Eliminadas 5 dependencias npm sin uso (`framer-motion`, `@calcom/embed-react`, `@chenglou/pretext`, `@radix-ui/react-avatar`, `@radix-ui/react-accordion`) y `meilisearch-sdk` en `backend`.
 
 ### Fixed
+- **UX de Inputs y Notificaciones:** Restaurado `cursor: text !important` sobre `input, textarea, select, [contenteditable="true"]` en `index.css`; reemplazados los últimos 3 `alert()` nativos en `/arquitectura` y `/legales` por toasts de `sonner`; elevado contraste residual de etiquetas en `/legales` de `text-zinc-500` a `text-zinc-400`.
 - **Marquee `TrustBar.tsx`:** Envuelto `<img>` en contenedor `shrink-0` fijo para eliminar el solapamiento con `<Sparkles />` en responsive (`/servicios`).
-- **Coherencia de Sede & Footer:** Corregida sede a `Madrid, España · Remoto Global` en `WhyGlastorSection.tsx` y eliminado el sello decorativo `ISO 27001` en `FooterSocial.tsx`.
+- **Coherencia de Sede & Footer:** Eliminado el sello decorativo `ISO 27001` en `FooterSocial.tsx` y unificada la sede `Madrid, España · Remoto Global`.
+
+### Security
+- **Hardening Frontend & Headers:** Añadida política `Content-Security-Policy` y `poweredByHeader: false` en `next.config.ts`, HSTS 12 meses (`max-age=31536000`) en Cloudflare, `overrides` de seguridad en `frontend/package.json` y **0/0 alertas Dependabot abiertas**.
+- **Hardening Backend Rust (`auth.rs`, `customers.rs`, `forms.rs`, `main.rs`):** Eliminados secretos fallback hardcodeados (`JWT_SECRET`, `ADMIN_PASSWORD`), añadida comparación *constant-time* vía SHA-256 XOR y errores tipados (`AuthError` con `thiserror`), hashing `bcrypt` movido a `tokio::task::spawn_blocking`, escape HTML (`escape_html`) y sanitización de nombres de archivo/CR-LF (`sanitize_filename`) en correos Resend, timeouts explícitos en `reqwest` (10s / 5s connect) y CORS estricto limitado a localhost solo en desarrollo.
 
 ---
 
@@ -162,5 +181,5 @@ Versión inicial de producción para el ecosistema completo de la agencia GLASTO
 
 ## Enlaces & Recursos
 
-- 📖 [README.md](README.md) - Documentación Principal
-- 🛠️ [DESIGN_RULES.md](../DESIGN_RULES.md) - Reglas de Diseño y Arquitectura
+- [README.md](README.md) - Documentación Principal
+- [.agents/AGENTS.md](.agents/AGENTS.md) - Reglas de Diseño y Arquitectura

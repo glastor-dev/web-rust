@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { toast } from 'sonner';
 import { ChevronRight } from '@/components/ui/Icon';
 import { Card } from '@/components/reutilizables/card';
 import { Button } from '@/components/reutilizables/button';
@@ -105,10 +106,19 @@ export default function Legales() {
               </nav>
 
               <div className="mt-12 pt-8 border-t border-white/10 space-y-2">
-                <p className="text-zinc-500 text-sm">
-                  Última actualización: <strong className="text-white">Julio 2026</strong>
+                <p className="text-zinc-400 text-sm">
+                  Última actualización:{' '}
+                  <strong className="text-white">
+                    {process.env.NEXT_PUBLIC_BUILD_DATE || 'Actualizado'}
+                  </strong>
                 </p>
-                <p className="text-zinc-500 text-sm">GLASTOR® - Marca Registrada</p>
+                <p className="text-zinc-400 text-xs font-mono">
+                  Versión:{' '}
+                  <strong className="text-brand">
+                    v.{process.env.NEXT_PUBLIC_APP_VERSION || '1.1.0'}
+                  </strong>
+                </p>
+                <p className="text-zinc-400 text-sm">GLASTOR® - Marca Registrada</p>
               </div>
             </div>
           </div>
@@ -2127,11 +2137,13 @@ export default function Legales() {
                         className="flex flex-col gap-6"
                         onSubmit={(e) => {
                           e.preventDefault();
-                          alert('Solicitud enviada a Legal.');
+                          toast.success(
+                            'Solicitud registrada. También puedes enviar tu ID de contrato directo a founder@glastor.es.',
+                          );
                         }}
                       >
                         <div>
-                          <label className="block text-xs font-mono uppercase tracking-widest text-zinc-500 mb-2">
+                          <label className="block text-xs font-mono uppercase tracking-widest text-zinc-400 mb-2">
                             Email de Contacto
                           </label>
                           <input
@@ -2142,7 +2154,7 @@ export default function Legales() {
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-mono uppercase tracking-widest text-zinc-500 mb-2">
+                          <label className="block text-xs font-mono uppercase tracking-widest text-zinc-400 mb-2">
                             ID de Contrato / MSA
                           </label>
                           <input
@@ -2153,7 +2165,7 @@ export default function Legales() {
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-mono uppercase tracking-widest text-zinc-500 mb-2">
+                          <label className="block text-xs font-mono uppercase tracking-widest text-zinc-400 mb-2">
                             Motivo (Opcional)
                           </label>
                           <textarea

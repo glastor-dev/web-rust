@@ -25,10 +25,20 @@ function resolveAppVersion(): string {
   return baseVersion;
 }
 
+function resolveBuildDate(): string {
+  const formatted = new Intl.DateTimeFormat('es-ES', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date());
+  return formatted.charAt(0).toUpperCase() + formatted.slice(1).replace(' de ', ' ');
+}
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   env: {
     NEXT_PUBLIC_APP_VERSION: resolveAppVersion(),
+    NEXT_PUBLIC_BUILD_DATE: resolveBuildDate(),
   },
   output: 'standalone',
   typescript: {

@@ -14,7 +14,16 @@ import { FinalCTA } from '@/components/sections/FinalCTA';
 export const metadata: Metadata = {
   title: 'Servicios de Ingeniería en Rust & Sistemas Críticos',
   description:
-    'Desarrollo de backend en Rust, optimización de infraestructura de alto rendimiento, migraciones de sistemas críticos y arquitectura cloud determinística.',
+    'Desarrollo de backend en Rust, optimización de infraestructura de alto rendimiento, migraciones de sistemas críticos, AI Privacy y Auditoría Rust en 5 días.',
+  alternates: {
+    canonical: 'https://glastor.es/servicios',
+  },
+  openGraph: {
+    title: 'Servicios de Ingeniería en Rust & Auditoría 5 Días | Glastor',
+    description:
+      'Backends en Rust de latencia sub-milisegundo, migraciones zero-downtime, DLP para LLMs (pii-veil) y Auditoría de Arquitectura en 5 días.',
+    url: 'https://glastor.es/servicios',
+  },
 };
 
 export default function Servicios() {

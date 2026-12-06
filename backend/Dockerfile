@@ -1,43 +1,41 @@
 # ==========================================
-# Etapa 1: Build (Compilación de Rust)
+# Etapa 1: Chef base (cargo-chef + Rust)
 # ==========================================
-FROM rust:slim-bookworm AS builder
-
-# Instalar dependencias necesarias para compilar algunas librerías (ej. SQLx)
+FROM lukemathwalker/cargo-chef:latest-rust-1-bookworm AS chef
+WORKDIR /app
 RUN apt-get update && apt-get install -y pkg-config libssl-dev && rm -rf /var/lib/apt/lists/*
 
-WORKDIR /app
-
-# Copiamos los manifiestos primero para aprovechar la caché
+# ==========================================
+# Etapa 2: Planner (genera recipe.json)
+# ==========================================
+FROM chef AS planner
 COPY Cargo.toml Cargo.lock ./
-# Creamos un src dummy para compilar las dependencias solas y cachearlas
-RUN mkdir src && echo "fn main() {}" > src/main.rs
-RUN cargo build --release
-RUN rm -rf src
+COPY src ./src
+RUN cargo chef prepare --recipe-path recipe.json
 
-# Copiamos el código real y las migraciones de base de datos
+# ==========================================
+# Etapa 3: Builder (cachea dependencias + compila binario)
+# ==========================================
+FROM chef AS builder
+COPY --from=planner /app/recipe.json recipe.json
+# Capa cacheada de dependencias externas (solo recompila si cambia Cargo.toml / Cargo.lock)
+RUN cargo chef cook --release --recipe-path recipe.json
+# Compilación rápida del código propio
+COPY Cargo.toml Cargo.lock ./
 COPY src ./src
 COPY migrations ./migrations
-
-# Forzamos la recompilación del código real (touch obliga a ignorar el caché del main dummy)
-RUN touch src/main.rs
-RUN cargo build --release
+RUN cargo build --release --bin backend
 
 # ==========================================
-# Etapa 2: Runtime (Entorno de Ejecución Mínimo)
+# Etapa 4: Runtime (Imagen mínima Debian slim, usuario non-root)
 # ==========================================
-FROM debian:bookworm-slim
-
-# Instalamos certificados SSL y SQLite3 (si lo usas localmente)
-RUN apt-get update && apt-get install -y libssl3 ca-certificates sqlite3 && rm -rf /var/lib/apt/lists/*
-
+FROM debian:bookworm-slim AS runtime
+RUN apt-get update && apt-get install -y libssl3 ca-certificates sqlite3 && rm -rf /var/lib/apt/lists/* \
+    && useradd -r -s /usr/sbin/nologin appuser
 WORKDIR /app
-
-# Copiamos el binario compilado desde la etapa anterior
 COPY --from=builder /app/target/release/backend /usr/local/bin/backend
-
-# Exponemos el puerto del backend
+COPY --from=builder /app/migrations ./migrations
+RUN chown -R appuser:appuser /app
+USER appuser
 EXPOSE 3001
-
-# Ejecutamos el demonio de Rust
 CMD ["backend"]

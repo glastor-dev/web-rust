@@ -26,6 +26,10 @@ const PageTransitionWrapper = dynamic(() =>
 const Toaster = dynamic(() => import('@/components/ui/sonner').then((mod) => mod.Toaster), {
   ssr: false,
 });
+const CookieConsentBanner = dynamic(
+  () => import('@/components/ui/CookieConsentBanner').then((mod) => mod.CookieConsentBanner),
+  { ssr: false },
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -83,6 +87,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
           <Footer />
 
           {isIdle && <Toaster position="bottom-right" />}
+          <CookieConsentBanner />
         </SmoothScroll>
       </PostHogProvider>
     </QueryClientProvider>

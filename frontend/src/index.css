@@ -81,10 +81,16 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Hide native cursor on desktop — CustomCursor takes over */
+/* Hide native cursor on desktop — CustomCursor takes over, keep native text caret in inputs */
 @media (min-width: 768px) {
   * {
     cursor: none !important;
+  }
+  input,
+  textarea,
+  select,
+  [contenteditable="true"] {
+    cursor: text !important;
   }
 }
 

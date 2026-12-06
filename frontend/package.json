@@ -21,8 +21,10 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
+    "test:a11y": "playwright test e2e/a11y.spec.ts",
     "spellcheck": "cspell \"src/**/*.{tsx,ts}\"",
     "check:orphans": "node scripts/check-orphans.mjs",
+    "check:deadcode": "knip",
     "release": "release-it"
   },
   "lint-staged": {
@@ -61,6 +63,7 @@
     "zustand": "^5.0.14"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "^2.5.2",
     "@cspell/dict-es-es": "^3.0.8",
     "@playwright/test": "^1.61.1",
@@ -71,6 +74,7 @@
     "autoprefixer": "^10.5.2",
     "cspell": "^10.0.1",
     "husky": "^9.1.7",
+    "knip": "^6.52.0",
     "lint-staged": "^17.0.8",
     "oxlint": "^1.71.0",
     "postcss": "^8.5.23",

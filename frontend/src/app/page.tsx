@@ -7,8 +7,6 @@ import { PiiVeilPlayground } from '@/components/sections/PiiVeilPlayground';
 import { RustAuditOfferSection } from '@/components/sections/RustAuditOfferSection';
 import { FounderManifestoSection } from '@/components/sections/FounderManifestoSection';
 import { ClientTestimonialsSection } from '@/components/sections/ClientTestimonialsSection';
-import { NavigationTeasersGrid } from '@/components/sections/NavigationTeasersGrid';
-import { WhyGlastorSection } from '@/components/sections/WhyGlastorSection';
 
 export const metadata: Metadata = {
   title: {
@@ -61,9 +59,6 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <h1 className="sr-only">
-        GLASTOR® — Consultora de Software en Rust y Creadores de GLASTOR Core
-      </h1>
       <HeroSection />
       <IronCoreSection />
       <RustBenchmarksSection />
@@ -72,8 +67,6 @@ export default function HomePage() {
       <RustAuditOfferSection />
       <ClientTestimonialsSection />
       <FounderManifestoSection />
-      <NavigationTeasersGrid />
-      <WhyGlastorSection />
     </main>
   );
 }

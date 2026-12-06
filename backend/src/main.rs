@@ -6,7 +6,7 @@ pub mod state;
 
 use axum::{
     extract::DefaultBodyLimit,
-    http::{HeaderValue, Method},
+    http::{header, HeaderValue, Method},
     routing::{get, post},
     Router,
 };
@@ -14,6 +14,7 @@ use reqwest::Client;
 use sqlx::postgres::PgPoolOptions;
 use std::env;
 use std::sync::Arc;
+use std::time::Duration;
 use tower_http::cors::CorsLayer;
 use tower_http::trace::TraceLayer;
 use tracing::info;
@@ -79,8 +80,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         String::new()
     });
 
+    let http_client = Client::builder()
+        .timeout(Duration::from_secs(10))
+        .connect_timeout(Duration::from_secs(5))
+        .build()?;
+
+    let db_pool_for_shutdown = pool.clone();
+
     let state = Arc::new(AppState {
-        http_client: Client::new(),
+        http_client,
         resend_api_key,
         resend_from_email,
         db_pool: pool,
@@ -88,16 +96,23 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         turnstile_secret_key,
     });
 
-    let frontend_url = env::var("FRONTEND_URL").unwrap_or_else(|_| "http://localhost:3000".to_string());
-    
+    let frontend_url =
+        env::var("FRONTEND_URL").unwrap_or_else(|_| "http://localhost:3000".to_string());
+
+    let mut allowed_origins = vec![frontend_url.parse::<HeaderValue>().unwrap()];
+    if cfg!(debug_assertions) || frontend_url.starts_with("http://localhost") {
+        if let Ok(local_next) = "http://localhost:3000".parse::<HeaderValue>() {
+            allowed_origins.push(local_next);
+        }
+        if let Ok(local_vite) = "http://localhost:5173".parse::<HeaderValue>() {
+            allowed_origins.push(local_vite);
+        }
+    }
+
     let cors = CorsLayer::new()
-        .allow_origin(vec![
-            frontend_url.parse::<HeaderValue>().unwrap(),
-            "http://localhost:5173".parse::<HeaderValue>().unwrap(), // Mantenemos Vite en local por si acaso
-            "http://localhost:3000".parse::<HeaderValue>().unwrap(), // Next.js en local
-        ])
+        .allow_origin(allowed_origins)
         .allow_methods([Method::POST, Method::GET, Method::PUT, Method::OPTIONS])
-        .allow_headers(tower_http::cors::Any);
+        .allow_headers([header::CONTENT_TYPE, header::AUTHORIZATION]);
 
     let governor_conf = Arc::new(
         tower_governor::governor::GovernorConfigBuilder::default()
@@ -108,6 +123,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     );
 
     let app = Router::new()
+        .route(
+            "/api/health",
+            get(|| async { axum::Json(serde_json::json!({ "status": "ok", "service": "glastor-backend" })) }),
+        )
         .route("/api/auth/login", post(admin_login))
         .route("/api/auth/register", post(customer_register))
         .route("/api/auth/customer/login", post(customer_login))
@@ -151,6 +170,34 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         listener,
         app.into_make_service_with_connect_info::<std::net::SocketAddr>(),
     )
+    .with_graceful_shutdown(shutdown_signal())
     .await?;
+
+    info!("Draining database connection pool...");
+    db_pool_for_shutdown.close().await;
+    info!("Backend shutdown complete.");
     Ok(())
+}
+
+async fn shutdown_signal() {
+    let ctrl_c = async {
+        let _ = tokio::signal::ctrl_c().await;
+    };
+
+    #[cfg(unix)]
+    let terminate = async {
+        if let Ok(mut signal) =
+            tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())
+        {
+            signal.recv().await;
+        }
+    };
+
+    #[cfg(not(unix))]
+    let terminate = std::future::pending::<()>();
+
+    tokio::select! {
+        _ = ctrl_c => { info!("Received Ctrl+C, starting graceful shutdown"); },
+        _ = terminate => { info!("Received SIGTERM, starting graceful shutdown"); },
+    }
 }

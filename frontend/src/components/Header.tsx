@@ -1,36 +1,44 @@
 'use client';
 
-import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'motion/react';
+import { motion, useScroll, useSpring, useMotionValueEvent, AnimatePresence } from 'motion/react';
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowUpRight, GithubIcon } from '@/components/ui/Icon';
-import { Button } from './reutilizables/button';
+import { ArrowUpRight, Calendar, GithubIcon, Menu, Search, X } from '@/components/ui/Icon';
+import { CommandPalette } from './ui/CommandPalette';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
-  const { scrollY } = useScroll();
-  const pathname = usePathname();
-
-  // Scroll physics: Hide when scrolling down rapidly, reveal when scrolling up
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    const previous = scrollY.getPrevious() ?? 0;
-
-    // Glassmorphism state after 50px
-    if (latest > 50) setIsScrolled(true);
-    else setIsScrolled(false);
-
-    // Hide if scrolling down quickly, reveal if scrolling up
-    if (latest > previous && latest > 150) {
-      setHidden(true);
-    } else {
-      setHidden(false);
-    }
+  const { scrollY, scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
   });
+
+  const pathname = usePathname();
+  const isEn = pathname === '/en';
+
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    setIsScrolled(latest > 24);
+  });
+
+  // Global Cmd+K / Ctrl+K shortcut for Command Palette
+  useEffect(() => {
+    const handleShortcut = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setMobileMenuOpen(false);
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleShortcut);
+    return () => window.removeEventListener('keydown', handleShortcut);
+  }, []);
 
   // Lock body scroll when mobile menu is active
   useEffect(() => {
@@ -56,23 +64,18 @@ export default function Header() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen]);
 
-  // Close mobile menu when pathname changes
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
 
-  const isEn = pathname === '/en';
-
   const navLinks = isEn
     ? [
-        { name: 'Home', path: '/en' },
         { name: 'Services', path: '/servicios' },
         { name: 'Projects', path: '/proyectos' },
         { name: 'About', path: '/nosotros' },
         { name: 'Resources', path: '/recursos' },
       ]
     : [
-        { name: 'Inicio', path: '/' },
         { name: 'Servicios', path: '/servicios' },
         { name: 'Proyectos', path: '/proyectos' },
         { name: 'Nosotros', path: '/nosotros' },
@@ -80,271 +83,273 @@ export default function Header() {
       ];
 
   const closeMenu = useCallback(() => setMobileMenuOpen(false), []);
+  const closePalette = useCallback(() => setPaletteOpen(false), []);
 
   return (
     <>
-      <motion.header
-        variants={{
-          visible: { y: 0 },
-          hidden: { y: '-100%' },
-        }}
-        animate={hidden && !mobileMenuOpen ? 'hidden' : 'visible'}
-        transition={{ duration: 0.35, ease: 'easeInOut' }}
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-[#050505]/90 backdrop-blur-md border-b border-white/5 shadow-[0_4px_30px_rgba(0,0,0,0.5)] py-2'
-            : 'bg-transparent border-b border-transparent py-4'
+      <header
+        className={`fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
+          isScrolled || mobileMenuOpen
+            ? 'bg-[#050505]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.65)]'
+            : 'bg-[#050505]/55 backdrop-blur-md border-b border-white/5'
         }`}
       >
-        <div
-          className={`max-w-7xl mx-auto px-4 sm:px-6 md:px-12 flex items-center justify-between transition-all duration-300 ${
-            isScrolled ? 'h-14' : 'h-20'
-          }`}
-        >
-          {/* Logo & Brand */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 h-14 flex items-center justify-between gap-4">
+          {/* Left: Brand Identity */}
           <Link
-            href="/"
-            className="flex items-center gap-2.5 sm:gap-3 group select-none"
+            href={isEn ? '/en' : '/'}
+            className="flex items-center gap-2.5 group select-none shrink-0"
             onClick={closeMenu}
           >
-            <div
-              className={`flex items-center justify-center transition-all duration-500 group-hover:scale-105 relative ${
-                isScrolled ? 'w-7 h-7 sm:w-8 sm:h-8' : 'w-8 h-8 sm:w-10 sm:h-10'
-              }`}
-            >
+            <div className="w-7 h-7 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 relative">
               <Image
                 src="/images/isologo-copm.webp"
                 alt="Glastor"
                 fill
                 quality={60}
-                sizes="40px"
+                sizes="28px"
                 className="object-contain"
                 priority
               />
             </div>
-            <div className="flex flex-col">
-              <span
-                className={`font-display font-black tracking-tight text-white leading-none transition-all duration-300 ${
-                  isScrolled ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'
-                }`}
-              >
-                GLASTOR
-                <span className="text-[0.55em] font-bold align-top leading-none ml-0.5 relative top-[0.15em]">
-                  ®
-                </span>
-              </span>
-              <span className="text-[8px] sm:text-[9px] font-mono tracking-widest text-brand uppercase font-bold">
-                Rust Engineering
-              </span>
-            </div>
+            <span className="font-display font-black tracking-tighter text-base sm:text-lg leading-none text-white group-hover:text-brand transition-colors inline-flex items-start">
+              GLASTOR
+              <sup className="text-brand text-[0.52em] font-black leading-none ml-0.5 mt-[0.18em]">
+                ®
+              </sup>
+            </span>
           </Link>
 
-          {/* Desktop Nav - Active from xl (1280px+) to avoid tablet clipping */}
-          <nav className="hidden xl:flex items-center gap-8">
+          {/* Center: Desktop Navigation Rail (xl+) */}
+          <nav
+            aria-label={isEn ? 'Primary navigation' : 'Navegación principal'}
+            className="hidden xl:flex items-center gap-1"
+          >
             {navLinks.map((link) => {
-              const isActive = pathname === link.path;
+              const isActive =
+                pathname === link.path ||
+                (link.path !== '/' && pathname?.startsWith(`${link.path}/`));
+
               return (
                 <Link
-                  key={link.name}
+                  key={link.path}
                   href={link.path}
-                  className={`relative text-sm font-bold tracking-widest uppercase transition-colors group py-2 ${
+                  className={`relative px-3.5 h-9 inline-flex items-center gap-1.5 text-xs font-mono font-bold tracking-widest uppercase transition-colors ${
                     isActive ? 'text-white' : 'text-zinc-400 hover:text-white'
                   }`}
                 >
-                  {link.name}
-                  {/* CSS Animated Underline */}
-                  <span
-                    className={`absolute left-0 bottom-0 w-full h-0.5 bg-brand origin-left transition-transform duration-300 ${
-                      isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                    }`}
-                  />
+                  {isActive && (
+                    <motion.span
+                      layoutId="hud-nav-active"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 bg-white/6 border border-white/12 -z-10"
+                    />
+                  )}
+                  {isActive && (
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-brand shrink-0"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{link.name}</span>
                 </Link>
               );
             })}
           </nav>
 
-          {/* Desktop Right CTAs - Active from xl (1280px+) */}
-          <div className="hidden xl:flex items-center gap-3">
-            <Link
-              href={pathname === '/en' ? '/' : '/en'}
-              aria-label={pathname === '/en' ? 'Cambiar a Español' : 'Switch to English'}
-              className="px-2.5 py-1.5 font-mono text-[11px] tracking-widest uppercase border border-white/10 hover:border-brand/40 text-zinc-400 hover:text-brand transition-colors"
+          {/* Right: Desktop HUD Controls — all unified at h-9 (xl+) */}
+          <div className="hidden xl:flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label={isEn ? 'Open Command Palette (Cmd+K)' : 'Abrir Command Palette (Cmd+K)'}
+              className="h-9 px-3 inline-flex items-center gap-2.5 border border-white/10 bg-[#080808] hover:border-brand/50 text-zinc-400 hover:text-white font-mono text-xs transition-colors cursor-pointer"
             >
-              {pathname === '/en' ? 'ES' : 'EN'}
-            </Link>
+              <Search className="w-3.5 h-3.5 text-brand" />
+              <span className="text-[11px]">{isEn ? 'Jump to...' : 'Buscar...'}</span>
+              <kbd className="px-1.5 py-0.5 text-[10px] border border-white/15 text-zinc-300 leading-none">
+                ⌘K
+              </kbd>
+            </button>
 
             <a
               href="https://github.com/glastor-core"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub @glastor-core"
-              className="p-2 text-zinc-400 hover:text-white transition-colors flex items-center gap-2 font-mono text-xs border border-white/10 hover:border-brand/40 px-3 py-1.5"
+              title="GitHub @glastor-core"
+              className="h-9 w-9 inline-flex items-center justify-center text-zinc-400 hover:text-brand transition-colors"
             >
-              <GithubIcon className="w-4 h-4 text-brand" />
-              <span>@glastor-core</span>
+              <GithubIcon className="w-4 h-4" />
             </a>
 
-            <Button
-              asChild
-              variant="default"
-              size="sm"
-              className="px-6 tracking-widest text-xs font-bold uppercase rounded-none h-10 bg-brand text-black hover:bg-white hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(0,255,102,0.15)] hover:shadow-[0_0_25px_rgba(0,255,102,0.3)] transition-all flex items-center gap-2"
+            <Link
+              href={isEn ? '/' : '/en'}
+              aria-label={isEn ? 'Cambiar a Español' : 'Switch to English'}
+              className="h-9 px-2 inline-flex items-center justify-center font-mono text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-brand transition-colors"
             >
-              <Link href="/arquitectura">
-                {isEn ? 'B2B Configurator' : 'Configurador B2B'}
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
-            </Button>
+              {isEn ? 'ES' : 'EN'}
+            </Link>
+
+            <Link
+              href="/arquitectura"
+              className="h-9 px-4 inline-flex items-center gap-1.5 bg-brand text-black font-mono text-xs font-bold uppercase tracking-widest hover:bg-white hover:scale-[1.02] active:scale-[0.98] shadow-[0_0_16px_rgba(0,255,102,0.2)] transition-all"
+            >
+              <span>{isEn ? 'Configurator' : 'Configurador'}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
-          {/* Compact / Mobile Actions & Menu Toggle (shown below xl) */}
-          <div className="xl:hidden flex items-center gap-2 sm:gap-3">
+          {/* Right: Compact / Mobile HUD Controls — WCAG 44px touch targets (< xl) */}
+          <div className="xl:hidden flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label={isEn ? 'Open quick search' : 'Abrir búsqueda rápida'}
+              className="h-11 w-11 inline-flex items-center justify-center border border-white/10 bg-[#080808] text-zinc-400 hover:text-brand hover:border-brand/40 transition-colors"
+            >
+              <Search className="w-4 h-4" />
+            </button>
+
             <Link
-              href={pathname === '/en' ? '/' : '/en'}
-              aria-label={pathname === '/en' ? 'Cambiar a Español' : 'Switch to English'}
-              className="px-2.5 h-8 sm:h-9 inline-flex items-center justify-center font-mono text-[10px] sm:text-xs tracking-widest uppercase border border-white/10 hover:border-brand/40 text-zinc-400 hover:text-brand transition-colors"
+              href="/arquitectura"
+              className="h-11 px-3.5 inline-flex items-center gap-1 bg-brand text-black font-mono text-[11px] font-bold uppercase tracking-widest hover:bg-white transition-colors"
             >
-              {pathname === '/en' ? 'ES' : 'EN'}
+              <span>{isEn ? 'Quote' : 'Cotizar'}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 hidden sm:inline-flex" />
             </Link>
-            <Button
-              asChild
-              variant="default"
-              size="sm"
-              className="px-3 sm:px-4 h-8 sm:h-9 text-[10px] sm:text-xs font-mono uppercase tracking-widest bg-brand text-black font-bold rounded-none hover:bg-white hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5"
-            >
-              <Link href="/arquitectura">
-                <span>{isEn ? 'Quote' : 'Cotizar'}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 hidden sm:inline-flex" />
-              </Link>
-            </Button>
 
             <button
-              className="text-zinc-400 hover:text-white p-2 min-w-11 min-h-11 flex items-center justify-center z-50 relative transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand border border-white/10 hover:border-white/20 bg-[#050505]/40"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-overlay"
+              className="h-11 w-11 inline-flex items-center justify-center border border-white/10 bg-[#080808] text-zinc-300 hover:text-white hover:border-white/25 transition-colors"
             >
-              {mobileMenuOpen ? <X size={22} className="text-brand" /> : <Menu size={22} />}
+              {mobileMenuOpen ? <X size={18} className="text-brand" /> : <Menu size={18} />}
             </button>
           </div>
         </div>
-      </motion.header>
 
-      {/* Mobile Menu Overlay - Fullscreen Brutalist HUD Panel */}
+        {/* 1px Glastor Green Reading Progress Rail */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX }}
+          className="h-px w-full bg-brand origin-left opacity-90 shadow-[0_0_8px_#00ff66]"
+        />
+      </header>
+
+      {/* Mobile Fullscreen Brutalist HUD Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             id="mobile-navigation-overlay"
             role="dialog"
             aria-modal="true"
-            aria-label="Menú de Navegación"
+            aria-label={isEn ? 'Navigation Menu' : 'Menú de Navegación'}
             initial={{ opacity: 0, y: '-100%' }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: '-100%' }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 bg-[#050505] z-40 flex flex-col justify-between pt-24 pb-8 px-6 sm:px-12 overflow-y-auto"
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 bg-[#050505] z-40 flex flex-col justify-between pt-20 pb-8 px-6 sm:px-10 overflow-y-auto"
           >
-            {/* Ambient Technical Grid / Lines */}
-            <div className="absolute top-0 left-6 sm:left-12 w-px h-full bg-linear-to-b from-brand/0 via-brand/20 to-brand/0 pointer-events-none" />
-            <div className="absolute top-0 right-6 sm:right-12 w-px h-full bg-linear-to-b from-white/0 via-white/5 to-white/0 pointer-events-none" />
+            <div className="absolute top-0 left-6 sm:left-10 w-px h-full bg-linear-to-b from-brand/0 via-brand/20 to-brand/0 pointer-events-none" />
 
-            {/* Navigation Routes */}
-            <nav className="flex flex-col gap-4 sm:gap-6 my-auto pl-4 sm:pl-8">
-              <div className="text-[10px] font-mono tracking-widest text-zinc-400 uppercase mb-2">
-                // ÍNDICE DE NAVEGACIÓN
+            <nav className="flex flex-col gap-3 sm:gap-5 my-auto pl-4 sm:pl-6">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[10px] font-mono tracking-widest text-zinc-400 uppercase">
+                  // {isEn ? 'NAVIGATION INDEX' : 'ÍNDICE DE NAVEGACIÓN'}
+                </span>
+                <Link
+                  href={isEn ? '/' : '/en'}
+                  onClick={closeMenu}
+                  className="px-2.5 py-1 border border-white/15 font-mono text-[10px] uppercase tracking-widest text-brand hover:bg-brand hover:text-black transition-colors"
+                >
+                  {isEn ? 'Cambiar a ES' : 'Switch to EN'}
+                </Link>
               </div>
 
-              {navLinks.map((link, idx) => {
-                const isActive = pathname === link.path;
-                return (
-                  <motion.div
-                    key={link.name}
-                    initial={{ opacity: 0, x: -30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.12 + idx * 0.05 }}
-                  >
-                    <Link
-                      href={link.path}
-                      onClick={closeMenu}
-                      className={`group flex items-baseline gap-3 sm:gap-4 text-[clamp(1.75rem,7vw,3.25rem)] font-black tracking-tighter uppercase leading-tight transition-all ${
-                        isActive ? 'text-brand' : 'text-white hover:text-brand hover:translate-x-2'
-                      }`}
+              {[{ name: isEn ? 'Home' : 'Inicio', path: isEn ? '/en' : '/' }, ...navLinks].map(
+                (link, idx) => {
+                  const isActive = pathname === link.path;
+                  return (
+                    <motion.div
+                      key={link.path}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.08 + idx * 0.04 }}
                     >
-                      <span className="font-mono text-xs sm:text-sm text-brand tracking-widest select-none">
-                        0{idx + 1}.
-                      </span>
-                      <span>{link.name}</span>
-                      {isActive && (
-                        <span className="text-[10px] font-mono px-2 py-0.5 border border-brand/40 text-brand uppercase tracking-widest self-center ml-2">
-                          ACTIVO
+                      <Link
+                        href={link.path}
+                        onClick={closeMenu}
+                        className={`group flex items-baseline gap-3 text-[clamp(1.6rem,6.5vw,2.75rem)] font-black tracking-tighter uppercase leading-tight transition-all ${
+                          isActive
+                            ? 'text-brand'
+                            : 'text-white hover:text-brand hover:translate-x-2'
+                        }`}
+                      >
+                        <span className="font-mono text-xs text-brand tracking-widest select-none">
+                          0{idx + 1}.
                         </span>
-                      )}
-                    </Link>
-                  </motion.div>
-                );
-              })}
+                        <span>{link.name}</span>
+                      </Link>
+                    </motion.div>
+                  );
+                },
+              )}
 
-              {/* Mobile B2B Action */}
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.12 + navLinks.length * 0.05 }}
-                className="mt-6 sm:mt-8 max-w-md"
-              >
-                <Button
-                  asChild
-                  variant="default"
-                  size="lg"
-                  className="w-full h-12 sm:h-14 text-xs sm:text-sm font-bold uppercase tracking-widest bg-brand text-black hover:bg-white rounded-none flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,255,102,0.2)]"
+              {/* Mobile Primary Actions */}
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg">
+                <a
+                  href="https://cal.com/glastor"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={closeMenu}
+                  className="h-12 px-5 bg-brand text-black font-mono text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-white transition-colors"
                 >
-                  <Link href="/arquitectura">
-                    <span>
-                      {isEn ? 'Configure B2B Architecture' : 'Configurar Arquitectura B2B'}
-                    </span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                </Button>
-              </motion.div>
+                  <Calendar className="w-4 h-4" />
+                  <span>{isEn ? 'Discovery 20m' : 'Discovery 20 min'}</span>
+                </a>
+                <Link
+                  href="/arquitectura"
+                  onClick={closeMenu}
+                  className="h-12 px-5 border border-white/20 text-white font-mono text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 hover:border-brand hover:text-brand transition-colors"
+                >
+                  <span>{isEn ? 'Configurator B2B' : 'Configurador B2B'}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
             </nav>
 
-            {/* Bottom HUD: Telemetry & Direct Contact */}
-            <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pl-4 sm:pl-8 text-[11px] font-mono tracking-wider text-zinc-400">
-              {/* Telemetry Status */}
+            {/* Bottom HUD Bar */}
+            <div className="pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pl-4 sm:pl-6 text-[11px] font-mono tracking-wider text-zinc-400">
               <div className="flex items-center gap-2">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-brand" />
-                </span>
-                <span className="text-zinc-300">SYSTEM STATUS: NOMINAL</span>
-                <span className="text-zinc-400 hidden sm:inline">|</span>
-                <span className="text-zinc-400 hidden sm:inline">RUST 1.85+</span>
+                <span className="w-2 h-2 rounded-full bg-brand" />
+                <span className="text-zinc-300">MADRID · REMOTE GLOBAL</span>
               </div>
-
-              {/* Direct links */}
               <div className="flex items-center gap-4 text-xs">
-                <a
-                  href="mailto:founder@glastor.es"
-                  className="hover:text-brand transition-colors underline underline-offset-4"
-                >
+                <a href="mailto:founder@glastor.es" className="hover:text-brand transition-colors">
                   founder@glastor.es
                 </a>
-                <span className="text-zinc-400">·</span>
+                <span className="text-white/20">·</span>
                 <a
                   href="https://github.com/glastor-core"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-brand transition-colors inline-flex items-center gap-1"
                 >
-                  <span>GitHub @glastor-core</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <GithubIcon className="w-3.5 h-3.5" />
+                  <span>@glastor-core</span>
                 </a>
               </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Command Palette (⌘K / Ctrl+K) */}
+      <CommandPalette open={paletteOpen} onClose={closePalette} />
     </>
   );
 }

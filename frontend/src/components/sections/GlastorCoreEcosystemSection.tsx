@@ -1,7 +1,9 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import {
+  ChevronDown,
   Zap,
   ShieldCheck,
   Cpu,
@@ -145,7 +147,12 @@ const REPOSITORIES: EcosystemRepo[] = [
   },
 ];
 
+const INITIAL_VISIBLE = 4;
+
 export function GlastorCoreEcosystemSection() {
+  const [showAll, setShowAll] = useState(false);
+  const visibleRepos = showAll ? REPOSITORIES : REPOSITORIES.slice(0, INITIAL_VISIBLE);
+  const hiddenCount = REPOSITORIES.length - INITIAL_VISIBLE;
   return (
     <section className="py-24 md:py-32 bg-[#050505] relative z-10 border-t border-white/10 overflow-hidden">
       {/* Background glow accents */}
@@ -242,7 +249,7 @@ export function GlastorCoreEcosystemSection() {
 
         {/* Repositories Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {REPOSITORIES.map((repo, idx) => (
+          {visibleRepos.map((repo, idx) => (
             <motion.div
               key={repo.name}
               initial={{ opacity: 0, y: 20 }}
@@ -330,6 +337,26 @@ export function GlastorCoreEcosystemSection() {
             </motion.div>
           ))}
         </div>
+
+        {hiddenCount > 0 && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              aria-expanded={showAll}
+              className="h-11 px-6 inline-flex items-center gap-2.5 border border-white/15 bg-[#080808] hover:border-brand hover:text-brand text-zinc-300 font-mono text-xs uppercase tracking-widest transition-all cursor-pointer"
+            >
+              <span>
+                {showAll ? 'Mostrar menos' : `Ver ecosistema completo (+${hiddenCount} repos)`}
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 text-brand transition-transform duration-300 ${
+                  showAll ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

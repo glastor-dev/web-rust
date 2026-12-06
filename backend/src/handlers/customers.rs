@@ -22,12 +22,21 @@ pub async fn register(
     State(state): State<std::sync::Arc<crate::state::AppState>>,
     Json(payload): Json<RegisterPayload>,
 ) -> Result<Json<serde_json::Value>, (StatusCode, Json<serde_json::Value>)> {
-    let hashed_password = hash(payload.password.as_bytes(), DEFAULT_COST).map_err(|_| {
-        (
-            StatusCode::INTERNAL_SERVER_ERROR,
-            Json(json!({"error": "Error al hashear contraseña"})),
-        )
-    })?;
+    let password = payload.password.clone();
+    let hashed_password = tokio::task::spawn_blocking(move || hash(password.as_bytes(), DEFAULT_COST))
+        .await
+        .map_err(|_| {
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(json!({"error": "Error al hashear contraseña"})),
+            )
+        })?
+        .map_err(|_| {
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(json!({"error": "Error al hashear contraseña"})),
+            )
+        })?;
 
     let id = Uuid::new_v4().to_string();
 
@@ -67,7 +76,13 @@ pub async fn login(
     .map_err(|_| (StatusCode::INTERNAL_SERVER_ERROR, Json(json!({"error": "Error de base de datos"}))))?;
 
     if let Some(user) = user {
-        let valid = verify(payload.password.as_bytes(), &user.password_hash).unwrap_or(false);
+        let password = payload.password;
+        let stored_hash = user.password_hash.clone();
+        let valid = tokio::task::spawn_blocking(move || verify(password.as_bytes(), &stored_hash))
+            .await
+            .ok()
+            .and_then(|res| res.ok())
+            .unwrap_or(false);
         if valid {
             let token = create_user_token(&user.id, &user.email).unwrap_or_default();
             Ok(Json(json!({ "token": token, "user": user })))

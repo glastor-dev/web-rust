@@ -13,6 +13,34 @@ fn response_is_success(res: &reqwest::Response) -> bool {
     res.status().is_success()
 }
 
+fn escape_html(input: &str) -> String {
+    let mut escaped = String::with_capacity(input.len());
+    for ch in input.chars() {
+        match ch {
+            '&' => escaped.push_str("&amp;"),
+            '<' => escaped.push_str("&lt;"),
+            '>' => escaped.push_str("&gt;"),
+            '"' => escaped.push_str("&quot;"),
+            '\'' => escaped.push_str("&#x27;"),
+            _ => escaped.push(ch),
+        }
+    }
+    escaped
+}
+
+fn sanitize_filename(input: &str) -> String {
+    let clean: String = input
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() || c == '-' || c == '_' { c } else { '_' })
+        .take(64)
+        .collect();
+    if clean.is_empty() {
+        "Glastor".to_string()
+    } else {
+        clean
+    }
+}
+
 pub async fn send_sow(
     State(state): State<Arc<AppState>>,
     Json(payload): Json<SowRequest>,
@@ -39,20 +67,24 @@ pub async fn send_sow(
         payload.pdf_base64
     };
 
+    let safe_name = escape_html(&payload.name);
+    let safe_company = escape_html(&payload.company);
+    let safe_filename = sanitize_filename(&payload.company);
+
     let email_payload = json!({
         "from": state.resend_from_email,
         "to": [payload.email],
-        "subject": format!("GLASTOR® - SOW Técnico / Configuración B2B para {}", payload.company),
+        "subject": format!("GLASTOR® - SOW Técnico / Configuración B2B para {}", payload.company.replace(['\r', '\n'], " ")),
         "html": format!(
             "<h3>Hola {},</h3>\
             <p>Adjunto encontrarás el documento formal de <strong>Statement of Work (SOW)</strong> generado mediante nuestro Configurador Táctico para <strong>{}</strong>.</p>\
             <p>Revisa la propuesta técnica, el roadmap y el desglose de inversión. Cuando estés listo para escalar, respóndenos a este correo para coordinar una auditoría de 15 minutos.</p>\
             <p>Saludos,<br>El equipo de Glastor.</p>",
-            payload.name, payload.company
+            safe_name, safe_company
         ),
         "attachments": [
             {
-                "filename": format!("GLASTOR_SOW_{}.pdf", payload.company.replace(" ", "_")),
+                "filename": format!("GLASTOR_SOW_{}.pdf", safe_filename),
                 "content": b64_clean
             }
         ]
@@ -109,7 +141,7 @@ pub async fn send_arrepentimiento(
     let email_payload = json!({
         "from": state.resend_from_email,
         "to": [payload.email, state.resend_from_email.clone()],
-        "subject": format!("Constancia de Revocación de Compra (Ley 24.240) - Orden #{}", payload.order_id),
+        "subject": format!("Constancia de Revocación de Compra (Ley 24.240) - Orden #{}", payload.order_id.replace(['\r', '\n'], " ")),
         "html": format!(
             "<h3>Constancia de Solicitud de Revocación</h3>\
             <p>Estimado/a {} {},</p>\
@@ -124,7 +156,14 @@ pub async fn send_arrepentimiento(
             </ul>\
             <p>Nuestro equipo procesará la solicitud a la brevedad y se pondrá en contacto con usted.</p>\
             <p>Atentamente,<br>Departamento Legal - Glastor</p>",
-            payload.first_name, payload.last_name, payload.id_number, payload.phone, payload.order_id, payload.purchase_date, payload.product_name, payload.reason
+            escape_html(&payload.first_name),
+            escape_html(&payload.last_name),
+            escape_html(&payload.id_number),
+            escape_html(&payload.phone),
+            escape_html(&payload.order_id),
+            escape_html(&payload.purchase_date),
+            escape_html(&payload.product_name),
+            escape_html(&payload.reason)
         )
     });
 

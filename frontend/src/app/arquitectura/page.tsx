@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { toast } from 'sonner';
+import { captureClientException } from '@/providers/PostHogProvider';
 import { SOWModal } from '@/components/ui/SOWModal';
 import { SOWTemplate } from '@/components/ui/SOWTemplate';
 import { ModuleGrid } from '@/components/sections/Configurador/ModuleGrid';
@@ -61,14 +63,15 @@ export default function Configurador() {
       const safeCompanyName = data.company ? data.company.replace(/\s+/g, '_') : 'Glastor';
       pdf.save(`Glastor-Propuesta-${safeCompanyName}.pdf`);
 
-      alert(
-        '¡Propuesta técnica generada con éxito! Se ha descargado tu copia en PDF. Puedes remitírnosla a founder@glastor.es si requieres ajuste de alcance.',
+      toast.success(
+        'Propuesta técnica generada con éxito. Se descargó tu copia en PDF; puedes enviarla a founder@glastor.es si necesitas ajustar alcance.',
       );
 
       setIsModalOpen(false);
     } catch (error) {
       console.error('Error al generar propuesta:', error);
-      alert(
+      captureClientException(error, { area: 'sow_pdf_generator' });
+      toast.error(
         'Hubo un error al procesar el documento. Por favor contacta directamente a founder@glastor.es.',
       );
     } finally {

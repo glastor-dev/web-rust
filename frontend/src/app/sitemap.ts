@@ -21,6 +21,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date().toISOString().split('T')[0],
       changeFrequency,
       priority,
+      ...(route === '' || route === '/en'
+        ? {
+            alternates: {
+              languages: {
+                es: `${baseUrl}/`,
+                en: `${baseUrl}/en`,
+              },
+            },
+          }
+        : {}),
     }),
   );
 

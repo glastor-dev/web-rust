@@ -1,0 +1,27 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "project": ["src/**/*.{ts,tsx,css}"],
+  "ignore": [
+    "src/components/ui/Icon.tsx",
+    "src/components/reutilizables/**",
+    "src/vite-env.d.ts",
+    "src/components/sections/ClientMarquee.tsx",
+    "src/components/sections/Proyectos/MetricsSection.tsx",
+    "src/components/SEO.tsx",
+    "src/components/ui/LoadingScreen.tsx",
+    "src/data/pricing.data.ts",
+    "src/hooks/useRealtimeStock.ts",
+    "src/lib/analytics.ts",
+    "src/lib/api/products.ts",
+    "src/lib/api/queries.ts",
+    "src/lib/constants/dummyProducts.ts",
+    "src/lib/constants/heroSlides.tsx",
+    "src/store/authStore.ts"
+  ],
+  "ignoreDependencies": ["autoprefixer", "sharp", "husky", "lint-staged"],
+  "rules": {
+    "exports": "off",
+    "types": "off",
+    "duplicates": "off"
+  }
+}
