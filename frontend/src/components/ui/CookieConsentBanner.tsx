@@ -6,24 +6,75 @@ import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { ShieldCheck } from '@/components/ui/Icon';
 
-export const COOKIE_CONSENT_STORAGE_KEY = 'glastor_cookie_consent';
+const COOKIE_CONSENT_STORAGE_KEY = 'glastor_cookie_consent';
 export const COOKIE_CONSENT_EVENT = 'glastor:consent-updated';
+const CONSENT_TTL_MS = 365 * 24 * 60 * 60 * 1000; // 12 meses (límite AEPD: máx. 24 meses)
 
 export type CookieConsentValue = 'essential' | 'analytics';
+
+interface StoredConsentRecord {
+  choice: CookieConsentValue;
+  updatedAt: string;
+  expiresAt: number;
+  version: number;
+}
+
+export function readCookieConsent(): CookieConsentValue | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY);
+    if (!raw) return null;
+
+    if (raw === 'essential' || raw === 'analytics') {
+      return raw;
+    }
+
+    const parsed = JSON.parse(raw) as Partial<StoredConsentRecord>;
+    if (
+      (parsed.choice === 'essential' || parsed.choice === 'analytics') &&
+      typeof parsed.expiresAt === 'number'
+    ) {
+      if (Date.now() < parsed.expiresAt) {
+        return parsed.choice;
+      }
+      window.localStorage.removeItem(COOKIE_CONSENT_STORAGE_KEY);
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveCookieConsent(choice: CookieConsentValue): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const record: StoredConsentRecord = {
+      choice,
+      updatedAt: new Date().toISOString(),
+      expiresAt: Date.now() + CONSENT_TTL_MS,
+      version: 1,
+    };
+    window.localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, JSON.stringify(record));
+    window.dispatchEvent(new Event(COOKIE_CONSENT_EVENT));
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 const COPY = {
   es: {
     badge: 'PRIVACIDAD · RGPD / AEPD',
-    text: 'Usamos cookies estrictamente esenciales para el funcionamiento técnico. Solo activamos analítica agregada y diagnóstico de errores si lo autorizas.',
-    policy: 'Política de Cookies',
-    essentialBtn: 'Solo esenciales',
+    text: 'GLASTOR® utiliza cookies técnicas esenciales y, solo si lo autorizas, analítica agregada y diagnóstico de errores con PostHog.',
+    policy: 'Configurar / Política de Cookies',
+    essentialBtn: 'Rechazar',
     acceptBtn: 'Aceptar analítica',
   },
   en: {
     badge: 'PRIVACY · GDPR',
-    text: 'We use strictly essential cookies for core technical functionality. Aggregated analytics and error telemetry only load if you opt in.',
-    policy: 'Cookie Policy',
-    essentialBtn: 'Essential only',
+    text: 'GLASTOR® uses strictly essential technical cookies and, only if you opt in, aggregated analytics and error telemetry via PostHog.',
+    policy: 'Configure / Cookie Policy',
+    essentialBtn: 'Reject',
     acceptBtn: 'Accept analytics',
   },
 } as const;
@@ -35,24 +86,15 @@ export function CookieConsentBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY);
-      if (!saved) {
-        const timer = setTimeout(() => setVisible(true), 1200);
-        return () => clearTimeout(timer);
-      }
-    } catch {
-      // Storage unavailable in restricted browser context
+    const saved = readCookieConsent();
+    if (!saved) {
+      const timer = setTimeout(() => setVisible(true), 1200);
+      return () => clearTimeout(timer);
     }
   }, []);
 
   const handleChoice = (choice: CookieConsentValue) => {
-    try {
-      window.localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, choice);
-      window.dispatchEvent(new Event(COOKIE_CONSENT_EVENT));
-    } catch {
-      // Non-blocking
-    }
+    saveCookieConsent(choice);
     setVisible(false);
   };
 
@@ -88,14 +130,14 @@ export function CookieConsentBanner() {
             <button
               type="button"
               onClick={() => handleChoice('essential')}
-              className="h-10 px-3 border border-white/20 bg-transparent text-zinc-200 hover:border-white hover:text-white font-mono text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              className="h-10 px-3 bg-zinc-100 text-black hover:bg-brand font-mono text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
             >
               {t.essentialBtn}
             </button>
             <button
               type="button"
               onClick={() => handleChoice('analytics')}
-              className="h-10 px-3 bg-brand text-black hover:bg-white font-mono text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              className="h-10 px-3 bg-zinc-100 text-black hover:bg-brand font-mono text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
             >
               {t.acceptBtn}
             </button>

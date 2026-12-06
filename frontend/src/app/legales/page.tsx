@@ -1,13 +1,23 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'sonner';
 import { ChevronRight } from '@/components/ui/Icon';
 import { Card } from '@/components/reutilizables/card';
-import { Button } from '@/components/reutilizables/button';
+import {
+  COOKIE_CONSENT_EVENT,
+  readCookieConsent,
+  saveCookieConsent,
+  type CookieConsentValue,
+} from '@/components/ui/CookieConsentBanner';
 
 const SITE = 'https://glastor.es';
+const BUILD_DATE = process.env.NEXT_PUBLIC_BUILD_DATE || 'Actualizado automáticamente';
+const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION || '1.1.0';
+const CONTACT_PHONE_DISPLAY = '+54 9 11 3257-8591';
+const CONTACT_PHONE_HREF = 'tel:+5491132578591';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -37,7 +47,13 @@ const legalDocuments = [
 
 export default function Legales() {
   const [activeDoc, setActiveDoc] = useState('privacidad');
+  const [cookieConsent, setCookieConsent] = useState<CookieConsentValue | null>(null);
+
   useEffect(() => {
+    const syncConsent = () => {
+      setCookieConsent(readCookieConsent());
+    };
+
     const handleHashChange = () => {
       const hash = window.location.hash;
       if (hash) {
@@ -48,10 +64,28 @@ export default function Legales() {
       }
     };
 
+    syncConsent();
     handleHashChange(); // check on mount
     window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener(COOKIE_CONSENT_EVENT, syncConsent);
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+      window.removeEventListener(COOKIE_CONSENT_EVENT, syncConsent);
+    };
   }, []);
+
+  const updateCookiePreference = (choice: CookieConsentValue) => {
+    if (saveCookieConsent(choice)) {
+      setCookieConsent(choice);
+      toast.success(
+        choice === 'analytics'
+          ? 'Preferencia guardada por 12 meses: analítica agregada activada.'
+          : 'Preferencia guardada por 12 meses: solo cookies estrictamente esenciales.',
+      );
+    } else {
+      toast.error('No pudimos guardar tu preferencia en este navegador.');
+    }
+  };
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 min-h-screen bg-transparent pt-32 pb-24">
@@ -107,16 +141,10 @@ export default function Legales() {
 
               <div className="mt-12 pt-8 border-t border-white/10 space-y-2">
                 <p className="text-zinc-400 text-sm">
-                  Última actualización:{' '}
-                  <strong className="text-white">
-                    {process.env.NEXT_PUBLIC_BUILD_DATE || 'Actualizado'}
-                  </strong>
+                  Última actualización: <strong className="text-white">{BUILD_DATE}</strong>
                 </p>
                 <p className="text-zinc-400 text-xs font-mono">
-                  Versión:{' '}
-                  <strong className="text-brand">
-                    v.{process.env.NEXT_PUBLIC_APP_VERSION || '1.1.0'}
-                  </strong>
+                  Versión: <strong className="text-brand">v.{APP_VERSION}</strong>
                 </p>
                 <p className="text-zinc-400 text-sm">GLASTOR® - Marca Registrada</p>
               </div>
@@ -140,8 +168,8 @@ export default function Legales() {
                     <h2 className="mb-8 border-b border-white/10 pb-4">
                       Política de Privacidad de Glastor
                     </h2>
-                    <p className="text-sm font-mono text-zinc-500 mb-8 uppercase tracking-widest">
-                      Fecha de entrada en vigor: 6 de julio de 2026
+                    <p className="text-sm font-mono text-zinc-400 mb-8 uppercase tracking-widest">
+                      Última actualización: {BUILD_DATE}
                     </p>
 
                     <p>
@@ -230,11 +258,12 @@ export default function Legales() {
                           </tr>
                           <tr>
                             <td className="p-4 border border-white/10">
-                              Mejorar nuestros servicios y sitio web mediante análisis de uso.
+                              Mejorar nuestros servicios y sitio web mediante análisis de uso y
+                              diagnóstico técnico de errores (PostHog).
                             </td>
                             <td className="p-4 border border-white/10">
-                              Interés legítimo para optimizar la experiencia del usuario y la
-                              seguridad de nuestros sistemas.
+                              Consentimiento previo y expreso del usuario (art. 6.1.a RGPD),
+                              revocable en cualquier momento desde la Política de Cookies.
                             </td>
                           </tr>
                           <tr>
@@ -278,10 +307,10 @@ export default function Legales() {
                       4. Almacenamiento y Seguridad
                     </h3>
                     <p>
-                      Toda la información de contacto está cifrada y almacenada en infraestructuras
-                      con certificación ISO 27001. Además, implementamos medidas técnicas y
-                      organizativas para proteger sus datos contra pérdida, robo, acceso no
-                      autorizado o divulgación:
+                      Toda la información de contacto está cifrada y alojada en infraestructuras
+                      cloud de proveedores auditados internacionalmente (DigitalOcean, Cloudflare y
+                      Neon). Además, implementamos medidas técnicas y organizativas para proteger
+                      sus datos contra pérdida, robo, acceso no autorizado o divulgación:
                     </p>
                     <ul className="list-disc pl-6 space-y-2 text-zinc-400 mt-4">
                       <li>Cifrado de datos en tránsito (TLS/SSL) y en reposo.</li>
@@ -413,11 +442,17 @@ export default function Legales() {
                         </a>
                       </li>
                       <li>
+                        <strong>Teléfono / WhatsApp:</strong>{' '}
+                        <a href={CONTACT_PHONE_HREF} className="text-brand hover:underline">
+                          {CONTACT_PHONE_DISPLAY}
+                        </a>
+                      </li>
+                      <li>
                         <strong>Dirección postal:</strong> 9 de Julio 614, Tristán Suárez, Buenos
                         Aires (CP: 1806), Argentina.
                       </li>
                     </ul>
-                    <p className="mt-8 pt-8 border-t border-white/10 text-sm text-zinc-500">
+                    <p className="mt-8 pt-8 border-t border-white/10 text-sm text-zinc-400">
                       Glastor se reserva el derecho de modificar esta política para adaptarla a
                       cambios legislativos o jurisprudenciales. Le notificaremos cualquier cambio
                       significativo mediante un aviso en nuestro sitio web o por correo electrónico.
@@ -439,10 +474,11 @@ export default function Legales() {
                     </h3>
                     <ul className="list-disc pl-6 space-y-2 text-zinc-400">
                       <li>
-                        <strong>Titular:</strong> ANDRES ANTONIO CARDOSO
+                        <strong>Titular:</strong> ANDRÉS ANTONIO CARDOSO (GLASTOR®)
                       </li>
                       <li>
-                        <strong>CUIT:</strong> 23253165669 (Responsable Inscripto)
+                        <strong>CUIT:</strong> 23-25316566-9 (Responsable Inscripto — República
+                        Argentina)
                       </li>
                       <li>
                         <strong>Dominio:</strong> GLASTOR.ES
@@ -454,25 +490,19 @@ export default function Legales() {
                         </a>
                       </li>
                       <li>
+                        <strong>Teléfono / WhatsApp:</strong>{' '}
+                        <a href={CONTACT_PHONE_HREF} className="text-brand hover:underline">
+                          {CONTACT_PHONE_DISPLAY}
+                        </a>
+                      </li>
+                      <li>
                         <strong>Dirección Postal:</strong> 9 de Julio 614, Tristán Suárez, Buenos
                         Aires (CP: 1806), Argentina
                       </li>
-                    </ul>
-                    <p className="mt-4 text-sm text-zinc-500">
-                      Datos adicionales para cumplimiento en España (si aplica actividad comercial
-                      en España o se ofrecen servicios a ciudadanos españoles):
-                    </p>
-                    <ul className="list-disc pl-6 space-y-2 text-zinc-500 text-sm mt-2">
                       <li>
-                        <strong>NIF/CIF:</strong> [Incluir NIF español si se dispone de uno]
-                      </li>
-                      <li>
-                        <strong>Registro Mercantil:</strong> [Número de inscripción, tomo y folio si
-                        corresponde]
-                      </li>
-                      <li>
-                        <strong>Datos de la Agencia Española de Protección de Datos (AEPD):</strong>{' '}
-                        [Código de inscripción si procede]
+                        <strong>Modalidad Operativa:</strong> Prestación remota global de servicios
+                        de ingeniería B2B desde la República Argentina (exportación de servicios).
+                        No posee sociedad mercantil constituida en España.
                       </li>
                     </ul>
 
@@ -617,24 +647,30 @@ export default function Legales() {
                       relación con el usuario.
                     </p>
                     <p className="mt-4">
-                      En el caso de usuarios en España, serán competentes los Juzgados y Tribunales
-                      de la ciudad de [incluir ciudad de la sede en España, si existe]. En el caso
-                      de usuarios en Argentina, serán competentes los tribunales de la ciudad de
-                      Buenos Aires.
+                      Para relaciones B2B y cuestiones derivadas del uso del sitio web, serán
+                      competentes los Tribunales Ordinarios de la Ciudad Autónoma de Buenos Aires,
+                      República Argentina, salvo pacto expreso distinto en el MSA/SOW. En caso de
+                      consumidores residentes en la Unión Europea o en España, se respetarán los
+                      derechos imperativos y fueros de protección que correspondan según su lugar de
+                      residencia.
                     </p>
 
                     <h3 className="text-white mt-12 mb-4 font-bold">8. Actualizaciones</h3>
                     <p>
-                      Este Aviso Legal se actualizó por última vez el 6 de julio de 2026. Glastor se
+                      Este Aviso Legal se actualizó por última vez el {BUILD_DATE}. Glastor se
                       reserva el derecho de modificar el presente Aviso Legal para adaptarlo a
                       cambios legislativos o jurisprudenciales. Notificaremos cualquier cambio
                       significativo mediante un aviso en nuestro sitio web o por correo electrónico.
                     </p>
 
-                    <p className="mt-8 pt-8 border-t border-white/10 text-sm text-zinc-500">
+                    <p className="mt-8 pt-8 border-t border-white/10 text-sm text-zinc-400">
                       Contacto para consultas legales:{' '}
                       <a href="mailto:founder@glastor.es" className="text-brand hover:underline">
                         founder@glastor.es
+                      </a>{' '}
+                      · Teléfono:{' '}
+                      <a href={CONTACT_PHONE_HREF} className="text-brand hover:underline">
+                        {CONTACT_PHONE_DISPLAY}
                       </a>
                     </p>
                   </div>
@@ -645,8 +681,8 @@ export default function Legales() {
                     <h2 className="mb-8 border-b border-white/10 pb-4">
                       Política de Cookies de Glastor
                     </h2>
-                    <p className="text-sm font-mono text-zinc-500 mb-8 uppercase tracking-widest">
-                      Fecha de entrada en vigor: 6 de julio de 2026
+                    <p className="text-sm font-mono text-zinc-400 mb-8 uppercase tracking-widest">
+                      Última actualización: {BUILD_DATE}
                     </p>
                     <p>
                       En Glastor, construimos sistemas inquebrantables. Eso incluye la transparencia
@@ -718,15 +754,19 @@ export default function Legales() {
                     </div>
 
                     <h3 className="text-white mt-12 mb-4 font-bold">
-                      3. Cookies específicas utilizadas
+                      3. Cookies y almacenamiento local utilizados
                     </h3>
-                    <p>A continuación, detallamos las cookies que instalamos en nuestro sitio:</p>
+                    <p>
+                      Detallamos con exactitud las tecnologías de almacenamiento que utiliza{' '}
+                      <strong>glastor.es</strong> (no utilizamos Google Analytics ni redes
+                      publicitarias de terceros):
+                    </p>
                     <div className="overflow-x-auto mt-4 mb-8">
                       <table className="w-full text-left text-sm text-zinc-400">
                         <thead className="bg-white/5 text-white">
                           <tr>
                             <th className="p-4 font-mono uppercase tracking-widest border border-white/10">
-                              Nombre de la cookie
+                              Identificador
                             </th>
                             <th className="p-4 font-mono uppercase tracking-widest border border-white/10">
                               Proveedor
@@ -745,44 +785,48 @@ export default function Legales() {
                         <tbody>
                           <tr>
                             <td className="p-4 border border-white/10 font-mono text-xs">
-                              session_id
+                              glastor_cookie_consent
                             </td>
-                            <td className="p-4 border border-white/10">Glastor</td>
-                            <td className="p-4 border border-white/10">Técnica</td>
-                            <td className="p-4 border border-white/10">Sesión</td>
+                            <td className="p-4 border border-white/10">Glastor (localStorage)</td>
+                            <td className="p-4 border border-white/10">Técnica / Esencial</td>
+                            <td className="p-4 border border-white/10">Persistente</td>
                             <td className="p-4 border border-white/10">
-                              Identifica la sesión del usuario para mantenerla activa mientras
-                              navega.
+                              Guarda su elección de privacidad (solo esenciales o analítica
+                              aceptada) para respetar su consentimiento.
                             </td>
                           </tr>
                           <tr>
                             <td className="p-4 border border-white/10 font-mono text-xs">
-                              csrf_token
+                              glastor-configurator-storage / glastor_eur_ars_rate_v1
                             </td>
-                            <td className="p-4 border border-white/10">Glastor</td>
-                            <td className="p-4 border border-white/10">Técnica</td>
-                            <td className="p-4 border border-white/10">Sesión</td>
+                            <td className="p-4 border border-white/10">Glastor (localStorage)</td>
+                            <td className="p-4 border border-white/10">Técnica / Funcional</td>
+                            <td className="p-4 border border-white/10">Persistente / 30 min</td>
                             <td className="p-4 border border-white/10">
-                              Previene ataques de falsificación de solicitudes entre sitios (CSRF).
-                            </td>
-                          </tr>
-                          <tr>
-                            <td className="p-4 border border-white/10 font-mono text-xs">_ga</td>
-                            <td className="p-4 border border-white/10">Google Analytics</td>
-                            <td className="p-4 border border-white/10">Rendimiento</td>
-                            <td className="p-4 border border-white/10">2 años</td>
-                            <td className="p-4 border border-white/10">
-                              Registra un ID único para generar datos estadísticos sobre cómo el
-                              usuario utiliza el sitio web.
+                              Conserva el borrador local del Configurador B2B (/arquitectura) y la
+                              caché de cotización EUR/ARS.
                             </td>
                           </tr>
                           <tr>
-                            <td className="p-4 border border-white/10 font-mono text-xs">_gid</td>
-                            <td className="p-4 border border-white/10">Google Analytics</td>
-                            <td className="p-4 border border-white/10">Rendimiento</td>
-                            <td className="p-4 border border-white/10">24 horas</td>
+                            <td className="p-4 border border-white/10 font-mono text-xs">
+                              cf_clearance / __cf_bm
+                            </td>
+                            <td className="p-4 border border-white/10">Cloudflare / Turnstile</td>
+                            <td className="p-4 border border-white/10">Técnica / Seguridad</td>
+                            <td className="p-4 border border-white/10">Sesión / 30 min</td>
                             <td className="p-4 border border-white/10">
-                              Almacena y cuenta las páginas visitadas por un usuario.
+                              Protección anti-bot y mitigación DDoS en la red perimetral y en el
+                              formulario de /arrepentimiento.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="p-4 border border-white/10 font-mono text-xs">ph_*</td>
+                            <td className="p-4 border border-white/10">PostHog (opt-in)</td>
+                            <td className="p-4 border border-white/10">Analítica / Diagnóstico</td>
+                            <td className="p-4 border border-white/10">Hasta 1 año</td>
+                            <td className="p-4 border border-white/10">
+                              Métricas agregadas de uso y captura de excepciones técnicas. Solo se
+                              inicializa si usted pulsa &quot;Aceptar analítica&quot;.
                             </td>
                           </tr>
                         </tbody>
@@ -790,26 +834,53 @@ export default function Legales() {
                     </div>
 
                     <h3 className="text-white mt-12 mb-4 font-bold">
-                      4. Gestión de cookies y consentimiento
+                      4. Gestión de cookies y panel de preferencias
                     </h3>
                     <p>
-                      Al acceder por primera vez a nuestro sitio web, se le mostrará un banner de
-                      consentimiento que le permitirá:
+                      El consentimiento para la analítica agregada es libre, expreso e informado.
+                      Puede cambiar o revocar su elección en cualquier momento desde este panel con
+                      efecto inmediato:
                     </p>
-                    <ul className="list-disc pl-6 space-y-2 text-zinc-400 mt-4">
-                      <li>Aceptar todas las cookies (técnicas y de rendimiento).</li>
-                      <li>Rechazar las cookies de rendimiento, conservando solo las técnicas.</li>
-                      <li>
-                        Personalizar sus preferencias accediendo al Panel de Preferencias de
-                        Cookies, disponible en cualquier momento en el pie de página del sitio.
-                      </li>
-                    </ul>
-                    <p className="mt-4">
-                      El consentimiento para las cookies de rendimiento es libre, expreso e
-                      informado. Puede retirar su consentimiento en cualquier momento con la misma
-                      facilidad con que lo otorgó, accediendo al panel de preferencias o
-                      configurando su navegador para bloquear o eliminar cookies.
-                    </p>
+                    <Card className="my-6 bg-zinc-900/80 border border-white/15 p-6 rounded-none">
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                          <p className="text-xs font-mono uppercase tracking-widest text-brand mb-1">
+                            Estado actual de privacidad
+                          </p>
+                          <p className="text-sm text-white font-semibold m-0">
+                            {cookieConsent === 'analytics'
+                              ? 'Cookies técnicas + Analítica agregada (PostHog) activada'
+                              : cookieConsent === 'essential'
+                                ? 'Solo cookies técnicas esenciales (Analítica desactivada)'
+                                : 'Sin preferencia guardada (Analítica desactivada por defecto)'}
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap gap-2.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => updateCookiePreference('essential')}
+                            className={`h-10 px-4 border font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                              cookieConsent !== 'analytics'
+                                ? 'border-brand text-brand bg-brand/10'
+                                : 'border-white/20 text-zinc-200 hover:border-white hover:text-white'
+                            }`}
+                          >
+                            Solo esenciales
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => updateCookiePreference('analytics')}
+                            className={`h-10 px-4 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                              cookieConsent === 'analytics'
+                                ? 'bg-brand text-black'
+                                : 'border border-brand/50 text-brand hover:bg-brand hover:text-black'
+                            }`}
+                          >
+                            Aceptar analítica
+                          </button>
+                        </div>
+                      </div>
+                    </Card>
 
                     <h3 className="text-white mt-12 mb-4 font-bold">
                       5. Cómo desactivar o eliminar cookies en el navegador
@@ -870,24 +941,21 @@ export default function Legales() {
                       6. Transferencia de datos y terceros
                     </h3>
                     <p>
-                      Las cookies de rendimiento pueden ser instaladas por terceros proveedores (ej.
-                      Google Analytics), que actúan como encargados del tratamiento en nuestro
-                      nombre. Estos terceros pueden tener acceso a los datos recopilados para
-                      prestar sus servicios, pero están sujetos a acuerdos de confidencialidad y
-                      seguridad que garantizan un nivel de protección adecuado, incluyendo, en su
-                      caso, Cláusulas Contractuales Tipo de la Comisión Europea para transferencias
-                      internacionales.
+                      Cuando usted autoriza la analítica agregada, utilizamos PostHog como encargado
+                      del tratamiento para métricas de rendimiento y diagnóstico de excepciones.
+                      Este proveedor opera bajo acuerdos de confidencialidad y Cláusulas
+                      Contractuales Tipo de la Comisión Europea para transferencias internacionales.
                     </p>
 
                     <h3 className="text-white mt-12 mb-4 font-bold">7. Actualizaciones</h3>
                     <p>
-                      Esta Política de Cookies se actualizó por última vez el 6 de julio de 2026.
-                      Glastor se reserva el derecho de modificarla para adaptarla a cambios
-                      legislativos o jurisprudenciales. Notificaremos cualquier cambio significativo
-                      mediante un aviso en nuestro sitio web.
+                      Esta Política de Cookies se actualizó por última vez el {BUILD_DATE}. Glastor
+                      se reserva el derecho de modificarla para adaptarla a cambios legislativos o
+                      jurisprudenciales. Notificaremos cualquier cambio significativo mediante un
+                      aviso en nuestro sitio web.
                     </p>
 
-                    <p className="mt-8 pt-8 border-t border-white/10 text-sm text-zinc-500">
+                    <p className="mt-8 pt-8 border-t border-white/10 text-sm text-zinc-400">
                       Contacto: Si tiene preguntas sobre esta política, puede contactarnos en{' '}
                       <a href="mailto:founder@glastor.es" className="text-brand hover:underline">
                         founder@glastor.es
@@ -907,8 +975,8 @@ export default function Legales() {
                 {activeDoc === 'condiciones' && (
                   <div>
                     <h2 className="mb-8 border-b border-white/10 pb-4">Condiciones de Venta</h2>
-                    <p className="text-sm font-mono text-zinc-500 mb-8 uppercase tracking-widest">
-                      Fecha de entrada en vigor: 6 de julio de 2026
+                    <p className="text-sm font-mono text-zinc-400 mb-8 uppercase tracking-widest">
+                      Última actualización: {BUILD_DATE}
                     </p>
                     <p>
                       Las presentes Condiciones de Venta regulan la relación contractual entre
@@ -1029,19 +1097,22 @@ export default function Legales() {
                       </li>
                     </ul>
                     <p className="mt-4">
-                      <strong>Precios:</strong> Las tarifas se expresan en [moneda: EUR/USD/ARS] y
-                      no incluyen impuestos (IVA u otros gravámenes aplicables), los cuales se
-                      añadirán al importe final según la legislación vigente.
+                      <strong>Precios:</strong> Las tarifas se expresan en EUR, USD o ARS (según el
+                      acuerdo comercial y la jurisdicción del cliente) y no incluyen impuestos (IVA
+                      u otros gravámenes aplicables), los cuales se añadirán cuando corresponda
+                      según la legislación fiscal vigente.
                     </p>
                     <p className="mt-4">
                       <strong>Condiciones de pago:</strong> Los pagos se realizan mediante
-                      [transferencia bancaria/tarjeta de crédito/otros], dentro de los plazos
-                      establecidos en cada SOW. Los retrasos en el pago podrán generar intereses
-                      moratorios según lo pactado.
+                      transferencia bancaria internacional (SEPA / SWIFT) o transferencia bancaria
+                      local en Argentina, dentro de los plazos establecidos en cada SOW. Los
+                      retrasos en el pago podrán generar intereses moratorios según lo pactado.
                     </p>
                     <p className="mt-4">
-                      <strong>Facturación:</strong> Glastor emitirá factura electrónica conforme a
-                      los requisitos fiscales de Argentina y/o España, según corresponda.
+                      <strong>Facturación:</strong> Glastor opera bajo CUIT 23-25316566-9
+                      (Responsable Inscripto en la República Argentina) y emite factura electrónica
+                      oficial de ARCA/AFIP (Factura E de exportación de servicios para clientes del
+                      exterior o Factura A/B para clientes en Argentina).
                     </p>
 
                     <h3 className="text-white mt-12 mb-4 font-bold">
@@ -1194,16 +1265,16 @@ export default function Legales() {
                     </h3>
                     <ul className="list-disc pl-6 space-y-2 text-zinc-400">
                       <li>
-                        <strong>Plazo:</strong> El MSA tendrá una duración inicial de [12 meses /
-                        anual renovable] y se renovará automáticamente por períodos iguales, salvo
-                        que una de las partes notifique por escrito su intención de no renovar con
-                        al menos [60 días] de antelación a la fecha de vencimiento.
+                        <strong>Plazo:</strong> El MSA tendrá una duración inicial de 12 meses
+                        renovables automáticamente por períodos iguales, salvo que una de las partes
+                        notifique por escrito su intención de no renovar con al menos 30 días de
+                        antelación a la fecha de vencimiento.
                       </li>
                       <li>
                         <strong>Resolución anticipada:</strong> Cualquiera de las partes podrá
                         resolver el contrato por incumplimiento grave de la otra, otorgando un plazo
-                        de [15 días] para subsanar el incumplimiento, o de forma inmediata en caso
-                        de incumplimiento irreparable.
+                        de 15 días corridos para subsanar el incumplimiento, o de forma inmediata en
+                        caso de incumplimiento irreparable.
                       </li>
                       <li>
                         <strong>Efectos de la terminación:</strong> Al finalizar el contrato,
@@ -1218,9 +1289,10 @@ export default function Legales() {
                     </h3>
                     <p>
                       <strong>Ley aplicable:</strong> Estas Condiciones de Venta se regirán e
-                      interpretarán de conformidad con la ley argentina (Ley 24.240 y Ley 25.326) y,
-                      en su caso, con la ley española, dependiendo de la naturaleza de la relación y
-                      la ubicación del cliente.
+                      interpretarán de conformidad con la legislación de la República Argentina (Ley
+                      24.240, Ley 25.326 y Código Civil y Comercial de la Nación), respetando las
+                      normas imperativas aplicables a clientes en la Unión Europea cuando
+                      corresponda.
                     </p>
                     <p className="mt-4">
                       <strong>Jurisdicción:</strong>
@@ -1228,34 +1300,36 @@ export default function Legales() {
                     <ul className="list-disc pl-6 space-y-2 text-zinc-400 mt-4">
                       <li>
                         Para clientes en Argentina: Las controversias serán sometidas a la
-                        jurisdicción de los tribunales ordinarios de [Ciudad Autónoma de Buenos
-                        Aires / provincia correspondiente].
+                        jurisdicción de los Tribunales Ordinarios de la Ciudad Autónoma de Buenos
+                        Aires.
                       </li>
                       <li>
-                        Para clientes en España: Las controversias serán sometidas a los Juzgados y
-                        Tribunales de [ciudad de la sede en España, si existe].
-                      </li>
-                      <li>
-                        Para clientes fuera de Argentina y España: Las partes podrán someterse a
-                        arbitraje o a la jurisdicción que acuerden en el contrato específico.
+                        Para clientes B2B internacionales (incluyendo Unión Europea / España): Las
+                        partes se someten a los Tribunales Ordinarios de la Ciudad Autónoma de
+                        Buenos Aires, salvo que el MSA o SOW acuerde expresamente otra jurisdicción
+                        o arbitraje internacional.
                       </li>
                     </ul>
 
                     <h3 className="text-white mt-12 mb-4 font-bold">13. Actualizaciones</h3>
                     <p>
-                      Estas Condiciones de Venta se actualizaron por última vez el 6 de julio de
-                      2026. Glastor se reserva el derecho de modificarlas para adaptarlas a cambios
+                      Estas Condiciones de Venta se actualizaron por última vez el {BUILD_DATE}.
+                      Glastor se reserva el derecho de modificarlas para adaptarlas a cambios
                       legislativos o jurisprudenciales. Notificaremos cualquier cambio significativo
                       mediante un aviso en nuestro sitio web.
                     </p>
 
-                    <p className="mt-8 pt-8 border-t border-white/10 text-sm text-zinc-500">
+                    <p className="mt-8 pt-8 border-t border-white/10 text-sm text-zinc-400">
                       Contacto: Para consultas sobre estas Condiciones de Venta, puede contactarnos
                       en{' '}
                       <a href="mailto:founder@glastor.es" className="text-brand hover:underline">
                         founder@glastor.es
                       </a>{' '}
-                      o al teléfono [+[número de contacto]].
+                      o al teléfono{' '}
+                      <a href={CONTACT_PHONE_HREF} className="text-brand hover:underline">
+                        {CONTACT_PHONE_DISPLAY}
+                      </a>
+                      .
                     </p>
                   </div>
                 )}
@@ -1265,8 +1339,8 @@ export default function Legales() {
                     <h2 className="mb-8 border-b border-white/10 pb-4">
                       Política de Accesibilidad Web
                     </h2>
-                    <p className="text-sm font-mono text-zinc-500 mb-8 uppercase tracking-widest">
-                      Fecha de entrada en vigor: 6 de julio de 2026
+                    <p className="text-sm font-mono text-zinc-400 mb-8 uppercase tracking-widest">
+                      Última actualización: {BUILD_DATE}
                     </p>
                     <p>
                       En Glastor, nos comprometemos a garantizar que nuestro sitio web glastor.es
@@ -1293,7 +1367,7 @@ export default function Legales() {
                         (en proceso de adecuación completa).
                       </li>
                       <li>
-                        <strong>Fecha de la última revisión:</strong> 6 de julio de 2026.
+                        <strong>Fecha de la última revisión:</strong> {BUILD_DATE}.
                       </li>
                     </ul>
 
@@ -1379,7 +1453,10 @@ export default function Legales() {
                         </a>
                       </li>
                       <li>
-                        <strong>Teléfono:</strong> [+[número de contacto]]
+                        <strong>Teléfono / WhatsApp:</strong>{' '}
+                        <a href={CONTACT_PHONE_HREF} className="text-brand hover:underline">
+                          {CONTACT_PHONE_DISPLAY}
+                        </a>
                       </li>
                       <li>
                         <strong>Formulario de contacto:</strong> Disponible en la sección "Contacto"
@@ -1387,8 +1464,8 @@ export default function Legales() {
                       </li>
                     </ul>
                     <p className="mt-4">
-                      Nos comprometemos a responder a su consulta en un plazo máximo de [5 días
-                      hábiles] y a ofrecer una solución o alternativa accesible en el menor tiempo
+                      Nos comprometemos a responder a su consulta en un plazo máximo de 5 días
+                      hábiles y a ofrecer una solución o alternativa accesible en el menor tiempo
                       posible.
                     </p>
 
@@ -1437,12 +1514,12 @@ export default function Legales() {
 
                     <h3 className="text-white mt-12 mb-4 font-bold">7. Actualizaciones</h3>
                     <p>
-                      Esta Política de Accesibilidad se actualizó por última vez el 6 de julio de
-                      2026. Glastor se reserva el derecho de modificarla para adaptarla a cambios
+                      Esta Política de Accesibilidad se actualizó por última vez el {BUILD_DATE}.
+                      Glastor se reserva el derecho de modificarla para adaptarla a cambios
                       legislativos o para reflejar mejoras en la accesibilidad del sitio.
                     </p>
 
-                    <p className="mt-8 pt-8 border-t border-white/10 text-sm text-zinc-500">
+                    <p className="mt-8 pt-8 border-t border-white/10 text-sm text-zinc-400">
                       Contacto: Para cualquier consulta sobre esta política, puede escribirnos a{' '}
                       <a href="mailto:founder@glastor.es" className="text-brand hover:underline">
                         founder@glastor.es
@@ -1464,8 +1541,8 @@ export default function Legales() {
                     <h2 className="mb-8 border-b border-white/10 pb-4">
                       Aviso de Confidencialidad
                     </h2>
-                    <p className="text-sm font-mono text-zinc-500 mb-8 uppercase tracking-widest">
-                      Fecha de entrada en vigor: 6 de julio de 2026
+                    <p className="text-sm font-mono text-zinc-400 mb-8 uppercase tracking-widest">
+                      Última actualización: {BUILD_DATE}
                     </p>
                     <p>
                       En Glastor, reconocemos que la información compartida durante nuestras
@@ -1590,8 +1667,8 @@ export default function Legales() {
                       4. Plazo de vigencia de la confidencialidad
                     </h3>
                     <p>
-                      La obligación de confidencialidad tendrá una duración de [5 años] desde la
-                      fecha de divulgación de la Información Confidencial, o durante el plazo que se
+                      La obligación de confidencialidad tendrá una duración de 5 años desde la fecha
+                      de divulgación de la Información Confidencial, o durante el plazo que se
                       establezca en el contrato específico (MSA o SOW) que las partes suscriban, el
                       que sea mayor.
                     </p>
@@ -1681,18 +1758,18 @@ export default function Legales() {
                     </ul>
                     <p className="mt-4">
                       Las controversias derivadas de este Aviso se someterán a la jurisdicción de
-                      los tribunales de [Ciudad Autónoma de Buenos Aires / ciudad en España], según
-                      corresponda.
+                      los Tribunales Ordinarios de la Ciudad Autónoma de Buenos Aires, República
+                      Argentina, salvo pacto expreso distinto en el MSA o SOW.
                     </p>
 
                     <h3 className="text-white mt-12 mb-4 font-bold">9. Actualizaciones</h3>
                     <p>
-                      Este Aviso de Confidencialidad se actualizó por última vez el 6 de julio de
-                      2026. Glastor se reserva el derecho de modificarlo para adaptarlo a cambios
+                      Este Aviso de Confidencialidad se actualizó por última vez el {BUILD_DATE}.
+                      Glastor se reserva el derecho de modificarlo para adaptarlo a cambios
                       legislativos o jurisprudenciales.
                     </p>
 
-                    <p className="mt-8 pt-8 border-t border-white/10 text-sm text-zinc-500">
+                    <p className="mt-8 pt-8 border-t border-white/10 text-sm text-zinc-400">
                       Contacto: Para cualquier consulta sobre este Aviso de Confidencialidad, puede
                       contactarnos en{' '}
                       <a href="mailto:founder@glastor.es" className="text-brand hover:underline">
@@ -1708,8 +1785,8 @@ export default function Legales() {
                     <h2 className="mb-8 border-b border-white/10 pb-4">
                       Política de Defensa del Consumidor
                     </h2>
-                    <p className="text-sm font-mono text-zinc-500 mb-8 uppercase tracking-widest">
-                      Fecha de entrada en vigor: 6 de julio de 2026
+                    <p className="text-sm font-mono text-zinc-400 mb-8 uppercase tracking-widest">
+                      Última actualización: {BUILD_DATE}
                     </p>
                     <p>
                       En Glastor, operamos globalmente y respetamos los derechos consagrados en la
@@ -1733,10 +1810,11 @@ export default function Legales() {
                     </p>
                     <ul className="list-disc pl-6 space-y-2 text-zinc-400 mt-4">
                       <li>
-                        <strong>Titular:</strong> ANDRES ANTONIO CARDOSO
+                        <strong>Titular:</strong> ANDRÉS ANTONIO CARDOSO (GLASTOR®)
                       </li>
                       <li>
-                        <strong>CUIT:</strong> 23253165669 (Responsable Inscripto)
+                        <strong>CUIT:</strong> 23-25316566-9 (Responsable Inscripto — República
+                        Argentina)
                       </li>
                       <li>
                         <strong>Dominio:</strong> GLASTOR.ES
@@ -1758,9 +1836,12 @@ export default function Legales() {
                       <a href="mailto:founder@glastor.es" className="text-brand hover:underline">
                         founder@glastor.es
                       </a>{' '}
-                      y del teléfono [+[número de contacto]], con horario de atención de lunes a
-                      viernes de 9:00 a 17:00 horas (8 horas diarias), en cumplimiento de la
-                      normativa aplicable.
+                      y del teléfono{' '}
+                      <a href={CONTACT_PHONE_HREF} className="text-brand hover:underline">
+                        {CONTACT_PHONE_DISPLAY}
+                      </a>
+                      , con horario de atención de lunes a viernes de 9:00 a 17:00 horas (ART), en
+                      cumplimiento de la normativa aplicable.
                     </p>
 
                     <h3 className="text-white mt-12 mb-4 font-bold">2. Botón de arrepentimiento</h3>
@@ -1950,50 +2031,74 @@ export default function Legales() {
                         </a>
                       </li>
                       <li>
-                        <strong>Teléfono:</strong> [+[número de contacto]]
+                        <strong>Teléfono / WhatsApp:</strong>{' '}
+                        <a href={CONTACT_PHONE_HREF} className="text-brand hover:underline">
+                          {CONTACT_PHONE_DISPLAY}
+                        </a>
                       </li>
                       <li>
-                        <strong>Formulario de contacto:</strong> Disponible en nuestro sitio web.
+                        <strong>Formulario de arrepentimiento / baja:</strong>{' '}
+                        <Link href="/arrepentimiento" className="text-brand hover:underline">
+                          glastor.es/arrepentimiento
+                        </Link>
                       </li>
                     </ul>
                     <p className="mt-4">
-                      Nos comprometemos a responder a su reclamo en un plazo máximo de [5 días
-                      hábiles].
+                      Nos comprometemos a responder a su reclamo en un plazo máximo de 5 días
+                      hábiles.
                     </p>
                     <p className="mt-4">
                       <strong>Autoridades de control:</strong>
                     </p>
                     <ul className="list-disc pl-6 space-y-2 text-zinc-400 mt-4">
                       <li>
-                        En Argentina: Agencia de Acceso a la Información Pública (AAIP) -{' '}
+                        En Argentina (Defensa del Consumidor): Ventanilla Única Federal de Defensa
+                        del Consumidor —{' '}
+                        <a
+                          href="https://www.argentina.gob.ar/produccion/defensadelconsumidor"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-brand hover:underline"
+                        >
+                          argentina.gob.ar/produccion/defensadelconsumidor
+                        </a>
+                        .
+                      </li>
+                      <li>
+                        En Argentina (Protección de Datos): Agencia de Acceso a la Información
+                        Pública (AAIP) —{' '}
                         <a
                           href="https://www.argentina.gob.ar/aaip"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-brand hover:underline"
                         >
-                          www.argentina.gob.ar/aaip
+                          argentina.gob.ar/aaip
                         </a>
                         .
                       </li>
                       <li>
-                        En España: Agencia Española de Protección de Datos (AEPD) y, para
-                        consumidores, las autoridades de consumo autonómicas.
+                        En la Unión Europea / España: Agencia Española de Protección de Datos (AEPD)
+                        y autoridades autonómicas de consumo competentes.
                       </li>
                     </ul>
 
                     <h3 className="text-white mt-12 mb-4 font-bold">8. Actualizaciones</h3>
                     <p>
-                      Esta Política de Defensa del Consumidor se actualizó por última vez el 6 de
-                      julio de 2026, en consonancia con la normativa argentina vigente (Disposición
+                      Esta Política de Defensa del Consumidor se actualizó por última vez el{' '}
+                      {BUILD_DATE}, en consonancia con la normativa argentina vigente (Disposición
                       954/2025 y Disposición 3/2026) y las directivas europeas. Glastor se reserva
                       el derecho de modificarla para adaptarla a cambios legislativos.
                     </p>
 
-                    <p className="mt-8 pt-8 border-t border-white/10 text-sm text-zinc-500">
+                    <p className="mt-8 pt-8 border-t border-white/10 text-sm text-zinc-400">
                       Contacto: Para cualquier consulta sobre esta política, puede contactarnos en{' '}
                       <a href="mailto:founder@glastor.es" className="text-brand hover:underline">
                         founder@glastor.es
+                      </a>{' '}
+                      o al{' '}
+                      <a href={CONTACT_PHONE_HREF} className="text-brand hover:underline">
+                        {CONTACT_PHONE_DISPLAY}
                       </a>
                       .
                     </p>
@@ -2129,59 +2234,43 @@ export default function Legales() {
                     <p>
                       De acuerdo con el artículo 34 de la Ley 24.240 y la Disposición 954/2025, los
                       clientes tienen el derecho de revocar la contratación de servicios dentro del
-                      plazo de 10 días desde su aceptación, o solicitar la baja del servicio.
+                      plazo de 10 (diez) días corridos desde su aceptación, o solicitar la baja del
+                      servicio sin necesidad de registración previa.
                     </p>
 
-                    <Card className="mt-8 bg-zinc-900 border border-white/10 p-8 rounded-none shadow-[0_0_15px_rgba(239,68,68,0.05)]">
-                      <form
-                        className="flex flex-col gap-6"
-                        onSubmit={(e) => {
-                          e.preventDefault();
-                          toast.success(
-                            'Solicitud registrada. También puedes enviar tu ID de contrato directo a founder@glastor.es.',
-                          );
-                        }}
-                      >
-                        <div>
-                          <label className="block text-xs font-mono uppercase tracking-widest text-zinc-400 mb-2">
-                            Email de Contacto
-                          </label>
-                          <input
-                            type="email"
-                            required
-                            className="w-full bg-black border border-white/10 p-4 text-white focus:outline-none focus:border-red-500 transition-colors"
-                            placeholder="tu@empresa.com"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-mono uppercase tracking-widest text-zinc-400 mb-2">
-                            ID de Contrato / MSA
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            className="w-full bg-black border border-white/10 p-4 text-white focus:outline-none focus:border-red-500 transition-colors"
-                            placeholder="Ej: MSA-2026-XYZ"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-mono uppercase tracking-widest text-zinc-400 mb-2">
-                            Motivo (Opcional)
-                          </label>
-                          <textarea
-                            className="w-full bg-black border border-white/10 p-4 text-white focus:outline-none focus:border-red-500 transition-colors h-32"
-                            placeholder="Dinos por qué te vas..."
-                          ></textarea>
-                        </div>
-                        <Button
-                          type="submit"
-                          variant="destructive"
-                          size="lg"
-                          className="h-16 uppercase tracking-widest text-base mt-4 shadow-[0_0_15px_rgba(239,68,68,0.3)] hover:shadow-[0_0_25px_rgba(239,68,68,0.5)]"
+                    <Card className="mt-8 bg-zinc-900 border border-red-500/30 p-8 rounded-none shadow-[0_0_20px_rgba(239,68,68,0.08)]">
+                      <p className="text-xs font-mono uppercase tracking-widest text-red-400 mb-3">
+                        Canal oficial con validación Cloudflare Turnstile y constancia por email
+                      </p>
+                      <h3 className="text-xl font-bold text-white mt-0 mb-3">
+                        Iniciar solicitud oficial de revocación o baja
+                      </h3>
+                      <p className="text-zinc-400 text-sm mb-6">
+                        Para garantizar el registro fehaciente de tu solicitud y enviarte el acuse
+                        de recibo automático con código de seguimiento en menos de 24 horas,
+                        utilizamos nuestro formulario dedicado protegido contra spam.
+                      </p>
+                      <div className="flex flex-col sm:flex-row gap-4">
+                        <Link
+                          href="/arrepentimiento"
+                          className="inline-flex items-center justify-center h-14 px-8 bg-red-600 hover:bg-red-700 text-white font-mono font-bold text-sm uppercase tracking-widest no-underline transition-colors"
                         >
-                          Solicitar Revocación de Contrato
-                        </Button>
-                      </form>
+                          Ir al Botón de Arrepentimiento →
+                        </Link>
+                        <a
+                          href="mailto:founder@glastor.es?subject=Solicitud%20de%20Arrepentimiento"
+                          className="inline-flex items-center justify-center h-14 px-6 border border-white/20 hover:border-brand text-white hover:text-brand font-mono text-xs uppercase tracking-widest no-underline transition-colors"
+                        >
+                          Enviar por Email
+                        </a>
+                      </div>
+                      <p className="text-xs text-zinc-400 mt-6 mb-0">
+                        También podés comunicarte por teléfono/WhatsApp al{' '}
+                        <a href={CONTACT_PHONE_HREF} className="text-brand hover:underline">
+                          {CONTACT_PHONE_DISPLAY}
+                        </a>
+                        .
+                      </p>
                     </Card>
                   </div>
                 )}

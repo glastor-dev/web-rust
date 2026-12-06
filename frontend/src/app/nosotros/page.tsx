@@ -10,7 +10,7 @@ import { FinalCTA } from '@/components/sections/FinalCTA';
 export const metadata: Metadata = {
   title: 'Nuestra Visión y Evolución',
   description:
-    'Conoce a Andrés A. Cardoso (Fundador & Arquitecto de Sistemas Rust) y la trayectoria de GLASTOR® desde 2010. Madrid, España · Remoto Global.',
+    'Conoce a Andrés A. Cardoso (Fundador & Arquitecto de Sistemas Rust) y la trayectoria de GLASTOR® desde 2010. Buenos Aires · Remoto Global.',
   alternates: {
     canonical: 'https://glastor.es/nosotros',
   },

@@ -26,9 +26,27 @@ export function FooterBottom() {
 
       {/* Right: Legal & Billing Badges */}
       <div className="flex flex-col items-center lg:items-end gap-3 order-1 lg:order-2 w-full lg:w-auto pr-0 lg:pr-16">
-        <div className="flex gap-4 text-[10px] md:text-xs font-mono tracking-widest">
+        <div className="flex flex-wrap items-center justify-center lg:justify-end gap-4 text-[10px] md:text-xs font-mono tracking-widest">
           <Link href="/legales" className="text-zinc-400 hover:text-brand transition-colors">
             Portal Legal
+          </Link>
+          <span className="text-white/20" aria-hidden="true">
+            /
+          </span>
+          <Link
+            href="/legales#cookies"
+            className="text-zinc-400 hover:text-brand transition-colors"
+          >
+            Cookies
+          </Link>
+          <span className="text-white/20" aria-hidden="true">
+            /
+          </span>
+          <Link
+            href="/arrepentimiento"
+            className="text-red-400 hover:text-red-300 font-bold uppercase transition-colors"
+          >
+            Botón de Arrepentimiento
           </Link>
         </div>
 

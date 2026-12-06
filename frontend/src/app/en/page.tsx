@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     absolute: 'Glastor | Rust Systems Engineering Boutique & Creators of @glastor-core',
   },
   description:
-    'Independent Rust software engineering consultancy in Madrid (Remote Global). Creators of @glastor-core: sub-millisecond backends, SIMD engines (hyper64), LLM PII redaction (pii-veil), and mission-critical migrations.',
+    'Independent Rust software engineering consultancy based in Buenos Aires (Remote Global — EU / US / LATAM). Creators of @glastor-core: sub-millisecond backends, SIMD engines (hyper64), LLM PII redaction (pii-veil), and mission-critical migrations.',
   alternates: {
     canonical: 'https://glastor.es/en',
     languages: {
@@ -109,7 +109,7 @@ export default function EnglishHomePage() {
     name: 'Glastor',
     url: 'https://glastor.es/en',
     description:
-      'Independent Rust systems engineering consultancy in Madrid (Remote Global) and creators of the @glastor-core open-source ecosystem.',
+      'Independent Rust systems engineering consultancy based in Buenos Aires (Remote Global) and creators of the @glastor-core open-source ecosystem.',
     inLanguage: 'en',
     sameAs: ['https://github.com/glastor-core', 'https://github.com/glastor-dev'],
     areaServed: ['Europe', 'United States', 'Latin America'],
@@ -130,7 +130,7 @@ export default function EnglishHomePage() {
         <div className="max-w-4xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-brand/10 border border-brand/30 text-brand font-mono text-[11px] tracking-widest uppercase mb-6">
             <Terminal className="w-3.5 h-3.5" />
-            <span>MADRID / REMOTE GLOBAL · RUST SYSTEMS BOUTIQUE</span>
+            <span>BUENOS AIRES · REMOTE GLOBAL · RUST SYSTEMS BOUTIQUE</span>
           </div>
 
           <h1 className="text-[clamp(2.5rem,7vw,5.25rem)] font-black tracking-tighter uppercase leading-[0.88] text-white mb-6">

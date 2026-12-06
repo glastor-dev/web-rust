@@ -30,9 +30,9 @@ export const TIMELINE_EVENTS = [
   },
   {
     year: '2023',
-    title: 'Madrid, España',
+    title: 'Expansión Remota Global',
     description:
-      'Traslado de operaciones HQ a Madrid, España. Expansión internacional y consolidación como empresa tecnológica de alto rendimiento.',
+      'Consolidación de operaciones remotas B2B desde Buenos Aires hacia Europa (UE/España), EE.UU. y Latinoamérica con exportación directa de ingeniería.',
   },
   {
     year: '2026',
@@ -75,8 +75,8 @@ export const CORPORATE_INFO = [
     value: 'Entidad híbrida desde 2015',
   },
   {
-    label: 'Sede Actual',
-    value: 'Madrid, España (desde 2023)',
+    label: 'Base Operativa',
+    value: 'Buenos Aires, Argentina · Remoto Global (UE / US / LATAM)',
   },
   {
     label: 'Áreas de Actividad',
@@ -95,8 +95,8 @@ export const COMPANY_STATS = [
     label: 'Año de Fundación',
   },
   {
-    value: 'MAD',
-    label: 'Madrid, España - Sede Central',
+    value: 'BUE',
+    label: 'Buenos Aires · Remoto Global',
   },
   {
     value: '3',

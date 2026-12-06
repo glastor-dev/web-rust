@@ -59,89 +59,89 @@ export function LoadingScreen() {
           <motion.div
             className="absolute top-0 left-0 right-0 bg-[#050505] z-10"
             initial={{ height: '50%' }}
-          animate={{ height: phase === 'reveal' ? '0%' : '50%' }}
-          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-        />
-        {/* Bottom panel reveal */}
-        <motion.div
-          className="absolute bottom-0 left-0 right-0 bg-[#050505] z-10"
-          initial={{ height: '50%' }}
-          animate={{ height: phase === 'reveal' ? '0%' : '50%' }}
-          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-        />
+            animate={{ height: phase === 'reveal' ? '0%' : '50%' }}
+            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+          />
+          {/* Bottom panel reveal */}
+          <motion.div
+            className="absolute bottom-0 left-0 right-0 bg-[#050505] z-10"
+            initial={{ height: '50%' }}
+            animate={{ height: phase === 'reveal' ? '0%' : '50%' }}
+            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+          />
 
-        {/* Logo SVG with stroke animation */}
-        <div className="relative z-20 flex flex-col items-center gap-6">
-          <motion.svg
-            width="64"
-            height="64"
-            viewBox="0 0 64 64"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            {/* Hexagon outline — stroke draw-on */}
-            <motion.path
-              d="M32 4 L58 18 L58 46 L32 60 L6 46 L6 18 Z"
-              stroke="#00ff66"
-              strokeWidth="2"
+          {/* Logo SVG with stroke animation */}
+          <div className="relative z-20 flex flex-col items-center gap-6">
+            <motion.svg
+              width="64"
+              height="64"
+              viewBox="0 0 64 64"
               fill="none"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 1 }}
-              transition={{ duration: 1.2, ease: 'easeInOut' }}
-            />
-            {/* Inner G mark */}
-            <motion.path
-              d="M22 26 L32 20 L42 26 L42 38 L32 44 L22 38 Z"
-              stroke="#00ff66"
-              strokeWidth="1.5"
-              fill="rgba(0,255,102,0.08)"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.7, ease: 'easeInOut' }}
-            />
-            {/* Center dot */}
-            <motion.circle
-              cx="32"
-              cy="32"
-              r="3"
-              fill="#00ff66"
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 1.1, duration: 0.3, type: 'spring' }}
-            />
-          </motion.svg>
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              {/* Hexagon outline — stroke draw-on */}
+              <motion.path
+                d="M32 4 L58 18 L58 46 L32 60 L6 46 L6 18 Z"
+                stroke="#00ff66"
+                strokeWidth="2"
+                fill="none"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 1.2, ease: 'easeInOut' }}
+              />
+              {/* Inner G mark */}
+              <motion.path
+                d="M22 26 L32 20 L42 26 L42 38 L32 44 L22 38 Z"
+                stroke="#00ff66"
+                strokeWidth="1.5"
+                fill="rgba(0,255,102,0.08)"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.8, delay: 0.7, ease: 'easeInOut' }}
+              />
+              {/* Center dot */}
+              <motion.circle
+                cx="32"
+                cy="32"
+                r="3"
+                fill="#00ff66"
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ delay: 1.1, duration: 0.3, type: 'spring' }}
+              />
+            </motion.svg>
 
-          {/* Binary counter */}
-          <motion.div
-            className="font-mono text-xs tracking-[0.4em] text-brand uppercase"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-          >
-            {counter}
-          </motion.div>
-
-          {/* Tagline */}
-          <motion.div
-            className="font-mono text-[10px] tracking-widest text-zinc-600 uppercase"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-          >
-            inicializando arquitectura...
-          </motion.div>
-
-          {/* Progress bar */}
-          <motion.div className="w-32 h-px bg-white/10 relative overflow-hidden">
+            {/* Binary counter */}
             <motion.div
-              className="absolute inset-y-0 left-0 bg-brand"
-              initial={{ width: '0%' }}
-              animate={{ width: '100%' }}
-              transition={{ duration: 1.6, ease: 'easeInOut' }}
-            />
-          </motion.div>
-        </div>
+              className="font-mono text-xs tracking-[0.4em] text-brand uppercase"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+            >
+              {counter}
+            </motion.div>
+
+            {/* Tagline */}
+            <motion.div
+              className="font-mono text-[10px] tracking-widest text-zinc-400 uppercase"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8 }}
+            >
+              inicializando arquitectura...
+            </motion.div>
+
+            {/* Progress bar */}
+            <motion.div className="w-32 h-px bg-white/10 relative overflow-hidden">
+              <motion.div
+                className="absolute inset-y-0 left-0 bg-brand"
+                initial={{ width: '0%' }}
+                animate={{ width: '100%' }}
+                transition={{ duration: 1.6, ease: 'easeInOut' }}
+              />
+            </motion.div>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

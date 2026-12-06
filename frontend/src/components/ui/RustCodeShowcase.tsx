@@ -196,12 +196,12 @@ export function RustCodeShowcase() {
       </div>
 
       {/* Footer de compilación técnica */}
-      <div className="px-6 py-3 bg-[#020202] border-t border-white/5 flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono text-zinc-500">
+      <div className="px-6 py-3 bg-[#020202] border-t border-white/5 flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono text-zinc-400">
         <div className="flex items-center gap-4">
           <span className="flex items-center gap-1.5 text-zinc-400">
             <Terminal className="w-3.5 h-3.5 text-brand" /> cargo build --release
           </span>
-          <span className="hidden sm:inline-block text-zinc-600">|</span>
+          <span className="hidden sm:inline-block text-zinc-400">|</span>
           <span className="text-zinc-400 hidden sm:inline-block">opt-level = 3</span>
           <span className="text-zinc-400 hidden sm:inline-block">lto = "fat"</span>
           <span className="text-zinc-400 hidden sm:inline-block">panic = "abort"</span>

@@ -1,18 +1,10 @@
 'use client';
 
 import { useEffect } from 'react';
-import {
-  COOKIE_CONSENT_EVENT,
-  COOKIE_CONSENT_STORAGE_KEY,
-} from '@/components/ui/CookieConsentBanner';
+import { COOKIE_CONSENT_EVENT, readCookieConsent } from '@/components/ui/CookieConsentBanner';
 
 function hasAnalyticsConsent(): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    return window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY) === 'analytics';
-  } catch {
-    return false;
-  }
+  return readCookieConsent() === 'analytics';
 }
 
 export function captureClientException(error: unknown, context?: Record<string, unknown>): void {
@@ -39,13 +31,31 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
     }
 
     let initialized = false;
+    let posthogInstance: typeof import('posthog-js').default | null = null;
 
-    const initPostHogIfConsented = () => {
-      if (initialized || !hasAnalyticsConsent()) return;
+    const syncPostHogWithConsent = () => {
+      const consented = hasAnalyticsConsent();
+
+      if (!consented) {
+        if (posthogInstance) {
+          posthogInstance.opt_out_capturing();
+          posthogInstance.reset();
+        }
+        return;
+      }
+
+      if (initialized) {
+        if (posthogInstance) {
+          posthogInstance.opt_in_capturing();
+        }
+        return;
+      }
+
       initialized = true;
       import('posthog-js')
         .then((posthogModule) => {
           const posthog = posthogModule.default;
+          posthogInstance = posthog;
           posthog.init(posthogKey, {
             api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com',
             person_profiles: 'identified_only',
@@ -57,13 +67,20 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
               capture_console_errors: false,
             },
           });
+          if (!hasAnalyticsConsent()) {
+            posthog.opt_out_capturing();
+            posthog.reset();
+          }
         })
-        .catch((err) => console.debug('Failed to load PostHog', err));
+        .catch((err) => {
+          initialized = false;
+          console.debug('Failed to load PostHog', err);
+        });
     };
 
-    initPostHogIfConsented();
-    window.addEventListener(COOKIE_CONSENT_EVENT, initPostHogIfConsented);
-    return () => window.removeEventListener(COOKIE_CONSENT_EVENT, initPostHogIfConsented);
+    syncPostHogWithConsent();
+    window.addEventListener(COOKIE_CONSENT_EVENT, syncPostHogWithConsent);
+    return () => window.removeEventListener(COOKIE_CONSENT_EVENT, syncPostHogWithConsent);
   }, []);
 
   return <>{children}</>;

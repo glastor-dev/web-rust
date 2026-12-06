@@ -133,7 +133,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         meta: '/nosotros',
         href: '/nosotros',
         icon: Terminal,
-        keywords: 'nosotros about fundador andres cardoso madrid',
+        keywords: 'nosotros about fundador andres cardoso buenos aires argentina',
       },
     ];
 

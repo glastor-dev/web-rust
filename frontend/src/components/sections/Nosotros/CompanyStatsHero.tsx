@@ -37,7 +37,7 @@ export function CompanyStatsHero() {
               Ingeniería de software en estado puro y creadores del ecosistema open-source{' '}
               <strong className="text-white">@glastor-core</strong>. Arquitectamos sistemas
               determinísticos de ultra-baja latencia en <strong>Rust</strong> con un enfoque
-              obsesivo en el rendimiento y la seguridad formal. Base: Madrid / Remoto Global.
+              obsesivo en el rendimiento y la seguridad formal. Base: Buenos Aires · Remoto Global.
             </p>
 
             <motion.div

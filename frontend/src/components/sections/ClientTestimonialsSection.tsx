@@ -14,26 +14,27 @@ const COPY = {
     titleAccent: 'CTOs y Arquitectos.',
     subtitle:
       'Proyectos críticos bajo NDA en Europa y LATAM. Sin promesas genéricas: latencia medida antes y después, factura cloud reducida y cero rotación de equipo.',
+    ndaBadge: 'Cliente bajo NDA',
     items: [
       {
         quote:
           'Llevábamos 8 meses sufriendo picos de latencia p99 de 650 ms en Node.js cada vez que cerraba el mercado. En seis semanas con Andrés pasamos el motor crítico a Rust: 0.42 ms determinísticos y bajamos de 18 nodos a 4.',
         role: 'VP of Engineering',
-        company: 'Fintech Serie B · Madrid',
+        company: 'Cliente bajo NDA · Fintech Serie B (UE)',
         metric: 'p99: 650 ms → 0.42 ms · -76% Cloud',
       },
       {
         quote:
           'Lo que más valoramos fue hablar desde el día uno con quien escribe el código. Nos frenó antes de reescribir un servicio entero innecesario y atacó exactamente el cuello de botella SIMD y SQLx.',
         role: 'Principal Systems Architect',
-        company: 'Plataforma Logística · Unión Europea',
+        company: 'Cliente bajo NDA · Plataforma Logística (UE)',
         metric: 'Throughput: 31x en hot-path crítico',
       },
       {
         quote:
           'Necesitábamos bloquear fugas de PII y secretos hacia LLMs externos sin añadir 40 ms por request. Integrar pii-veil en nuestro gateway MCP nos dio cumplimiento GDPR en microsegundos y con streaming intacto.',
         role: 'CTO',
-        company: 'SaaS B2B Enterprise · Remoto Global',
+        company: 'Cliente bajo NDA · SaaS B2B Enterprise',
         metric: 'DLP Reversible: 165 µs · < 15 MB RAM',
       },
     ],
@@ -45,26 +46,27 @@ const COPY = {
     titleAccent: 'Leaders Say.',
     subtitle:
       'Mission-critical engagements under NDA across Europe and the Americas. Measured p99 latency before and after, lower cloud bills, and zero team rotation.',
+    ndaBadge: 'Client under NDA',
     items: [
       {
         quote:
           'We spent eight months fighting 650 ms p99 GC spikes in Node.js at market close. In six weeks with Andrés we moved the core engine to Rust: deterministic 0.42 ms latency and we went from 18 nodes down to 4.',
         role: 'VP of Engineering',
-        company: 'Series B Fintech · Madrid',
+        company: 'Client under NDA · Series B Fintech (EU)',
         metric: 'p99: 650 ms → 0.42 ms · -76% Cloud',
       },
       {
         quote:
           'The biggest difference was working directly with the architect writing the code. He stopped us from doing an unnecessary full rewrite and fixed the exact SIMD and SQLx bottleneck instead.',
         role: 'Principal Systems Architect',
-        company: 'Logistics Platform · European Union',
+        company: 'Client under NDA · Logistics Platform (EU)',
         metric: 'Hot-path Throughput: 31x faster',
       },
       {
         quote:
           'We needed to prevent PII and secret leakage into external LLMs without adding 40 ms per request. Deploying pii-veil inside our MCP gateway gave us GDPR compliance in microseconds with zero SSE breakage.',
         role: 'CTO',
-        company: 'Enterprise B2B SaaS · Remote Global',
+        company: 'Client under NDA · Enterprise B2B SaaS',
         metric: 'Reversible DLP: 165 µs · < 15 MB RAM',
       },
     ],
@@ -100,7 +102,12 @@ export function ClientTestimonialsSection({ lang = 'es' }: ClientTestimonialsSec
             className="border border-white/10 bg-[#080808] p-7 flex flex-col justify-between gap-6 hover:border-brand/40 transition-colors"
           >
             <div className="space-y-4">
-              <Quote className="w-5 h-5 text-brand opacity-80" />
+              <div className="flex items-center justify-between gap-2">
+                <Quote className="w-5 h-5 text-brand opacity-80" />
+                <span className="px-2 py-0.5 border border-white/15 bg-white/[0.03] text-zinc-400 font-mono text-[10px] uppercase tracking-widest">
+                  {t.ndaBadge}
+                </span>
+              </div>
               <p className="text-zinc-300 text-sm md:text-[15px] leading-relaxed">
                 &ldquo;{item.quote}&rdquo;
               </p>

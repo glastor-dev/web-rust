@@ -110,6 +110,18 @@ pub async fn send_sow(
     }
 }
 
+fn generate_tracking_code(request_type: &str) -> String {
+    let prefix = if request_type.eq_ignore_ascii_case("baja") {
+        "BAJA"
+    } else {
+        "REV"
+    };
+    let date_part = chrono::Utc::now().format("%Y%m%d");
+    let raw = uuid::Uuid::new_v4().simple().to_string();
+    let short_id = raw[..6].to_ascii_uppercase();
+    format!("{prefix}-{date_part}-{short_id}")
+}
+
 pub async fn send_arrepentimiento(
     State(state): State<Arc<AppState>>,
     Json(payload): Json<RevocationRequest>,
@@ -138,32 +150,71 @@ pub async fn send_arrepentimiento(
             .into_response());
     }
 
+    let is_baja = payload.request_type.eq_ignore_ascii_case("baja");
+    let request_label = if is_baja {
+        "Baja de Servicio (Art. 10 ter Ley 24.240 / Disp. 954/2025)"
+    } else {
+        "Revocación / Botón de Arrepentimiento (Art. 34 Ley 24.240 / Disp. 954/2025)"
+    };
+    let tracking_code = generate_tracking_code(&payload.request_type);
+
+    let full_name = format!("{} {}", payload.first_name.trim(), payload.last_name.trim())
+        .trim()
+        .to_string();
+    let greeting = if full_name.is_empty() {
+        "Estimado/a cliente,".to_string()
+    } else {
+        format!("Estimado/a {},", escape_html(&full_name))
+    };
+
+    let mut details_html = format!(
+        "<li><strong>Código de Identificación de Trámite:</strong> <code>{}</code></li>\
+         <li><strong>Tipo de Gestión:</strong> {}</li>\
+         <li><strong>Email de Contacto:</strong> {}</li>\
+         <li><strong>ID de Contrato / Orden:</strong> {}</li>",
+        escape_html(&tracking_code),
+        request_label,
+        escape_html(payload.email.trim()),
+        escape_html(payload.order_id.trim()),
+    );
+
+    let optional_fields = [
+        ("DNI / Documento", payload.id_number.trim()),
+        ("Teléfono", payload.phone.trim()),
+        ("Fecha de Contratación", payload.purchase_date.trim()),
+        ("Producto / Servicio", payload.product_name.trim()),
+        ("Observaciones", payload.reason.trim()),
+    ];
+    for (label, value) in optional_fields {
+        if !value.is_empty() {
+            details_html.push_str(&format!(
+                "<li><strong>{}:</strong> {}</li>",
+                label,
+                escape_html(value)
+            ));
+        }
+    }
+
+    let clean_order_id = payload.order_id.replace(['\r', '\n'], " ");
     let email_payload = json!({
         "from": state.resend_from_email,
         "to": [payload.email, state.resend_from_email.clone()],
-        "subject": format!("Constancia de Revocación de Compra (Ley 24.240) - Orden #{}", payload.order_id.replace(['\r', '\n'], " ")),
+        "subject": format!(
+            "Constancia {} [{}] - Orden #{}",
+            if is_baja { "de Baja de Servicio" } else { "de Arrepentimiento" },
+            tracking_code,
+            clean_order_id
+        ),
         "html": format!(
-            "<h3>Constancia de Solicitud de Revocación</h3>\
-            <p>Estimado/a {} {},</p>\
-            <p>Hemos recibido su solicitud de revocación de compra de conformidad con el Art. 34 de la Ley 24.240 de Defensa del Consumidor. A continuación se detallan los datos enviados:</p>\
-            <ul>\
-                <li><strong>DNI:</strong> {}</li>\
-                <li><strong>Teléfono:</strong> {}</li>\
-                <li><strong>Orden/Pedido:</strong> {}</li>\
-                <li><strong>Fecha de Compra:</strong> {}</li>\
-                <li><strong>Producto/Servicio:</strong> {}</li>\
-                <li><strong>Motivo:</strong> {}</li>\
-            </ul>\
-            <p>Nuestro equipo procesará la solicitud a la brevedad y se pondrá en contacto con usted.</p>\
-            <p>Atentamente,<br>Departamento Legal - Glastor</p>",
-            escape_html(&payload.first_name),
-            escape_html(&payload.last_name),
-            escape_html(&payload.id_number),
-            escape_html(&payload.phone),
-            escape_html(&payload.order_id),
-            escape_html(&payload.purchase_date),
-            escape_html(&payload.product_name),
-            escape_html(&payload.reason)
+            "<h3>Constancia de Recepción — Ley 24.240 / Disp. 954/2025</h3>\
+            <p>{}</p>\
+            <p>Confirmamos la recepción de su solicitud. Su código oficial de identificación de trámite es <strong>{}</strong>:</p>\
+            <ul>{}</ul>\
+            <p>Nuestro equipo procesará su solicitud dentro de los plazos legales vigentes y se pondrá en contacto por este mismo medio. Para consultas adicionales puede escribir a founder@glastor.es o comunicarse al +54 9 11 3257-8591.</p>\
+            <p>Atentamente,<br>GLASTOR® — Andrés Antonio Cardoso (CUIT 23-25316566-9)</p>",
+            greeting,
+            escape_html(&tracking_code),
+            details_html
         )
     });
 
@@ -178,13 +229,37 @@ pub async fn send_arrepentimiento(
     if response_is_success(&res) {
         Ok((
             StatusCode::OK,
-            Json(
-                json!({ "status": "success", "message": "Solicitud de revocación enviada correctamente" }),
-            ),
+            Json(json!({
+                "status": "success",
+                "tracking_code": tracking_code,
+                "message": "Solicitud registrada correctamente"
+            })),
         )
             .into_response())
     } else {
         let err_text = res.text().await.unwrap_or_default();
         Err(AppError::ResendError(err_text))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn generates_distinct_tracking_codes_with_expected_prefixes() {
+        let rev = generate_tracking_code("arrepentimiento");
+        let baja = generate_tracking_code("baja");
+        assert!(rev.starts_with("REV-"));
+        assert!(baja.starts_with("BAJA-"));
+        assert_ne!(rev, generate_tracking_code("arrepentimiento"));
+    }
+
+    #[test]
+    fn escapes_html_special_characters() {
+        assert_eq!(
+            escape_html("<script>\"'&</script>"),
+            "&lt;script&gt;&quot;&#x27;&amp;&lt;/script&gt;"
+        );
     }
 }

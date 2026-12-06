@@ -114,7 +114,7 @@ export default function Header() {
             </div>
             <span className="font-display font-black tracking-tighter text-base sm:text-lg leading-none text-white group-hover:text-brand transition-colors inline-flex items-start">
               GLASTOR
-              <sup className="text-brand text-[0.52em] font-black leading-none ml-0.5 mt-[0.18em]">
+              <sup className="text-white group-hover:text-brand transition-colors text-[0.52em] font-black leading-none ml-0.5 mt-[0.18em]">
                 ®
               </sup>
             </span>
@@ -326,7 +326,7 @@ export default function Header() {
             <div className="pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pl-4 sm:pl-6 text-[11px] font-mono tracking-wider text-zinc-400">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-brand" />
-                <span className="text-zinc-300">MADRID · REMOTE GLOBAL</span>
+                <span className="text-zinc-300">BUENOS AIRES · REMOTE GLOBAL</span>
               </div>
               <div className="flex items-center gap-4 text-xs">
                 <a href="mailto:founder@glastor.es" className="hover:text-brand transition-colors">

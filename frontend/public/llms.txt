@@ -1,6 +1,6 @@
 # GLASTOR® — Rust Systems Engineering & @glastor-core
 
-> Boutique independiente de ingeniería de software en Rust fundada por Andrés A. Cardoso en 2010. Especialistas en sistemas distribuidos de latencia sub-milisegundo, AI Privacy (DLP para LLMs/MCP) y creadores del ecosistema open-source `@glastor-core`. Base: Madrid, España / Remoto Global.
+> Boutique independiente de ingeniería de software en Rust fundada por Andrés A. Cardoso en 2010. Especialistas en sistemas distribuidos de latencia sub-milisegundo, AI Privacy (DLP para LLMs/MCP) y creadores del ecosistema open-source `@glastor-core`. Base: Buenos Aires, Argentina · Remoto Global (UE / US / LATAM).
 
 ## Sitio Web & Servicios
 - [Inicio (ES)](https://glastor.es/): Manifiesto del Fundador, benchmarks reproducibles, playground en vivo de `pii-veil`, Auditoría Rust de 5 días y ecosistema `@glastor-core`.
