@@ -61,7 +61,9 @@ jobs:
         uses: EmbarkStudios/cargo-deny-action@v2
         with:
           manifest-path: backend/Cargo.toml
-          arguments: --all-features check advisories licenses sources
+          arguments: --all-features
+          command: check
+          command-arguments: advisories licenses sources
 
       - name: Lint Backend (cargo clippy)
         if: steps.changes.outputs.backend == 'true'
