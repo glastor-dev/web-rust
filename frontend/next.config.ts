@@ -66,22 +66,22 @@ const nextConfig: NextConfig = {
       {
         source: '/tienda',
         destination: '/',
-        permanent: false,
+        permanent: true,
       },
       {
         source: '/tienda/:path*',
         destination: '/',
-        permanent: false,
+        permanent: true,
       },
       {
         source: '/checkout',
         destination: '/',
-        permanent: false,
+        permanent: true,
       },
       {
         source: '/checkout/:path*',
         destination: '/',
-        permanent: false,
+        permanent: true,
       },
       {
         source: '/cotizador',
@@ -91,12 +91,12 @@ const nextConfig: NextConfig = {
       {
         source: '/cuenta',
         destination: '/',
-        permanent: false,
+        permanent: true,
       },
       {
         source: '/cuenta/:path*',
         destination: '/',
-        permanent: false,
+        permanent: true,
       },
     ];
   },
