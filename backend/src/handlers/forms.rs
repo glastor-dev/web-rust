@@ -110,13 +110,32 @@ pub async fn send_sow(
     }
 }
 
+/// Converts Unix epoch days into (year, month, day) using Howard Hinnant's civil-from-days algorithm.
+fn utc_yyyymmdd() -> String {
+    let secs = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    let z = (secs / 86_400) as i64 + 719_468;
+    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+    let doe = (z - era * 146_097) as u64;
+    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
+    let y = yoe as i64 + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let year = if m <= 2 { y + 1 } else { y };
+    format!("{year:04}{m:02}{d:02}")
+}
+
 fn generate_tracking_code(request_type: &str) -> String {
     let prefix = if request_type.eq_ignore_ascii_case("baja") {
         "BAJA"
     } else {
         "REV"
     };
-    let date_part = chrono::Utc::now().format("%Y%m%d");
+    let date_part = utc_yyyymmdd();
     let raw = uuid::Uuid::new_v4().simple().to_string();
     let short_id = raw[..6].to_ascii_uppercase();
     format!("{prefix}-{date_part}-{short_id}")
