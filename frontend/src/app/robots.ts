@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/admin/', '/checkout', '/cuenta', '/tienda', '/glastor-sys-admin'],
+        disallow: ['/api/', '/admin/', '/glastor-sys-admin'],
       },
       {
         // Directivas para crawlers de IA si se desea bloquear scraping indiscriminado

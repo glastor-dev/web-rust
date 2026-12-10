@@ -89,6 +89,26 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/cotizar',
+        destination: '/arquitectura',
+        permanent: true,
+      },
+      {
+        source: '/contacto',
+        destination: '/#contacto',
+        permanent: true,
+      },
+      {
+        source: '/blog',
+        destination: '/recursos',
+        permanent: true,
+      },
+      {
+        source: '/blog/:slug',
+        destination: '/recursos/:slug',
+        permanent: true,
+      },
+      {
         source: '/cuenta',
         destination: '/',
         permanent: true,
