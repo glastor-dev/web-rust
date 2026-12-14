@@ -26,6 +26,7 @@ interface EcosystemRepo {
   url: string;
   demoUrl?: string;
   cratesUrl?: string;
+  marketplaceUrl?: string;
   icon: React.ReactNode;
   highlight?: boolean;
 }
@@ -41,6 +42,8 @@ const REPOSITORIES: EcosystemRepo[] = [
     url: 'https://github.com/glastor-core/pii-veil',
     demoUrl: 'https://pii-veil.glastor.es',
     cratesUrl: 'https://crates.io/crates/pii-veil-core',
+    marketplaceUrl:
+      'https://github.com/marketplace/actions/glastor-pii-veil-ultrafast-pii-secret-dlp-gatekeeper',
     icon: <ShieldCheck className="w-6 h-6 text-brand" />,
     highlight: true,
   },
@@ -88,6 +91,8 @@ const REPOSITORIES: EcosystemRepo[] = [
       'Auditor de binarios (ELF, PE, Mach-O, Wasm) con validación de hardening checksec, SBOM CycloneDX 1.5 y reportes SARIF.',
     url: 'https://github.com/glastor-core/byte-gauge',
     cratesUrl: 'https://crates.io/crates/byte-gauge',
+    marketplaceUrl:
+      'https://github.com/marketplace/actions/glastor-byte-gauge-rust-simd-binary-artifact-auditor',
     icon: <ShieldCheck className="w-6 h-6 text-brand" />,
     highlight: true,
   },
@@ -112,6 +117,8 @@ const REPOSITORIES: EcosystemRepo[] = [
       'Differ de contratos de API sin compilador, detector de ataques de supply chain y guardián SemVer con SARIF & SBOM.',
     url: 'https://github.com/glastor-core/specter',
     cratesUrl: 'https://crates.io/crates/specter-cli',
+    marketplaceUrl:
+      'https://github.com/marketplace/actions/glastor-specter-polyglot-ast-api-contract-semver-gatekeeper',
     icon: <FileCode className="w-6 h-6 text-brand" />,
     highlight: true,
   },
@@ -123,6 +130,7 @@ const REPOSITORIES: EcosystemRepo[] = [
     description:
       'Orquestador predictivo de CI impulsado por AST, barrel pruner y LPT splitter para minimizar costos en GitHub Actions.',
     url: 'https://github.com/glastor-core/vortex',
+    marketplaceUrl: 'https://github.com/marketplace/actions/vortex-ast-predictive-ci-test-splitter',
     icon: <Flame className="w-6 h-6 text-brand" />,
   },
   {
@@ -133,6 +141,8 @@ const REPOSITORIES: EcosystemRepo[] = [
     description:
       'CLI y Action para auditoría automatizada de repositorios, postura de seguridad zero-trust y auto-fix de compliance.',
     url: 'https://github.com/glastor-core/nemesis',
+    marketplaceUrl:
+      'https://github.com/marketplace/actions/nemesis-universal-security-hygiene-compliance-auditor',
     icon: <Terminal className="w-6 h-6 text-brand" />,
   },
   {
@@ -163,9 +173,20 @@ export function GlastorCoreEcosystemSection() {
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-brand/10 border border-brand/20 text-brand text-xs font-mono font-bold tracking-widest uppercase mb-4">
-              <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
-              Arquitectura Dual-Core // Open-Source & Crates.io
+            <div className="flex flex-wrap items-center gap-2.5 mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-brand/10 border border-brand/20 text-brand text-xs font-mono font-bold tracking-widest uppercase">
+                <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
+                Arquitectura Dual-Core // Open-Source & Crates.io
+              </div>
+              <a
+                href="https://github.com/marketplace/actions/glastor-byte-gauge-rust-simd-binary-artifact-auditor"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1 bg-sky-500/10 border border-sky-400/40 text-sky-300 hover:bg-sky-400 hover:text-black text-xs font-mono font-bold tracking-widest uppercase transition-colors"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>GitHub Marketplace Verified · 5 Actions</span>
+              </a>
             </div>
             <h2 className="text-fluid-h2 font-black uppercase tracking-tight text-white leading-none">
               El Ecosistema <br />
@@ -306,7 +327,20 @@ export function GlastorCoreEcosystemSection() {
                   <ExternalLink className="w-3 h-3" />
                 </a>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {repo.marketplaceUrl && (
+                    <a
+                      href={repo.marketplaceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="GitHub Marketplace Verified Action"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 bg-sky-500/15 border border-sky-400/50 text-sky-300 hover:bg-sky-400 hover:text-black font-bold transition-colors"
+                    >
+                      <ShieldCheck className="w-3 h-3" aria-hidden="true" />
+                      <span>Marketplace</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
                   {repo.demoUrl && (
                     <a
                       href={repo.demoUrl}
@@ -330,7 +364,8 @@ export function GlastorCoreEcosystemSection() {
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   ) : (
-                    !repo.demoUrl && <span className="text-zinc-400">OSS</span>
+                    !repo.demoUrl &&
+                    !repo.marketplaceUrl && <span className="text-zinc-400">OSS</span>
                   )}
                 </div>
               </div>

@@ -52,6 +52,8 @@ const CRATES = [
     github: 'https://github.com/glastor-core/pii-veil',
     demo: 'https://pii-veil.glastor.es',
     crates: 'https://crates.io/crates/pii-veil',
+    marketplace:
+      'https://github.com/marketplace/actions/glastor-pii-veil-ultrafast-pii-secret-dlp-gatekeeper',
   },
   {
     name: 'hyper64',
@@ -68,6 +70,8 @@ const CRATES = [
     desc: 'SIMD static auditor for ELF, PE, Mach-O, and Wasm binaries. Automated checksec hardening verification and SARIF 2.1.0 output.',
     github: 'https://github.com/glastor-core/byte-gauge',
     crates: 'https://crates.io/crates/byte-gauge',
+    marketplace:
+      'https://github.com/marketplace/actions/glastor-byte-gauge-rust-simd-binary-artifact-auditor',
   },
   {
     name: 'glastor-aria-core',
@@ -128,9 +132,20 @@ export default function EnglishHomePage() {
       {/* Hero */}
       <section className="pt-36 pb-24 px-6 md:px-12 max-w-7xl mx-auto border-b border-white/10">
         <div className="max-w-4xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-brand/10 border border-brand/30 text-brand font-mono text-[11px] tracking-widest uppercase mb-6">
-            <Terminal className="w-3.5 h-3.5" />
-            <span>BUENOS AIRES · REMOTE GLOBAL · RUST SYSTEMS BOUTIQUE</span>
+          <div className="flex flex-wrap items-center gap-2.5 mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-brand/10 border border-brand/30 text-brand font-mono text-[11px] tracking-widest uppercase">
+              <Terminal className="w-3.5 h-3.5" />
+              <span>BUENOS AIRES · REMOTE GLOBAL · RUST SYSTEMS BOUTIQUE</span>
+            </div>
+            <a
+              href="https://github.com/marketplace/actions/glastor-byte-gauge-rust-simd-binary-artifact-auditor"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 bg-sky-500/10 border border-sky-400/40 text-sky-300 hover:bg-sky-400 hover:text-black font-mono text-[11px] font-bold tracking-widest uppercase transition-colors"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>GitHub Marketplace Verified · 5 Actions</span>
+            </a>
           </div>
 
           <h1 className="text-[clamp(2.5rem,7vw,5.25rem)] font-black tracking-tighter uppercase leading-[0.88] text-white mb-6">
@@ -282,7 +297,19 @@ export default function EnglishHomePage() {
                   <ExternalLink className="w-3 h-3" />
                 </a>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  {'marketplace' in crate && crate.marketplace && (
+                    <a
+                      href={crate.marketplace}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 bg-sky-500/15 border border-sky-400/50 text-sky-300 hover:bg-sky-400 hover:text-black font-bold transition-colors"
+                    >
+                      <ShieldCheck className="w-3 h-3" />
+                      <span>Marketplace</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
                   {crate.demo && (
                     <a
                       href={crate.demo}

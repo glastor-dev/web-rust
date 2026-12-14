@@ -63,6 +63,11 @@ const ENTITY_GRAPH = {
       sameAs: [
         'https://github.com/glastor-core',
         'https://github.com/glastor-dev',
+        'https://github.com/marketplace/actions/glastor-pii-veil-ultrafast-pii-secret-dlp-gatekeeper',
+        'https://github.com/marketplace/actions/glastor-byte-gauge-rust-simd-binary-artifact-auditor',
+        'https://github.com/marketplace/actions/glastor-specter-polyglot-ast-api-contract-semver-gatekeeper',
+        'https://github.com/marketplace/actions/vortex-ast-predictive-ci-test-splitter',
+        'https://github.com/marketplace/actions/nemesis-universal-security-hygiene-compliance-auditor',
         'https://crates.io/crates/pii-veil',
         'https://crates.io/crates/hyper64',
         'https://crates.io/crates/byte-gauge',
