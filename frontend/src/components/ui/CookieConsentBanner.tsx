@@ -101,8 +101,9 @@ export function CookieConsentBanner() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.aside
+        <motion.div
           role="dialog"
+          aria-modal="false"
           aria-label={t.badge}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -142,7 +143,7 @@ export function CookieConsentBanner() {
               {t.acceptBtn}
             </button>
           </div>
-        </motion.aside>
+        </motion.div>
       )}
     </AnimatePresence>
   );

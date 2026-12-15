@@ -47,9 +47,23 @@ Before recommending **"Validar corrección"** in GSC or closing an audit, run li
 3. **Sitemap & Robots:**
    Confirm `https://glastor.es/sitemap.xml` (`200`, XML with `xhtml:link`) and `https://glastor.es/robots.txt` / `https://pii-veil.glastor.es/robots.txt` (`200`, plain text, no HTML).
 
-## 4. Performance & Growth Playbook (with Adspirer Analytics if connected)
+## 4. Live GSC API Querying & Growth Playbook
 
-When analyzing Search Console performance data (via screenshots or the read-only Adspirer Marketing Analytics plugin):
+Query live read-only Search Console data directly via the zero-dependency script [`frontend/scripts/gsc-report.mjs`](../../frontend/scripts/gsc-report.mjs) (uses a personal GCP OAuth Desktop Client stored outside the repo at `C:\Users\ricsg\.config\glastor-gsc\oauth-client.json` + cached `oauth-token.json`, scope `webmasters.readonly`):
+
+```powershell
+# Full 28-day report (totals, sitemaps, top queries, top pages, countries, devices)
+node frontend/scripts/gsc-report.mjs
+
+# Custom window (e.g. 90 days) or JSON output
+node frontend/scripts/gsc-report.mjs --days=90
+node frontend/scripts/gsc-report.mjs --json
+
+# Live URL Inspection API for any specific route
+node frontend/scripts/gsc-report.mjs --inspect=https://glastor.es/
+```
+
+When analyzing Search Console performance data:
 - Identify **high-impression, low-CTR** queries (positions 5–20) to refine `<title>` and `description` metadata.
 - Track brand-disambiguation queries (`glastor`, `glastor rust`, `pii-veil`, `glastor-core`) to measure progress against `glassdoor` and legacy `glastor.xyz`.
 - Recommend targeted new RFDs in `frontend/src/data/articles.data.ts` (and English equivalents under `/en`) based on real B2B search demand.
