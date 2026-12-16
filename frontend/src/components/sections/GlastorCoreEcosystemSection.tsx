@@ -320,6 +320,7 @@ export function GlastorCoreEcosystemSection() {
                   href={repo.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Ver repositorio ${repo.name} en GitHub`}
                   className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors"
                 >
                   <GithubIcon className="w-3.5 h-3.5" aria-hidden="true" />

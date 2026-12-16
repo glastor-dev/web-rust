@@ -24,45 +24,26 @@ export default function HeroSection() {
     const mqDesktop = window.matchMedia('(min-width: 1024px)');
     const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    const evaluate = () => {
+    if (!mqDesktop.matches || mqReduced.matches) return;
+
+    // Mount WebGL 3D orb only after first real user interaction on desktop
+    // so initial paint, LCP, and TBT remain near-zero.
+    const activate = () => {
       if (mqDesktop.matches && !mqReduced.matches) {
         setShowDesktopOrb(true);
-      } else {
-        setShowDesktopOrb(false);
       }
     };
 
-    // Defer WebGL mount until after initial paint for sub-second mobile & desktop LCP
-    const ric = (
-      window as Window & {
-        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-        cancelIdleCallback?: (id: number) => void;
-      }
-    ).requestIdleCallback;
-    const cic = (
-      window as Window & {
-        cancelIdleCallback?: (id: number) => void;
-      }
-    ).cancelIdleCallback;
+    window.addEventListener('pointermove', activate, { once: true, passive: true });
+    window.addEventListener('pointerdown', activate, { once: true, passive: true });
+    window.addEventListener('scroll', activate, { once: true, passive: true });
+    window.addEventListener('keydown', activate, { once: true, passive: true });
 
-    let idleId: number | undefined;
-    let timeoutId: ReturnType<typeof setTimeout> | undefined;
-
-    if (mqDesktop.matches && !mqReduced.matches) {
-      if (ric) {
-        idleId = ric(evaluate, { timeout: 600 });
-      } else {
-        timeoutId = setTimeout(evaluate, 350);
-      }
-    }
-
-    mqDesktop.addEventListener('change', evaluate);
-    mqReduced.addEventListener('change', evaluate);
     return () => {
-      if (idleId !== undefined && cic) cic(idleId);
-      if (timeoutId !== undefined) clearTimeout(timeoutId);
-      mqDesktop.removeEventListener('change', evaluate);
-      mqReduced.removeEventListener('change', evaluate);
+      window.removeEventListener('pointermove', activate);
+      window.removeEventListener('pointerdown', activate);
+      window.removeEventListener('scroll', activate);
+      window.removeEventListener('keydown', activate);
     };
   }, []);
 

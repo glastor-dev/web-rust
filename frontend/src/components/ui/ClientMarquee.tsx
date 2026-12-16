@@ -1,8 +1,3 @@
-'use client';
-
-import { useRef, useEffect } from 'react';
-import gsap from 'gsap';
-
 const clientLogos: { src: string; alt: string }[] = [
   { src: '/images/Logo_Fonda_Espana.svg', alt: 'Fonda España' },
   { src: '/images/Logo_g2a_white.svg', alt: 'G2A' },
@@ -14,32 +9,9 @@ const clientLogos: { src: string; alt: string }[] = [
   { src: '/images/yamaha-12.svg', alt: 'Yamaha' },
 ];
 
-const duplicatedLogos = [
-  ...clientLogos,
-  ...clientLogos,
-  ...clientLogos,
-  ...clientLogos,
-  ...clientLogos,
-  ...clientLogos,
-];
+const duplicatedLogos = [...clientLogos, ...clientLogos];
 
 export function ClientMarquee() {
-  const marqueeRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      if (marqueeRef.current) {
-        gsap.to(marqueeRef.current, {
-          xPercent: -50,
-          ease: 'none',
-          duration: 35,
-          repeat: -1,
-        });
-      }
-    });
-    return () => ctx.revert();
-  }, []);
-
   return (
     <div className="w-full border-t border-white/10 bg-[#050505]/60 backdrop-blur-md overflow-hidden py-5 md:py-7 relative">
       <div className="absolute top-2 left-4 md:left-12 text-[10px] font-mono text-zinc-400 tracking-widest pointer-events-none z-10">
@@ -52,19 +24,21 @@ export function ClientMarquee() {
           WebkitMaskImage:
             'linear-gradient(to right, transparent, black 15%, black 85%, transparent)',
           maskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)',
-          transform: 'translateZ(0)',
-          willChange: 'transform',
         }}
       >
-        <div ref={marqueeRef} className="flex whitespace-nowrap gap-16 md:gap-32 px-6 items-center">
+        <div className="flex w-max whitespace-nowrap gap-16 md:gap-32 px-6 items-center animate-glastor-marquee">
           {duplicatedLogos.map((logo, idx) => (
             <div
-              key={`logo-${idx}`}
+              key={`${logo.alt}-${idx}`}
               className="shrink-0 flex items-center justify-center h-8 md:h-12 w-32 md:w-40"
             >
               <img
                 src={logo.src}
                 alt={logo.alt}
+                width={128}
+                height={40}
+                loading="lazy"
+                decoding="async"
                 className="max-h-full max-w-full object-contain brightness-0 invert opacity-40 hover:brightness-100 hover:invert-0 hover:opacity-100 transition-all duration-500 hover:scale-110 cursor-pointer"
               />
             </div>

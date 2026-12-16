@@ -227,6 +227,27 @@ body {
   animation: ambient-float 8s ease-in-out infinite;
 }
 
+/* ── GPU-composited marquee (replaces GSAP in Hero) ─────────── */
+@keyframes glastor-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-glastor-marquee {
+  animation: glastor-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-glastor-marquee {
+    animation: none;
+  }
+}
+
 /* ── Legacy shake (kept for backwards compat) ─────────────────── */
 @keyframes shake {
   0% {

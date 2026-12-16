@@ -73,6 +73,7 @@ export const metadata: Metadata = {
 
 import { PremiumBackground } from '@/components/ui/PremiumBackground';
 import { NoiseOverlay } from '@/components/ui/NoiseOverlay';
+import { NonBlockingStylesheet } from '@/components/ui/NonBlockingStylesheet';
 
 const MATERIAL_SYMBOLS_ICONS = [
   'add',
@@ -152,7 +153,7 @@ const MATERIAL_SYMBOLS_ICONS = [
   'warning',
 ].join(',');
 
-const MATERIAL_SYMBOLS_URL = `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=${MATERIAL_SYMBOLS_ICONS}&display=block`;
+const MATERIAL_SYMBOLS_URL = `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=${MATERIAL_SYMBOLS_ICONS}&display=swap`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -163,7 +164,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href={MATERIAL_SYMBOLS_URL} />
+        <link rel="preload" as="style" href={MATERIAL_SYMBOLS_URL} />
+        <noscript>
+          <link rel="stylesheet" href={MATERIAL_SYMBOLS_URL} />
+        </noscript>
         <link
           rel="alternate"
           type="application/rss+xml"
@@ -175,6 +179,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SEO />
       </head>
       <body className="bg-transparent min-h-screen text-white font-sans overflow-x-hidden selection:bg-brand selection:text-black relative">
+        <NonBlockingStylesheet href={MATERIAL_SYMBOLS_URL} />
         <PremiumBackground baseColor="#050505" />
         <NoiseOverlay />
         <ClientLayout>{children}</ClientLayout>

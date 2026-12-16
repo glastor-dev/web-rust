@@ -46,11 +46,22 @@ const FragmentedMonolith = () => {
     return { initialData: data, boxGeo: geo };
   }, [numCubes]);
 
+  // Pre-allocated scratch objects to guarantee zero heap allocations inside useFrame
+  const scratch = useMemo(
+    () => ({
+      dummy: new THREE.Object3D(),
+      axisY: new THREE.Vector3(0, 1, 0),
+      axisX: new THREE.Vector3(1, 0, 0),
+      rotatedDir: new THREE.Vector3(),
+    }),
+    [],
+  );
+
   useFrame((state) => {
     const time = state.clock.getElapsedTime();
 
     if (instancesRef.current && groupRef.current) {
-      const dummy = new THREE.Object3D();
+      const { dummy, axisY, axisX, rotatedDir } = scratch;
 
       // Calculate how "fragmented" it should be based on mouse distance from center
       const mouseDist = Math.sqrt(Math.pow(state.pointer.x, 2) + Math.pow(state.pointer.y, 2));
@@ -66,10 +77,10 @@ const FragmentedMonolith = () => {
         // Orbit effect (fragments revolve around the core)
         const currentAngle = time * data.orbitSpeed;
 
-        // Rotate the original direction vector to create orbit
-        const rotatedDir = data.dir.clone();
-        rotatedDir.applyAxisAngle(new THREE.Vector3(0, 1, 0), currentAngle);
-        rotatedDir.applyAxisAngle(new THREE.Vector3(1, 0, 0), currentAngle * 0.5);
+        // Rotate the original direction vector in-place (zero allocation)
+        rotatedDir.copy(data.dir);
+        rotatedDir.applyAxisAngle(axisY, currentAngle);
+        rotatedDir.applyAxisAngle(axisX, currentAngle * 0.5);
 
         // Final position pushing outwards
         dummy.position.copy(rotatedDir).multiplyScalar(targetRadius);

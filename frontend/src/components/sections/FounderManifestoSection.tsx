@@ -104,6 +104,8 @@ export function FounderManifestoSection({ lang = 'es' }: FounderManifestoSection
                 alt={founder.name}
                 width={600}
                 height={750}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover object-top filter grayscale contrast-125 opacity-90 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700"
               />
               <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#050505] via-[#050505]/90 to-transparent p-6 pt-16 z-20">
