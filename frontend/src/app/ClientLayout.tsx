@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { PageTransitionWrapper } from '@/components/ui/PageTransitionWrapper';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import dynamic from 'next/dynamic';
 import { PostHogProvider } from '@/providers/PostHogProvider';
@@ -19,9 +20,6 @@ const FlashlightEffect = dynamic(
 const SmoothScroll = dynamic(
   () => import('@/components/SmoothScroll').then((mod) => mod.SmoothScroll),
   { ssr: false },
-);
-const PageTransitionWrapper = dynamic(() =>
-  import('@/components/ui/PageTransitionWrapper').then((mod) => mod.PageTransitionWrapper),
 );
 const Toaster = dynamic(() => import('@/components/ui/sonner').then((mod) => mod.Toaster), {
   ssr: false,
@@ -74,21 +72,23 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <PostHogProvider>
-        <SmoothScroll>
-          <FlashlightEffect />
-          <CustomCursor />
+        <Header />
 
-          <Header />
+        <main className="relative z-10">
+          <PageTransitionWrapper>{children}</PageTransitionWrapper>
+        </main>
 
-          <main className="relative z-10">
-            <PageTransitionWrapper>{children}</PageTransitionWrapper>
-          </main>
+        <Footer />
 
-          <Footer />
-
-          {isIdle && <Toaster position="bottom-right" />}
-          <CookieConsentBanner />
-        </SmoothScroll>
+        {isIdle && (
+          <>
+            <SmoothScroll />
+            <FlashlightEffect />
+            <CustomCursor />
+            <Toaster position="bottom-right" />
+          </>
+        )}
+        <CookieConsentBanner />
       </PostHogProvider>
     </QueryClientProvider>
   );

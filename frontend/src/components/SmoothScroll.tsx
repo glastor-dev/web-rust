@@ -8,7 +8,7 @@ import { usePathname } from 'next/navigation';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function SmoothScroll({ children }: { children: React.ReactNode }) {
+export function SmoothScroll({ children }: { children?: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
   const pathname = usePathname();
 
@@ -56,23 +56,21 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       touchMultiplier: 1.5,
     });
 
-
-
     // Sync GSAP with Lenis
     lenisRef.current.on('scroll', ScrollTrigger.update);
 
-    gsap.ticker.add((time) => {
+    const onTick = (time: number) => {
       lenisRef.current?.raf(time * 1000);
-    });
+    };
 
+    gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
     return () => {
-      lenisRef.current?.on('scroll', ScrollTrigger.update);
-      gsap.ticker.remove((time) => lenisRef.current?.raf(time * 1000));
+      gsap.ticker.remove(onTick);
       lenisRef.current?.destroy();
     };
   }, []);
 
-  return <>{children}</>;
+  return children ? <>{children}</> : null;
 }
