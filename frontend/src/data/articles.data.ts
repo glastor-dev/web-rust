@@ -114,9 +114,23 @@ export const TECH_ARTICLES: TechArticle[] = [
           subtitle: 'Del prompt original al stream SSE restaurado en < 0.25 ms totales',
           nodes: [
             { step: '01', label: 'SIMD Pre-Filter', detail: 'Aho-Corasick AVX2/NEON sobre &str' },
-            { step: '02', label: 'Checksum Gate', detail: 'Luhn, Mod-97 IBAN, Mod-23/11 y Secretos', highlight: true },
-            { step: '03', label: 'Encrypted Vault', detail: 'Placeholders semánticos [EMAIL_1] + vault cifrado' },
-            { step: '04', label: 'StreamingRestorer', detail: 'Restaura chunks SSE partidos en 69.6 µs', highlight: true },
+            {
+              step: '02',
+              label: 'Checksum Gate',
+              detail: 'Luhn, Mod-97 IBAN, Mod-23/11 y Secretos',
+              highlight: true,
+            },
+            {
+              step: '03',
+              label: 'Encrypted Vault',
+              detail: 'Placeholders semánticos [EMAIL_1] + vault cifrado',
+            },
+            {
+              step: '04',
+              label: 'StreamingRestorer',
+              detail: 'Restaura chunks SSE partidos en 69.6 µs',
+              highlight: true,
+            },
           ],
         },
       },
@@ -129,7 +143,8 @@ export const TECH_ARTICLES: TechArticle[] = [
         code: {
           filename: 'terminal-quickstart.sh',
           language: 'bash',
-          caption: 'Anonimización con vault cifrado, proxy SSE local y servidor MCP para Cursor/Claude Desktop',
+          caption:
+            'Anonimización con vault cifrado, proxy SSE local y servidor MCP para Cursor/Claude Desktop',
           code: `# 1. Instalar vía Homebrew o Cargo
 brew install glastor-core/tap/veil
 
@@ -707,7 +722,7 @@ pub async fn fetch_recent_orders(
         id: 'arquitectura-sharded',
         heading: '2. Sharding del Broker para eliminar contención de Locks',
         paragraphs: [
-          'El error más común al escribir un servidor WebSocket en Rust es meter todos los clientes en un único Arc<RwLock<HashMap<ClientId, Sender>>>. Bajo tráfico alto de conexiones/desconexiones, ese lock global se convierte en un cuello de botella brutal.',
+          'El error más común al escribir un servidor WebSocket en Rust es meter todos los clientes en un único Arc<RwLock<HashMap<ClientId, Sender>>>. Bajo tráfico alto de conexiones/desconexiones, ese lock global se convierte en un cuello de botella severo.',
           'La arquitectura correcta divide el registro en N shards independientes (o usa DashMap / canales broadcast por sala) y separa el lector y escritor del socket con split() para que un cliente lento nunca bloquee el broadcast del resto.',
         ],
         code: {

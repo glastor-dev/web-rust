@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import {
@@ -7,10 +8,14 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
+  Mail,
+  MaterialIcon,
   ShieldCheck,
   Zap,
 } from '@/components/ui/Icon';
 import { Button } from '../reutilizables/button';
+import { AuditDeliverableModal } from './AuditDeliverableModal';
+import { AsyncTriageModal } from './AsyncTriageModal';
 
 interface RustAuditOfferSectionProps {
   lang?: 'es' | 'en';
@@ -33,7 +38,11 @@ const COPY = {
       'Informe RFD privado + sesión técnica de 60 min con tu CTO y equipo de ingeniería.',
     ],
     ctaPrimary: 'Agendar Discovery (20 min)',
+    ctaAsync: 'Diagnóstico asíncrono 24h (sin reunión)',
+    ctaAsyncHref:
+      'mailto:founder@glastor.es?subject=Diagn%C3%B3stico%20T%C3%A9cnico%20As%C3%ADncrono%20(NDA)%20-%20Glastor&body=Hola%20Andr%C3%A9s%2C%0A%0A1.%20Stack%20actual%20y%20tr%C3%A1fico%20pico%20(RPS)%3A%20%0A2.%20Cuello%20de%20botella%20principal%20(p99%2C%20factura%20cloud%2C%20PII%2FLLM%2C%20migraci%C3%B3n)%3A%20%0A3.%20%C2%BFRequiere%20NDA%20previo%3F%20S%C3%AD%2FNo%0A%0AQuedo%20atento%20a%20tu%20diagn%C3%B3stico%20en%2024h.',
     ctaSecondary: 'Configurar proyecto completo',
+    sampleBtn: 'Ver ejemplo real de entregable (anonimizado)',
     guarantee: 'NDA firmado antes del día 1 · Sin permanencia',
   },
   en: {
@@ -52,13 +61,19 @@ const COPY = {
       'Private RFD report + 60-min architecture walkthrough with your CTO & engineering team.',
     ],
     ctaPrimary: 'Book 20-Min Technical Discovery',
+    ctaAsync: '24h Async Repo Triage (No Call)',
+    ctaAsyncHref:
+      'mailto:founder@glastor.es?subject=24h%20Async%20Technical%20Triage%20(NDA)%20-%20Glastor&body=Hi%20Andr%C3%A9s%2C%0A%0A1.%20Current%20stack%20%26%20peak%20RPS%3A%20%0A2.%20Primary%20bottleneck%20(p99%2C%20cloud%20bill%2C%20LLM%20DLP%2C%20migration)%3A%20%0A3.%20Mutual%20NDA%20needed%20first%3F%20Yes%2FNo%0A%0ALooking%20forward%20to%20your%2024h%20written%20triage.',
     ctaSecondary: 'Open B2B Configurator',
+    sampleBtn: 'Preview Sample Day-5 Report (Redacted)',
     guarantee: 'Mutual NDA before day 1 · Zero lock-in',
   },
 } as const;
 
 export function RustAuditOfferSection({ lang = 'es' }: RustAuditOfferSectionProps) {
   const t = COPY[lang];
+  const [sampleOpen, setSampleOpen] = useState(false);
+  const [triageOpen, setTriageOpen] = useState(false);
 
   return (
     <section id="auditoria-5-dias" className="py-24 px-6 md:px-12 max-w-7xl mx-auto relative">
@@ -103,6 +118,15 @@ export function RustAuditOfferSection({ lang = 'es' }: RustAuditOfferSectionProp
                   </li>
                 ))}
               </ul>
+
+              <button
+                type="button"
+                onClick={() => setSampleOpen(true)}
+                className="mt-6 inline-flex items-center gap-2.5 px-4 py-2.5 border border-brand/40 bg-brand/5 text-brand hover:bg-brand hover:text-black font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                <MaterialIcon name="description" className="w-4 h-4" />
+                <span>{t.sampleBtn}</span>
+              </button>
             </div>
           </div>
 
@@ -137,6 +161,16 @@ export function RustAuditOfferSection({ lang = 'es' }: RustAuditOfferSectionProp
               </Button>
 
               <Button
+                type="button"
+                onClick={() => setTriageOpen(true)}
+                variant="outline"
+                className="w-full h-11 px-6 text-xs font-bold uppercase tracking-widest rounded-none border-brand/40 bg-brand/5 text-brand hover:bg-brand hover:text-black transition-all flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Mail className="w-4 h-4" />
+                <span>{t.ctaAsync}</span>
+              </Button>
+
+              <Button
                 asChild
                 variant="outline"
                 className="w-full h-11 px-6 text-xs font-bold uppercase tracking-widest rounded-none border-white/15 text-white hover:border-brand hover:text-brand transition-all flex items-center justify-center gap-2"
@@ -155,6 +189,10 @@ export function RustAuditOfferSection({ lang = 'es' }: RustAuditOfferSectionProp
           </div>
         </div>
       </motion.div>
+
+      <AuditDeliverableModal open={sampleOpen} onClose={() => setSampleOpen(false)} lang={lang} />
+
+      <AsyncTriageModal open={triageOpen} onClose={() => setTriageOpen(false)} lang={lang} />
     </section>
   );
 }

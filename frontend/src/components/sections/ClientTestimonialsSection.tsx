@@ -18,7 +18,7 @@ const COPY = {
     items: [
       {
         quote:
-          'Llevábamos 8 meses sufriendo picos de latencia p99 de 650 ms en Node.js cada vez que cerraba el mercado. En seis semanas con Andrés pasamos el motor crítico a Rust: 0.42 ms determinísticos y bajamos de 18 nodos a 4.',
+          'Llevábamos 8 meses sufriendo picos de latencia p99 de 650 ms en Node.js cada vez que cerraba el mercado. En seis semanas con Andrés pasamos el motor crítico a Rust: 0.42 ms deterministas y bajamos de 18 nodos a 4.',
         role: 'VP of Engineering',
         company: 'Cliente bajo NDA · Fintech Serie B (UE)',
         metric: 'p99: 650 ms → 0.42 ms · -76% Cloud',

@@ -48,7 +48,7 @@ export function RustServicesSection({ detailed = false }: { detailed?: boolean }
       icon: <ServerStack01Icon className="w-8 h-8 text-brand" />,
       title: 'Sistemas Distribuidos & Cloud',
       description:
-        'Infraestructura determinística de alta concurrencia diseñada para escalar sin fatiga, con observabilidad OpenTelemetry y mTLS nativo.',
+        'Infraestructura determinista de alta concurrencia diseñada para escalar sin fatiga, con observabilidad OpenTelemetry y mTLS nativo.',
       features: [
         'Arquitecturas de microservicios con mTLS seguro (Rustls, sin OpenSSL)',
         'Contenedores distroless/scratch ultra-ligeros (< 25MB por servicio)',

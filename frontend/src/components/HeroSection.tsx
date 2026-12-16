@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -19,19 +18,52 @@ const DataOrb = dynamic(() => import('./ui/DataOrb').then((mod) => mod.DataOrb),
 });
 
 export default function HeroSection() {
-  const [isMobile, setIsMobile] = useState(false);
+  const [showDesktopOrb, setShowDesktopOrb] = useState(false);
 
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
+    const mqDesktop = window.matchMedia('(min-width: 1024px)');
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const evaluate = () => {
+      if (mqDesktop.matches && !mqReduced.matches) {
+        setShowDesktopOrb(true);
+      } else {
+        setShowDesktopOrb(false);
+      }
     };
 
-    // Initial check
-    checkMobile();
+    // Defer WebGL mount until after initial paint for sub-second mobile & desktop LCP
+    const ric = (
+      window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        cancelIdleCallback?: (id: number) => void;
+      }
+    ).requestIdleCallback;
+    const cic = (
+      window as Window & {
+        cancelIdleCallback?: (id: number) => void;
+      }
+    ).cancelIdleCallback;
 
-    // Listen for resize
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    let idleId: number | undefined;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
+    if (mqDesktop.matches && !mqReduced.matches) {
+      if (ric) {
+        idleId = ric(evaluate, { timeout: 600 });
+      } else {
+        timeoutId = setTimeout(evaluate, 350);
+      }
+    }
+
+    mqDesktop.addEventListener('change', evaluate);
+    mqReduced.addEventListener('change', evaluate);
+    return () => {
+      if (idleId !== undefined && cic) cic(idleId);
+      if (timeoutId !== undefined) clearTimeout(timeoutId);
+      mqDesktop.removeEventListener('change', evaluate);
+      mqReduced.removeEventListener('change', evaluate);
+    };
   }, []);
 
   // Constante para el titular
@@ -71,8 +103,8 @@ export default function HeroSection() {
           <p className="mt-6 text-xl text-zinc-300 max-w-xl font-sans leading-relaxed">
             Ingeniería en Rust y creadores de{' '}
             <strong className="text-white font-bold">@glastor-core</strong>. Arquitectura Dual-Core:
-            motores SIMD de sub-milisegundo, ejecución determinística y sistemas backend de misión
-            crítica para empresas.
+            motores SIMD de latencia submilisegundo, ejecución determinista y sistemas backend de
+            misión crítica para empresas.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -191,34 +223,23 @@ export default function HeroSection() {
           {/* Subtle Glow behind the Orb */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] bg-brand/10 blur-[100px] rounded-full transform-gpu pointer-events-none z-0" />
 
-          {isMobile ? (
+          {showDesktopOrb ? (
+            <div className="w-full h-full relative z-10 cursor-grab active:cursor-grabbing">
+              <DataOrb />
+            </div>
+          ) : (
             <div className="relative z-10 w-[45vw] min-w-30 max-w-50 aspect-square flex items-center justify-center">
-              <motion.div
-                animate={{
-                  y: [-5, 5, -5],
-                  filter: [
-                    'drop-shadow(0 0 15px rgba(0,255,102,0.2))',
-                    'drop-shadow(0 0 25px rgba(0,255,102,0.4))',
-                    'drop-shadow(0 0 15px rgba(0,255,102,0.2))',
-                  ],
-                }}
-                transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
-                className="w-full h-full relative"
-              >
+              <div className="w-full h-full relative drop-shadow-[0_0_20px_rgba(0,255,102,0.28)]">
                 <Image
                   src="/images/isologo-copm.webp"
                   alt="Glastor"
                   fill
                   priority
                   quality={60}
-                  sizes="(max-width: 768px) 200px, 40px"
+                  sizes="(max-width: 768px) 200px, 200px"
                   className="object-contain opacity-90"
                 />
-              </motion.div>
-            </div>
-          ) : (
-            <div className="w-full h-full relative z-10 cursor-grab active:cursor-grabbing">
-              <DataOrb />
+              </div>
             </div>
           )}
         </div>

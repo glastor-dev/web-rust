@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {
   ArrowUpRight,
@@ -13,10 +14,18 @@ import {
   Terminal,
   Zap,
 } from '@/components/ui/Icon';
-import { PiiVeilPlayground } from '@/components/sections/PiiVeilPlayground';
-import { RustAuditOfferSection } from '@/components/sections/RustAuditOfferSection';
 import { ClientTestimonialsSection } from '@/components/sections/ClientTestimonialsSection';
 import { FounderManifestoSection } from '@/components/sections/FounderManifestoSection';
+
+const PiiVeilPlayground = dynamic(() =>
+  import('@/components/sections/PiiVeilPlayground').then((m) => m.PiiVeilPlayground),
+);
+const RustRoiCalculator = dynamic(() =>
+  import('@/components/sections/RustRoiCalculator').then((m) => m.RustRoiCalculator),
+);
+const RustAuditOfferSection = dynamic(() =>
+  import('@/components/sections/RustAuditOfferSection').then((m) => m.RustAuditOfferSection),
+);
 
 export const metadata: Metadata = {
   title: {
@@ -341,6 +350,9 @@ export default function EnglishHomePage() {
       {/* Interactive Live Sandbox */}
       <PiiVeilPlayground lang="en" />
 
+      {/* FinOps Cloud ROI Calculator */}
+      <RustRoiCalculator lang="en" />
+
       {/* 5-Day Fixed-Price Audit */}
       <RustAuditOfferSection lang="en" />
 
@@ -363,10 +375,10 @@ export default function EnglishHomePage() {
           </div>
           <div className="flex items-center gap-4 font-mono text-xs uppercase tracking-widest">
             <Link
-              href="/recursos"
+              href="/en/resources"
               className="px-4 py-2 border border-white/15 text-white hover:border-brand hover:text-brand transition-colors"
             >
-              Read RFDs
+              Read English RFDs
             </Link>
             <a
               href="/rss.xml"

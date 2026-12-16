@@ -27,8 +27,8 @@ export default function GlobalError({ error, reset }: ErrorPageProps) {
           Interrupción inesperada en la vista.
         </h1>
         <p className="text-sm text-zinc-400 leading-relaxed mb-6">
-          Aislamos un error de ejecución en este módulo para evitar propagación. Podés reintentar la
-          carga o volver al inicio.
+          Aislamos un error de ejecución en este módulo para evitar propagación. Puedes reintentar
+          la carga o volver al inicio.
         </p>
         {error.digest && (
           <p className="text-xs font-mono text-zinc-400 border border-white/10 bg-black/60 px-3 py-2 mb-6">

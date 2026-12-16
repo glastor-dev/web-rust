@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { TECH_ARTICLES } from '@/data/articles.data';
+import { EN_TECH_ARTICLES } from '@/data/articles.en.data';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://glastor.es';
@@ -13,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { route: '/nosotros', priority: 0.8, changeFrequency: 'monthly' as const },
     { route: '/arquitectura', priority: 0.8, changeFrequency: 'monthly' as const },
     { route: '/recursos', priority: 0.8, changeFrequency: 'weekly' as const },
+    { route: '/en/resources', priority: 0.85, changeFrequency: 'weekly' as const },
   ];
 
   const staticEntries: MetadataRoute.Sitemap = routes.map(
@@ -41,5 +43,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.75,
   }));
 
-  return [...staticEntries, ...articleEntries];
+  const enArticleEntries: MetadataRoute.Sitemap = EN_TECH_ARTICLES.map((article) => ({
+    url: `${baseUrl}/en/resources/${article.id}`,
+    lastModified: article.isoDate,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+    alternates: {
+      languages: {
+        en: `${baseUrl}/en/resources/${article.id}`,
+        es: `${baseUrl}/recursos/${article.esSlug}`,
+      },
+    },
+  }));
+
+  return [...staticEntries, ...articleEntries, ...enArticleEntries];
 }

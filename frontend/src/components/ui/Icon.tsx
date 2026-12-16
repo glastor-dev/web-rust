@@ -62,7 +62,7 @@ function createMaterialIcon(glyphName: string) {
     return (
       <span
         aria-hidden="true"
-        className={`material-symbols-outlined select-none inline-flex items-center justify-center leading-none shrink-0 ${className}`.trim()}
+        className={`material-symbols-outlined normal-case tracking-normal select-none inline-flex items-center justify-center leading-none shrink-0 ${className}`.trim()}
         style={mergedStyle}
         {...rest}
       >
@@ -88,7 +88,7 @@ export function MaterialIcon({
   return (
     <span
       aria-hidden="true"
-      className={`material-symbols-outlined select-none inline-flex items-center justify-center leading-none shrink-0 ${className}`.trim()}
+      className={`material-symbols-outlined normal-case tracking-normal select-none inline-flex items-center justify-center leading-none shrink-0 ${className}`.trim()}
       style={mergedStyle}
       {...rest}
     >

@@ -113,7 +113,7 @@ export default function Arrepentimiento() {
           </h1>
           <p className="text-zinc-400 text-sm max-w-2xl leading-relaxed">
             De acuerdo con los artículos 34 y 10 ter de la Ley 24.240, la Resolución 424/2020 y la
-            Disposición 954/2025, podés revocar la contratación dentro de los 10 (diez) días
+            Disposición 954/2025, puedes revocar la contratación dentro de los 10 (diez) días
             corridos o solicitar la baja de un servicio sin registración previa ni trámites
             adicionales.
           </p>

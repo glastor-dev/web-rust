@@ -65,7 +65,7 @@ const REPOSITORIES: EcosystemRepo[] = [
     tag: 'Runtime Kernel & Pipelines',
     metric: '< 0.5ms Dispatch',
     description:
-      'Motor runtime de pipelines de estado y kernel modular de latencia ultra baja para plataformas críticas.',
+      'Motor runtime de pipelines de estado y kernel modular de ultrabaja latencia para plataformas críticas.',
     url: 'https://github.com/glastor-core/glastor-core',
     icon: <Cpu className="w-6 h-6 text-brand" />,
     highlight: true,
@@ -102,7 +102,7 @@ const REPOSITORIES: EcosystemRepo[] = [
     tag: 'Headless Accessibility',
     metric: 'WAI-ARIA 1.2 · 0 Node',
     description:
-      'Primitivas determinísticas de accesibilidad WAI-ARIA 1.2 y gestión de estados en Rust puro sin dependencias Node.',
+      'Primitivas deterministas de accesibilidad WAI-ARIA 1.2 y gestión de estados en Rust puro sin dependencias Node.',
     url: 'https://github.com/glastor-core/strata',
     cratesUrl: 'https://crates.io/crates/glastor-aria-core',
     icon: <GitBranch className="w-6 h-6 text-brand" />,

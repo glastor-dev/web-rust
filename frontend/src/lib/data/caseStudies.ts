@@ -126,7 +126,7 @@ export const caseStudies: CaseStudy[] = [
       'Bloqueos de hilos (thread contention) bajo carga extrema',
     ],
     solutionText:
-      'Implementamos glastor-core: un runtime de micro-pipelines con Ring Buffers lock-free y sincronización determinística en Rust:',
+      'Implementamos glastor-core: un runtime de micro-pipelines con Ring Buffers lock-free y sincronización determinista en Rust:',
     architectureDiagram: [
       { iconName: 'AiNetworkIcon', label: 'Event Ingestion' },
       { iconName: 'CpuIcon', label: 'glastor-core' },
@@ -147,7 +147,7 @@ export const caseStudies: CaseStudy[] = [
       'Compilación estática distroless para mínima superficie de ataque',
     ],
     resultsPerformance: [
-      'Latencia p99: 650ms → 0.42ms (99.9% mejora determinística)',
+      'Latencia p99: 650ms → 0.42ms (99.9% mejora determinista)',
       'Throughput: 15,000 ops/s → 150,000 ops/s (10x escalabilidad)',
       'Jitter de latencia: Reducido en un 98%',
     ],
@@ -275,7 +275,7 @@ export const caseStudies: CaseStudy[] = [
       'Detección automática de roturas SemVer y ataques Trojan Source',
       'vortex: Barrel pruner para recortar dependencias muertas del pipeline',
       'Particionado predictivo de tests con algoritmo LPT (Longest Processing Time)',
-      'Caché determinística de artefactos y skip inteligente de suites innecesarias',
+      'Caché determinista de artefactos y skip inteligente de suites innecesarias',
     ],
     solutionOptimizations: [
       'Ejecución del análisis AST antes de levantar runners pesados de compilación',

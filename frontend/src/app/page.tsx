@@ -1,12 +1,21 @@
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import HeroSection from '@/components/HeroSection';
 import { IronCoreSection } from '@/components/sections/IronCoreSection';
 import { RustBenchmarksSection } from '@/components/sections/RustBenchmarksSection';
 import { GlastorCoreEcosystemSection } from '@/components/sections/GlastorCoreEcosystemSection';
-import { PiiVeilPlayground } from '@/components/sections/PiiVeilPlayground';
-import { RustAuditOfferSection } from '@/components/sections/RustAuditOfferSection';
 import { FounderManifestoSection } from '@/components/sections/FounderManifestoSection';
 import { ClientTestimonialsSection } from '@/components/sections/ClientTestimonialsSection';
+
+const PiiVeilPlayground = dynamic(() =>
+  import('@/components/sections/PiiVeilPlayground').then((m) => m.PiiVeilPlayground),
+);
+const RustRoiCalculator = dynamic(() =>
+  import('@/components/sections/RustRoiCalculator').then((m) => m.RustRoiCalculator),
+);
+const RustAuditOfferSection = dynamic(() =>
+  import('@/components/sections/RustAuditOfferSection').then((m) => m.RustAuditOfferSection),
+);
 
 export const metadata: Metadata = {
   title: {
@@ -31,39 +40,14 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'Glastor',
-    alternateName: 'Glastor Core',
-    image: 'https://glastor.es/images/glastor-logo.webp',
-    description:
-      'Consultora e ingeniería de software especializada en desarrollo backend en Rust y creadores del ecosistema open-source GLASTOR Core.',
-    url: 'https://glastor.es',
-    sameAs: ['https://github.com/glastor-core', 'https://github.com/glastor-dev'],
-    priceRange: '$$$$',
-    knowsAbout: [
-      'Rust',
-      'SIMD Vectorization',
-      'Distributed Systems',
-      'Backend Architecture',
-      'DevSecOps',
-      'Linux Kernel & eBPF',
-      'High Performance Computing',
-    ],
-  };
-
   return (
     <main className="min-h-screen bg-[#050505] font-sans selection:bg-brand selection:text-black">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
       <HeroSection />
       <IronCoreSection />
       <RustBenchmarksSection />
       <GlastorCoreEcosystemSection />
       <PiiVeilPlayground />
+      <RustRoiCalculator />
       <RustAuditOfferSection />
       <ClientTestimonialsSection />
       <FounderManifestoSection />

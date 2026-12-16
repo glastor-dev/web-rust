@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     url: 'https://glastor.es',
     title: 'Glastor | Agencia de Ingeniería de Software en Rust',
     description:
-      'Especialistas en backend en Rust, microservicios de latencia ultra baja y sistemas escalables de misión crítica.',
+      'Especialistas en backend en Rust, microservicios de ultrabaja latencia y sistemas escalables de misión crítica.',
     siteName: 'Glastor',
     images: [
       {
@@ -99,6 +99,7 @@ const MATERIAL_SYMBOLS_ICONS = [
   'content_copy',
   'database',
   'delete',
+  'description',
   'dns',
   'edit',
   'expand_more',
@@ -137,13 +138,16 @@ const MATERIAL_SYMBOLS_ICONS = [
   'schedule',
   'search',
   'settings',
+  'shield',
   'shopping_cart',
+  'speed',
   'star',
   'star_half',
   'strikethrough_s',
   'swap_horiz',
   'terminal',
   'title',
+  'trending_up',
   'verified_user',
   'warning',
 ].join(',');

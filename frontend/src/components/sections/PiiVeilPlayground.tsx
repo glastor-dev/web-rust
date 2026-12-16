@@ -52,7 +52,7 @@ const PRESETS = {
 
 const COPY = {
   es: {
-    badge: 'PRUÉBALO EN VIVO · 0% RED · DETERMINÍSTICO',
+    badge: 'PRUÉBALO EN VIVO · 0% RED · DETERMINISTA',
     titlePrefix: 'No nos creas. Prueba ',
     titleAccent: 'pii-veil',
     titleSuffix: ' aquí.',
