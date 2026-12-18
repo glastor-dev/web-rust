@@ -47,6 +47,8 @@ jobs:
 
       - name: Build Frontend (Next.js)
         working-directory: ./frontend
+        env:
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
         run: |
           bun install --frozen-lockfile
           bun run lint
@@ -137,18 +139,19 @@ jobs:
             EOF
             cd ..
 
+            # Siempre refrescar backend/.env con permisos estrictos (sin recompilar Rust)
+            mkdir -p backend
+            (
+              umask 077
+              printf 'FRONTEND_URL=https://glastor.es\nRESEND_API_KEY=%s\nRESEND_FROM_EMAIL=%s\nTURNSTILE_SECRET_KEY=%s\n' \
+                "$RESEND_API_KEY" "$RESEND_FROM_EMAIL" "$TURNSTILE_SECRET_KEY" > backend/.env
+            )
+            chmod 600 backend/.env
+
             if [ "${{ steps.changes.outputs.backend }}" = "true" ]; then
-              mkdir -p backend
               cd backend
               tar -xzf backend-build.tar.gz
               rm backend-build.tar.gz
-
-              (
-                umask 077
-                printf 'FRONTEND_URL=https://glastor.es\nRESEND_API_KEY=%s\nRESEND_FROM_EMAIL=%s\nTURNSTILE_SECRET_KEY=%s\n' \
-                  "$RESEND_API_KEY" "$RESEND_FROM_EMAIL" "$TURNSTILE_SECRET_KEY" > .env
-              )
-              chmod 600 .env
 
               cat << 'EOF' > Dockerfile
             FROM debian:bookworm-slim
@@ -166,5 +169,5 @@ jobs:
               docker compose up -d frontend backend
             else
               docker compose build frontend
-              docker compose up -d --no-deps frontend
+              docker compose up -d frontend backend
             fi
