@@ -15,7 +15,8 @@ export default function Footer() {
 
     if (footerRef.current) {
       observer = new IntersectionObserver(
-        () => {
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
           // Lazy Load Cal.com API natively to avoid React 19 hook mismatches
           (function (C: any, A: string, L: string) {
             const p = function (a: any, ar: any) {

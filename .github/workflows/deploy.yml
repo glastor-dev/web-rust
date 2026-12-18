@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 2
           persist-credentials: false
@@ -36,19 +36,19 @@ jobs:
           fi
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: latest
 
       - name: Build Frontend (Next.js)
         working-directory: ./frontend
         run: |
-          bun install
+          bun install --frozen-lockfile
           bun run lint
           bun run test
           bun run check:orphans
@@ -58,17 +58,19 @@ jobs:
 
       - name: Audit Backend Supply Chain (cargo-deny)
         if: steps.changes.outputs.backend == 'true'
-        uses: EmbarkStudios/cargo-deny-action@v2
+        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2
         with:
           manifest-path: backend/Cargo.toml
           arguments: --all-features
           command: check
           command-arguments: advisories licenses sources
 
-      - name: Lint Backend (cargo clippy)
+      - name: Lint & Test Backend (cargo clippy + cargo test)
         if: steps.changes.outputs.backend == 'true'
         working-directory: ./backend
-        run: cargo clippy --all-targets -- -D warnings
+        run: |
+          cargo clippy --all-targets -- -D warnings
+          cargo test --locked
 
       - name: Build Backend (Rust)
         if: steps.changes.outputs.backend == 'true'
@@ -82,7 +84,7 @@ jobs:
 
       - name: Copy Frontend + Backend Build to Server
         if: steps.changes.outputs.backend == 'true'
-        uses: appleboy/scp-action@v1.0.0
+        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
         with:
           host: ${{ secrets.DO_HOST }}
           username: ${{ secrets.DO_USERNAME }}
@@ -92,7 +94,7 @@ jobs:
 
       - name: Copy Frontend-Only Build to Server
         if: steps.changes.outputs.backend != 'true'
-        uses: appleboy/scp-action@v1.0.0
+        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
         with:
           host: ${{ secrets.DO_HOST }}
           username: ${{ secrets.DO_USERNAME }}
@@ -101,16 +103,21 @@ jobs:
           target: "/root/web-rust"
 
       - name: Deploy on Server
-        uses: appleboy/ssh-action@v1.2.5
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM_EMAIL: ${{ secrets.RESEND_FROM_EMAIL }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
         with:
           host: ${{ secrets.DO_HOST }}
           username: ${{ secrets.DO_USERNAME }}
           key: ${{ secrets.DO_SSH_KEY }}
+          envs: RESEND_API_KEY,RESEND_FROM_EMAIL,TURNSTILE_SECRET_KEY
           script: |
             set -euo pipefail
             cd ~/web-rust
 
-            # Extraer y preparar frontend
+            # Extraer y preparar frontend (non-root node user)
             mkdir -p frontend
             cd frontend
             tar -xzf frontend-build.tar.gz
@@ -119,9 +126,10 @@ jobs:
             cat << 'EOF' > Dockerfile
             FROM node:22-alpine
             WORKDIR /app
-            COPY .next/standalone ./
-            COPY .next/static ./.next/static
-            COPY public ./public
+            COPY --chown=node:node .next/standalone ./
+            COPY --chown=node:node .next/static ./.next/static
+            COPY --chown=node:node public ./public
+            USER node
             EXPOSE 3000
             ENV PORT=3000
             ENV HOSTNAME="0.0.0.0"
@@ -135,15 +143,12 @@ jobs:
               tar -xzf backend-build.tar.gz
               rm backend-build.tar.gz
 
-              cat << EOF > .env
-            NEON_DB_URL=${{ secrets.NEON_DB_URL }}
-            DATABASE_URL=${{ secrets.NEON_DB_URL }}
-            RESEND_API_KEY=${{ secrets.RESEND_API_KEY }}
-            RESEND_FROM_EMAIL=${{ secrets.RESEND_FROM_EMAIL }}
-            TURNSTILE_SECRET_KEY=${{ secrets.TURNSTILE_SECRET_KEY }}
-            JWT_SECRET=${{ secrets.JWT_SECRET }}
-            ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}
-            EOF
+              (
+                umask 077
+                printf 'FRONTEND_URL=https://glastor.es\nRESEND_API_KEY=%s\nRESEND_FROM_EMAIL=%s\nTURNSTILE_SECRET_KEY=%s\n' \
+                  "$RESEND_API_KEY" "$RESEND_FROM_EMAIL" "$TURNSTILE_SECRET_KEY" > .env
+              )
+              chmod 600 .env
 
               cat << 'EOF' > Dockerfile
             FROM debian:bookworm-slim

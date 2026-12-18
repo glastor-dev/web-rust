@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Copy, Mail, MaterialIcon, ShieldCheck } from '@/components/ui/Icon';
 
@@ -64,6 +65,11 @@ export function AsyncTriageModal({
   const [pain, setPain] = useState(initialContext);
   const [needsNda, setNeedsNda] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (initialContext) {
@@ -108,7 +114,9 @@ export function AsyncTriageModal({
     }
   };
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -119,7 +127,7 @@ export function AsyncTriageModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md"
+          className="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md"
           onClick={onClose}
         >
           <motion.div
@@ -170,7 +178,7 @@ export function AsyncTriageModal({
                   value={stack}
                   onChange={(e) => setStack(e.target.value)}
                   placeholder={t.stackPlaceholder}
-                  className="w-full bg-[#0a0a0a] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-brand focus:outline-none"
+                  className="w-full bg-[#0a0a0a] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-400 focus:border-brand focus:outline-none"
                 />
               </div>
 
@@ -187,7 +195,7 @@ export function AsyncTriageModal({
                   value={pain}
                   onChange={(e) => setPain(e.target.value)}
                   placeholder={t.painPlaceholder}
-                  className="w-full bg-[#0a0a0a] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-brand focus:outline-none resize-y"
+                  className="w-full bg-[#0a0a0a] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-400 focus:border-brand focus:outline-none resize-y"
                 />
               </div>
 
@@ -273,6 +281,7 @@ export function AsyncTriageModal({
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

@@ -114,7 +114,6 @@ export function useEurToArsRate() {
     gcTime: 1000 * 60 * 60 * 4, // 4 horas
     retry: 1,
     refetchOnWindowFocus: false,
-    initialData: () => readCachedRate(),
   });
 
   return {

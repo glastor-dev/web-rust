@@ -129,7 +129,7 @@ export default function EnglishHomePage() {
   };
 
   return (
-    <main
+    <div
       lang="en"
       className="min-h-screen bg-[#050505] text-white font-sans selection:bg-brand selection:text-black"
     >
@@ -389,6 +389,6 @@ export default function EnglishHomePage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

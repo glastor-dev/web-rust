@@ -101,9 +101,9 @@ export const ROICalculator = () => {
           </span>
           <div
             className="text-[clamp(1.5rem,4vw,3rem)] font-black text-brand tracking-tighter whitespace-nowrap"
-            title={`+$${costSavings.toLocaleString('es-ES')}`}
+            title={`+€${costSavings.toLocaleString('es-ES')}`}
           >
-            +${formatCompact(costSavings)}
+            +€{formatCompact(costSavings)}
           </div>
         </div>
         <div>
@@ -130,8 +130,8 @@ export const ROICalculator = () => {
           </h3>
           <p className="text-zinc-400 text-sm">
             {users > 500000
-              ? 'Descarga la Guía de Migración a Rust para reducir costes un 70% sin perder uptime.'
-              : 'Agenda una auditoría técnica gratuita para evaluar el ROI real de tu infraestructura.'}
+              ? 'Aislamos el hot-path crítico en Rust para reducir costes un 70% sin perder uptime.'
+              : 'Agenda una sesión discovery (20 min) o comienza con nuestra Auditoría Rust de 5 Días (€2.500).'}
           </p>
         </div>
         <a

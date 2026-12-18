@@ -57,7 +57,12 @@ export function SOWModal({ isOpen, onClose, onSubmit, isGenerating }: SOWModalPr
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="sow-modal-title"
+          className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+        >
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -74,7 +79,10 @@ export function SOWModal({ isOpen, onClose, onSubmit, isGenerating }: SOWModalPr
               <X size={24} />
             </button>
 
-            <h3 className="text-2xl font-extrabold tracking-tight text-white mb-2">
+            <h3
+              id="sow-modal-title"
+              className="text-2xl font-extrabold tracking-tight text-white mb-2"
+            >
               ESTIMACIÓN <span className="text-brand">TÉCNICA</span>
             </h3>
             <p className="text-zinc-400 text-sm mb-8 font-mono">

@@ -2265,7 +2265,7 @@ export default function Legales() {
                         </a>
                       </div>
                       <p className="text-xs text-zinc-400 mt-6 mb-0">
-                        También podés comunicarte por teléfono/WhatsApp al{' '}
+                        También puedes comunicarte por teléfono/WhatsApp al{' '}
                         <a href={CONTACT_PHONE_HREF} className="text-brand hover:underline">
                           {CONTACT_PHONE_DISPLAY}
                         </a>

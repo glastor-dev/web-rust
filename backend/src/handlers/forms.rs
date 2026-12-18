@@ -41,11 +41,70 @@ fn sanitize_filename(input: &str) -> String {
     }
 }
 
+fn is_valid_email(email: &str) -> bool {
+    let trimmed = email.trim();
+    if trimmed.len() < 5 || trimmed.len() > 254 {
+        return false;
+    }
+    if trimmed.chars().any(|c| c.is_whitespace() || c.is_control()) {
+        return false;
+    }
+    let Some((local, domain)) = trimmed.split_once('@') else {
+        return false;
+    };
+    if local.is_empty() || local.len() > 64 || domain.is_empty() || domain.contains('@') {
+        return false;
+    }
+    domain.contains('.') && !domain.starts_with('.') && !domain.ends_with('.')
+}
+
+/// "%PDF-" (0x25 0x50 0x44 0x46 0x2D) always base64-encodes to prefix "JVBERi0".
+fn is_valid_pdf_base64(b64: &str) -> bool {
+    let clean = b64.trim();
+    if clean.len() < 16 || clean.len() > 5_500_000 {
+        return false;
+    }
+    clean.starts_with("JVBERi0")
+        && clean
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'+' | b'/' | b'=' | b'\r' | b'\n'))
+}
+
+fn mask_email_for_log(email: &str) -> String {
+    let clean: String = email
+        .chars()
+        .filter(|c| !c.is_control())
+        .take(120)
+        .collect();
+    if let Some((local, domain)) = clean.split_once('@') {
+        let prefix: String = local.chars().take(2).collect();
+        format!("{}***@{}", prefix, domain)
+    } else {
+        "invalid-email".to_string()
+    }
+}
+
 pub async fn send_sow(
     State(state): State<Arc<AppState>>,
     Json(payload): Json<SowRequest>,
 ) -> Result<impl IntoResponse, AppError> {
-    info!("Received SOW generation request for: {}", payload.email);
+    info!(
+        "Received SOW generation request for: {}",
+        mask_email_for_log(&payload.email)
+    );
+
+    if !is_valid_email(&payload.email)
+        || payload.name.trim().is_empty()
+        || payload.name.len() > 120
+        || payload.company.trim().is_empty()
+        || payload.company.len() > 120
+    {
+        return Ok((
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "status": "error", "message": "Invalid SOW request fields" })),
+        )
+            .into_response());
+    }
 
     let is_human = verify_turnstile(
         &payload.turnstile_token,
@@ -62,10 +121,22 @@ pub async fn send_sow(
     }
 
     let b64_clean = if let Some(idx) = payload.pdf_base64.find(";base64,") {
-        payload.pdf_base64[idx + 8..].to_string()
+        payload.pdf_base64[idx + 8..].trim().to_string()
     } else {
-        payload.pdf_base64
+        payload.pdf_base64.trim().to_string()
     };
+
+    if !is_valid_pdf_base64(&b64_clean) {
+        return Ok((
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "status": "error", "message": "Invalid PDF attachment" })),
+        )
+            .into_response());
+    }
+
+    if state.resend_api_key.trim().is_empty() {
+        return Err(AppError::InternalServerError);
+    }
 
     let safe_name = escape_html(&payload.name);
     let safe_company = escape_html(&payload.company);
@@ -280,5 +351,16 @@ mod tests {
             escape_html("<script>\"'&</script>"),
             "&lt;script&gt;&quot;&#x27;&amp;&lt;/script&gt;"
         );
+    }
+
+    #[test]
+    fn validates_email_and_pdf_base64() {
+        assert!(is_valid_email("cto@enterprise.io"));
+        assert!(!is_valid_email("not-an-email"));
+        assert!(!is_valid_email("evil@example.com\r\nBcc: victim@test.com"));
+
+        assert!(is_valid_pdf_base64("JVBERi0xLjQKMSAwIG9iago="));
+        assert!(!is_valid_pdf_base64("PGh0bWw+PHNjcmlwdD4="));
+        assert!(!is_valid_pdf_base64("short"));
     }
 }

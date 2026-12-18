@@ -93,7 +93,7 @@ export default function PhilosophySection() {
                   </div>
 
                   <div
-                    className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-500 ${isActive ? 'border-brand text-brand rotate-45 bg-brand/10 shadow-[0_0_15px_rgba(0,255,102,0.2)]' : 'border-white/10 text-white/50 group-hover:border-brand/50 group-hover:text-brand/50'}`}
+                    className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-500 ${isActive ? 'border-brand text-brand rotate-45 bg-brand/10 shadow-[0_0_15px_rgba(0,255,102,0.2)]' : 'border-white/15 text-zinc-400 group-hover:border-brand/50 group-hover:text-brand'}`}
                   >
                     <PlusIcon className="w-4 h-4" />
                   </div>

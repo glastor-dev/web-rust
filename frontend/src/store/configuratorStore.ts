@@ -128,26 +128,25 @@ function calculateTotals(availableModules: ArchitectureModule[], selectedModuleI
   return { totalPrice, totalMinWeeks, totalMaxWeeks };
 }
 
-const persistedSelection = loadPersistedState();
-const initialSelectedIds = persistedSelection.selectedModuleIds || [];
-const initialTotals = calculateTotals(FALLBACK_MODULES, initialSelectedIds);
-
 export const useConfiguratorStore = create<ConfiguratorState>((set, get) => ({
   availableModules: FALLBACK_MODULES,
-  selectedModuleIds: initialSelectedIds,
-  totalPrice: initialTotals.totalPrice,
-  totalMinWeeks: initialTotals.totalMinWeeks,
-  totalMaxWeeks: initialTotals.totalMaxWeeks,
+  selectedModuleIds: [],
+  totalPrice: 0,
+  totalMinWeeks: 0,
+  totalMaxWeeks: 0,
   isLoading: false,
   error: null,
   searchQuery: '',
   categoryFilter: 'all',
 
   fetchModules: async () => {
-    const selectedIds = get().selectedModuleIds;
+    const persisted = loadPersistedState();
+    const currentIds = get().selectedModuleIds;
+    const selectedIds = currentIds.length > 0 ? currentIds : (persisted.selectedModuleIds ?? []);
     const totals = calculateTotals(FALLBACK_MODULES, selectedIds);
     set({
       availableModules: FALLBACK_MODULES,
+      selectedModuleIds: selectedIds,
       ...totals,
       error: null,
       isLoading: false,

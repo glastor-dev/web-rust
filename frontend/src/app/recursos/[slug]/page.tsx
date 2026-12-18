@@ -18,6 +18,7 @@ import {
   getRelatedArticles,
   type ArticleCallout,
 } from '@/data/articles.data';
+import { EN_TECH_ARTICLES } from '@/data/articles.en.data';
 import { CodeBlockCard } from '@/components/ui/CodeBlockCard';
 import { FinalCTA } from '@/components/sections/FinalCTA';
 
@@ -41,11 +42,22 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     };
   }
 
+  const enMatch = EN_TECH_ARTICLES.find((a) => a.esSlug === article.id);
+
   return {
     title: `${article.title} (${article.rfdId})`,
     description: article.subtitle,
     alternates: {
       canonical: `https://glastor.es/recursos/${article.id}`,
+      ...(enMatch
+        ? {
+            languages: {
+              es: `https://glastor.es/recursos/${article.id}`,
+              en: `https://glastor.es/en/resources/${enMatch.id}`,
+              'x-default': `https://glastor.es/recursos/${article.id}`,
+            },
+          }
+        : {}),
     },
     openGraph: {
       title: article.title,
@@ -107,6 +119,8 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
     headline: article.title,
     description: article.subtitle,
     datePublished: article.isoDate,
+    inLanguage: 'es',
+    url: `https://glastor.es/recursos/${article.id}`,
     author: {
       '@type': 'Organization',
       name: 'Glastor',

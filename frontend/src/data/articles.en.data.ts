@@ -101,7 +101,7 @@ pub fn scrub_prompt_for_llm(raw_prompt: &str) -> (String, Vault) {
   {
     id: 'legacy-migration',
     esSlug: 'legacy-migration',
-    rfdId: 'RFD-003',
+    rfdId: 'RFD-006',
     title: 'Zero-Downtime Strangler-Fig Migration from Node.js / Python to Rust',
     subtitle:
       'How to extract the 15% hot-path burning 80% of your cloud bill using shadow traffic, contract parity tests, and progressive canary cutovers.',

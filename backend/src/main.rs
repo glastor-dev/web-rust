@@ -23,15 +23,12 @@ use crate::state::AppState;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let dotenv_result = dotenvy::dotenv_override();
-    if let Err(e) = dotenv_result {
-        println!("Failed to load .env file: {:?}", e);
-    }
+    dotenvy::dotenv().ok();
 
     tracing_subscriber::registry()
         .with(tracing_subscriber::EnvFilter::new(
             std::env::var("RUST_LOG")
-                .unwrap_or_else(|_| "info,backend=debug,tower_http=debug".into()),
+                .unwrap_or_else(|_| "info,backend=info,tower_http=info".into()),
         ))
         .with(tracing_subscriber::fmt::layer())
         .init();
@@ -59,11 +56,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         turnstile_secret_key,
     });
 
-    let frontend_url =
-        env::var("FRONTEND_URL").unwrap_or_else(|_| "http://localhost:3000".to_string());
+    let default_frontend = if cfg!(debug_assertions) {
+        "http://localhost:3000"
+    } else {
+        "https://glastor.es"
+    };
+    let frontend_url = env::var("FRONTEND_URL").unwrap_or_else(|_| default_frontend.to_string());
 
     let mut allowed_origins = vec![frontend_url.parse::<HeaderValue>().unwrap()];
-    if cfg!(debug_assertions) || frontend_url.starts_with("http://localhost") {
+    if cfg!(debug_assertions) {
         if let Ok(local_next) = "http://localhost:3000".parse::<HeaderValue>() {
             allowed_origins.push(local_next);
         }
@@ -79,8 +80,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let governor_conf = Arc::new(
         tower_governor::governor::GovernorConfigBuilder::default()
-            .per_second(50)
-            .burst_size(200)
+            .key_extractor(tower_governor::key_extractor::SmartIpKeyExtractor)
+            .per_second(2)
+            .burst_size(10)
             .finish()
             .unwrap(),
     );
@@ -92,12 +94,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 axum::Json(serde_json::json!({ "status": "ok", "service": "glastor-backend" }))
             }),
         )
-        .route("/api/sow/send", post(send_sow))
+        .route(
+            "/api/sow/send",
+            post(send_sow).layer(DefaultBodyLimit::max(5 * 1024 * 1024)),
+        )
         .route("/api/arrepentimiento/send", post(send_arrepentimiento))
         .layer(tower_governor::GovernorLayer::new(governor_conf))
         .layer(TraceLayer::new_for_http())
         .layer(cors)
-        .layer(DefaultBodyLimit::max(10 * 1024 * 1024))
+        .layer(DefaultBodyLimit::max(64 * 1024))
         .with_state(state);
 
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3001").await?;

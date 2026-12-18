@@ -4,9 +4,13 @@ import { motion, useScroll, useSpring, useMotionValueEvent, AnimatePresence } fr
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight, Calendar, GithubIcon, Menu, Search, X } from '@/components/ui/Icon';
-import { CommandPalette } from './ui/CommandPalette';
+
+const CommandPalette = dynamic(() => import('./ui/CommandPalette').then((m) => m.CommandPalette), {
+  ssr: false,
+});
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -21,7 +25,7 @@ export default function Header() {
   });
 
   const pathname = usePathname();
-  const isEn = pathname === '/en';
+  const isEn = pathname === '/en' || pathname.startsWith('/en/');
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     setIsScrolled(latest > 24);
@@ -73,7 +77,7 @@ export default function Header() {
         { name: 'Services', path: '/servicios' },
         { name: 'Projects', path: '/proyectos' },
         { name: 'About', path: '/nosotros' },
-        { name: 'Resources', path: '/recursos' },
+        { name: 'Resources', path: '/en/resources' },
       ]
     : [
         { name: 'Servicios', path: '/servicios' },
@@ -348,8 +352,8 @@ export default function Header() {
         )}
       </AnimatePresence>
 
-      {/* Command Palette (⌘K / Ctrl+K) */}
-      <CommandPalette open={paletteOpen} onClose={closePalette} />
+      {/* Command Palette (⌘K / Ctrl+K) — lazy loaded only when opened */}
+      {paletteOpen && <CommandPalette open={paletteOpen} onClose={closePalette} />}
     </>
   );
 }

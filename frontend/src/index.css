@@ -81,15 +81,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Hide native cursor on desktop — CustomCursor takes over, keep native text caret in inputs */
+/* Hide native cursor on desktop only once CustomCursor has mounted */
 @media (min-width: 768px) {
-  * {
+  html.glastor-custom-cursor * {
     cursor: none !important;
   }
-  input,
-  textarea,
-  select,
-  [contenteditable="true"] {
+  html.glastor-custom-cursor input,
+  html.glastor-custom-cursor textarea,
+  html.glastor-custom-cursor select,
+  html.glastor-custom-cursor [contenteditable="true"] {
     cursor: text !important;
   }
 }

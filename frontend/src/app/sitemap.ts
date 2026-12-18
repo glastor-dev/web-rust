@@ -4,10 +4,10 @@ import { EN_TECH_ARTICLES } from '@/data/articles.en.data';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://glastor.es';
+  const today = new Date().toISOString().split('T')[0];
 
-  // Rutas activas de Glastor (Consultora e Ingeniería de Software en Rust)
   const routes = [
-    { route: '', priority: 1.0, changeFrequency: 'weekly' as const },
+    { route: '/', priority: 1.0, changeFrequency: 'weekly' as const },
     { route: '/en', priority: 0.95, changeFrequency: 'weekly' as const },
     { route: '/servicios', priority: 0.9, changeFrequency: 'weekly' as const },
     { route: '/proyectos', priority: 0.9, changeFrequency: 'weekly' as const },
@@ -18,30 +18,50 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const staticEntries: MetadataRoute.Sitemap = routes.map(
-    ({ route, priority, changeFrequency }) => ({
-      url: `${baseUrl}${route}`,
-      lastModified: new Date().toISOString().split('T')[0],
-      changeFrequency,
-      priority,
-      ...(route === '' || route === '/en'
+    ({ route, priority, changeFrequency }) => {
+      const alternates =
+        route === '/' || route === '/en'
+          ? { languages: { es: `${baseUrl}/`, en: `${baseUrl}/en` } }
+          : route === '/recursos' || route === '/en/resources'
+            ? {
+                languages: {
+                  es: `${baseUrl}/recursos`,
+                  en: `${baseUrl}/en/resources`,
+                },
+              }
+            : undefined;
+
+      return {
+        url: `${baseUrl}${route}`,
+        lastModified: today,
+        changeFrequency,
+        priority,
+        ...(alternates ? { alternates } : {}),
+      };
+    },
+  );
+
+  const enSlugMap = new Map(EN_TECH_ARTICLES.map((a) => [a.esSlug, a.id]));
+
+  const articleEntries: MetadataRoute.Sitemap = TECH_ARTICLES.map((article) => {
+    const enId = enSlugMap.get(article.id);
+    return {
+      url: `${baseUrl}/recursos/${article.id}`,
+      lastModified: article.isoDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.75,
+      ...(enId
         ? {
             alternates: {
               languages: {
-                es: `${baseUrl}/`,
-                en: `${baseUrl}/en`,
+                es: `${baseUrl}/recursos/${article.id}`,
+                en: `${baseUrl}/en/resources/${enId}`,
               },
             },
           }
         : {}),
-    }),
-  );
-
-  const articleEntries: MetadataRoute.Sitemap = TECH_ARTICLES.map((article) => ({
-    url: `${baseUrl}/recursos/${article.id}`,
-    lastModified: article.isoDate,
-    changeFrequency: 'monthly' as const,
-    priority: 0.75,
-  }));
+    };
+  });
 
   const enArticleEntries: MetadataRoute.Sitemap = EN_TECH_ARTICLES.map((article) => ({
     url: `${baseUrl}/en/resources/${article.id}`,

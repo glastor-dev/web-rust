@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#050505] font-sans selection:bg-brand selection:text-black">
+    <div className="min-h-screen bg-[#050505] font-sans selection:bg-brand selection:text-black">
       <HeroSection />
       <IronCoreSection />
       <RustBenchmarksSection />
@@ -51,6 +51,6 @@ export default function HomePage() {
       <RustAuditOfferSection />
       <ClientTestimonialsSection />
       <FounderManifestoSection />
-    </main>
+    </div>
   );
 }

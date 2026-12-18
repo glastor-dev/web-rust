@@ -1,6 +1,6 @@
+use crate::state::AppError;
 use reqwest::Client;
 use serde::Deserialize;
-use crate::state::AppError;
 
 #[derive(Deserialize)]
 struct TurnstileResponse {
@@ -8,6 +8,10 @@ struct TurnstileResponse {
 }
 
 pub async fn verify_turnstile(token: &str, secret: &str, client: &Client) -> Result<bool, AppError> {
+    if secret.trim().is_empty() || token.trim().is_empty() {
+        return Ok(false);
+    }
+
     let mut params = std::collections::HashMap::new();
     params.insert("secret", secret);
     params.insert("response", token);

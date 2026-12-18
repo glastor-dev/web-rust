@@ -196,7 +196,9 @@ export function PiiVeilPlayground({ lang = 'es' }: PiiVeilPlaygroundProps) {
                 {vault.length} {t.entitiesLabel}
               </span>
               <span className="hidden sm:inline text-white/20">|</span>
-              <span className="text-zinc-300">{elapsedUs} µs</span>
+              <span className="text-zinc-300" suppressHydrationWarning>
+                {elapsedUs} µs
+              </span>
             </div>
           </div>
 

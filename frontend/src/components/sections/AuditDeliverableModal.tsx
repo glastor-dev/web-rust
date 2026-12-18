@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { CheckCircle2, MaterialIcon, ShieldCheck } from '@/components/ui/Icon';
 
@@ -81,6 +82,17 @@ const CONTENT = {
       annualSaving: '€126.600 / año',
       payback: 'Repago de la auditoría: < 8 días',
     },
+    tableHeaders: {
+      metric: 'Métrica',
+      before: 'Antes (Legacy)',
+      after: 'Después (Rust Hot-Path)',
+      impact: 'Impacto',
+    },
+    roiLabels: {
+      spend: 'Cloud Spend (Antes → Después)',
+      annual: 'Ahorro Anual Estimado',
+      financial: 'ROI Financiero',
+    },
     footerNote:
       'Todos los informes incluyen repositorio privado de benchmarks reproducibles (Criterion) + sesión de 60 min con tu equipo.',
     cta: 'Agendar mi Auditoría de 5 Días',
@@ -154,6 +166,17 @@ const CONTENT = {
       annualSaving: '€126,600 / yr',
       payback: 'Audit payback: < 8 days',
     },
+    tableHeaders: {
+      metric: 'Metric',
+      before: 'Before (Legacy)',
+      after: 'After (Rust Hot-Path)',
+      impact: 'Impact',
+    },
+    roiLabels: {
+      spend: 'Cloud Spend (Before → After)',
+      annual: 'Estimated Annual Savings',
+      financial: 'Financial ROI',
+    },
     footerNote:
       'Every audit includes a private reproducible Criterion benchmark repo + a 60-min walkthrough with your engineering team.',
     cta: 'Book My 5-Day Audit',
@@ -162,7 +185,12 @@ const CONTENT = {
 
 export function AuditDeliverableModal({ open, onClose, lang = 'es' }: AuditDeliverableModalProps) {
   const [activeTab, setActiveTab] = useState<TabId>('latency');
+  const [mounted, setMounted] = useState(false);
   const t = CONTENT[lang];
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -173,7 +201,9 @@ export function AuditDeliverableModal({ open, onClose, lang = 'es' }: AuditDeliv
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, onClose]);
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -184,7 +214,7 @@ export function AuditDeliverableModal({ open, onClose, lang = 'es' }: AuditDeliv
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md"
+          className="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md"
           onClick={onClose}
         >
           <motion.div
@@ -230,9 +260,11 @@ export function AuditDeliverableModal({ open, onClose, lang = 'es' }: AuditDeliv
                 return (
                   <button
                     key={tab.id}
+                    id={`audit-tab-${tab.id}`}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
+                    aria-controls={`audit-panel-${tab.id}`}
                     onClick={() => setActiveTab(tab.id)}
                     className={`px-4 py-3.5 font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 border-b-2 transition-colors cursor-pointer ${
                       isActive
@@ -250,15 +282,20 @@ export function AuditDeliverableModal({ open, onClose, lang = 'es' }: AuditDeliv
             {/* Body */}
             <div className="p-5 sm:p-8 space-y-6">
               {activeTab === 'latency' && (
-                <div className="space-y-6">
+                <div
+                  role="tabpanel"
+                  id="audit-panel-latency"
+                  aria-labelledby="audit-tab-latency"
+                  className="space-y-6"
+                >
                   <div className="overflow-x-auto border border-white/10">
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="border-b border-white/10 bg-[#0a0a0a] font-mono text-[11px] uppercase tracking-widest text-zinc-400">
-                          <th className="p-3.5">Métrica</th>
-                          <th className="p-3.5">Antes (Legacy)</th>
-                          <th className="p-3.5">Después (Rust Hot-Path)</th>
-                          <th className="p-3.5 text-right">Impacto</th>
+                          <th className="p-3.5">{t.tableHeaders.metric}</th>
+                          <th className="p-3.5">{t.tableHeaders.before}</th>
+                          <th className="p-3.5">{t.tableHeaders.after}</th>
+                          <th className="p-3.5 text-right">{t.tableHeaders.impact}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-white/10 text-sm">
@@ -283,7 +320,12 @@ export function AuditDeliverableModal({ open, onClose, lang = 'es' }: AuditDeliv
               )}
 
               {activeTab === 'security' && (
-                <div className="space-y-4">
+                <div
+                  role="tabpanel"
+                  id="audit-panel-security"
+                  aria-labelledby="audit-tab-security"
+                  className="space-y-4"
+                >
                   {t.securityFindings.map((item) => (
                     <div
                       key={item.area}
@@ -310,7 +352,12 @@ export function AuditDeliverableModal({ open, onClose, lang = 'es' }: AuditDeliv
               )}
 
               {activeTab === 'roadmap' && (
-                <div className="space-y-6">
+                <div
+                  role="tabpanel"
+                  id="audit-panel-roadmap"
+                  aria-labelledby="audit-tab-roadmap"
+                  className="space-y-6"
+                >
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {t.roadmapSteps.map((step) => (
                       <div
@@ -329,7 +376,7 @@ export function AuditDeliverableModal({ open, onClose, lang = 'es' }: AuditDeliv
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border border-brand/30 bg-brand/5 p-5">
                     <div>
                       <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 block">
-                        Cloud Spend (Antes → Después)
+                        {t.roiLabels.spend}
                       </span>
                       <span className="font-mono text-base text-white font-bold">
                         {t.roiSummary.before} →{' '}
@@ -338,7 +385,7 @@ export function AuditDeliverableModal({ open, onClose, lang = 'es' }: AuditDeliv
                     </div>
                     <div>
                       <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 block">
-                        Ahorro Anual Estimado
+                        {t.roiLabels.annual}
                       </span>
                       <span className="font-mono text-lg text-brand font-black">
                         {t.roiSummary.annualSaving}
@@ -346,7 +393,7 @@ export function AuditDeliverableModal({ open, onClose, lang = 'es' }: AuditDeliv
                     </div>
                     <div>
                       <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 block">
-                        ROI Financiero
+                        {t.roiLabels.financial}
                       </span>
                       <span className="font-mono text-sm text-white font-bold">
                         {t.roiSummary.payback}
@@ -373,6 +420,7 @@ export function AuditDeliverableModal({ open, onClose, lang = 'es' }: AuditDeliv
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
