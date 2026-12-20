@@ -15,9 +15,11 @@ const ENTITY_GRAPH = {
       '@id': `${SITE_URL}/#website`,
       url: SITE_URL,
       name: 'Glastor',
-      alternateName: ['GLASTOR®', 'Glastor Core', 'Glastor Labs'],
+      alternateName: ['GLASTOR®', 'Glastor Core', 'Glastor Labs', '@glastor-core'],
       description:
         'Consultora independiente de ingeniería de software en Rust y creadores del ecosistema open-source @glastor-core.',
+      disambiguatingDescription:
+        'Sitio oficial de GLASTOR® (glastor.es), boutique B2B de ingeniería de sistemas en Rust fundada por Andrés Antonio Cardoso en Buenos Aires, Argentina. Sin relación con Glasstor (cristalería/vidrio en Girona) ni con Glassdoor.',
       inLanguage: ['es', 'en'],
       publisher: { '@id': `${SITE_URL}/#organization` },
     },
@@ -26,7 +28,8 @@ const ENTITY_GRAPH = {
       '@id': `${SITE_URL}/#organization`,
       name: 'Glastor',
       legalName: 'Andrés Antonio Cardoso — GLASTOR®',
-      alternateName: ['GLASTOR®', 'Glastor Core', 'Glastor Labs'],
+      alternateName: ['GLASTOR®', 'Glastor Core', 'Glastor Labs', '@glastor-core'],
+      slogan: 'Ingeniería de Sistemas en Rust, SIMD y Latencia Submilisegundo',
       url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
@@ -35,7 +38,9 @@ const ENTITY_GRAPH = {
       foundingDate: '2010',
       founder: { '@id': `${SITE_URL}/#founder` },
       description:
-        'Boutique independiente de ingeniería de software B2B especializada en Rust, SIMD (hyper64), AI Privacy & MCP DLP (pii-veil), DevSecOps y sistemas distribuidos de latencia sub-milisegundo.',
+        'Boutique independiente de ingeniería de software B2B especializada en Rust, SIMD (hyper64), AI Privacy & MCP DLP (pii-veil), DevSecOps y sistemas distribuidos de latencia submilisegundo.',
+      disambiguatingDescription:
+        'GLASTOR® (glastor.es) es una consultora boutique de ingeniería backend en Rust, rendimiento p99, optimización cloud y seguridad de IA con sede en Buenos Aires, Argentina (operación remota global para Europa, EE.UU. y LATAM). Creadora de los crates open-source @glastor-core en GitHub y crates.io. No tiene relación con Glasstor (empresa de vidrio en Girona), Glassdoor ni videojuegos o festivales de nombre similar.',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Tristán Suárez',
@@ -52,6 +57,8 @@ const ENTITY_GRAPH = {
         'DevSecOps Supply Chain Security',
         'Distributed Systems',
         'PostgreSQL Optimization',
+        'Reproducible p99 Latency Benchmarking',
+        'Cloud FinOps & Compute Cost Reduction',
       ],
       contactPoint: {
         '@type': 'ContactPoint',

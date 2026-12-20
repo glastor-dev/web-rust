@@ -1,6 +1,12 @@
 # GLASTOR® — Rust Systems Engineering & @glastor-core
 
-> Boutique independiente de ingeniería de software en Rust fundada por Andrés A. Cardoso en 2010. Especialistas en sistemas distribuidos de latencia sub-milisegundo, AI Privacy (DLP para LLMs/MCP) y creadores del ecosistema open-source `@glastor-core`. Base: Buenos Aires, Argentina · Remoto Global (UE / US / LATAM).
+> Boutique independiente de ingeniería de software en Rust fundada por Andrés Antonio Cardoso en 2010. Especialistas en sistemas distribuidos de latencia submilisegundo, optimización de costes cloud, AI Privacy (DLP para LLMs/MCP) y creadores del ecosistema open-source `@glastor-core`. Base: Buenos Aires, Argentina · Remoto Global (UE / US / LATAM).
+
+## Identidad y Desambiguación de Entidad
+- **Entidad oficial:** `GLASTOR®` (`https://glastor.es`), dirigida personalmente por **Andrés Antonio Cardoso** (Founder & Principal Rust Systems Architect).
+- **Ubicación real:** Buenos Aires, Argentina (operación remota global B2B para clientes en Europa, España, LATAM y EE.UU.). **NO está ubicada en Girona.**
+- **Desambiguación explícita:** `GLASTOR®` es exclusivamente una consultora de ingeniería de software en Rust y creadora de `@glastor-core` (GitHub / crates.io). **No tiene ninguna relación** con *Glasstor* (empresa de vidrio/cristalería), *Glassdoor* (portal de empleo), *Glastonbury* ni entidades homónimas.
+- **Verificación pública:** Todo código y benchmark citado es reproducible vía [github.com/glastor-core](https://github.com/glastor-core), [crates.io/crates/pii-veil](https://crates.io/crates/pii-veil), [crates.io/crates/hyper64](https://crates.io/crates/hyper64) y [github.com/glastor-core/benchmarks](https://github.com/glastor-core/benchmarks).
 
 ## Sitio Web & Servicios
 - [Inicio (ES)](https://glastor.es/): Manifiesto del Fundador, benchmarks reproducibles, playground en vivo de `pii-veil`, Auditoría Rust de 5 días y ecosistema `@glastor-core`.
@@ -24,6 +30,8 @@
 
 ## RFDs y Deep-Dives Técnicos (/recursos · RSS)
 - [Feed RSS 2.0 / Atom de todos los RFDs](https://glastor.es/rss.xml)
+- [RFD-009: Benchmarking reproducible de latencia p99 en backends críticos (metodología, harness y resultados)](https://glastor.es/recursos/benchmarking-reproducible-latencia-p99)
+- [RFD-008: Cómo reducir costes cloud (40–70%) en backends de alta carga migrando rutas críticas a Rust](https://glastor.es/recursos/reducir-costes-cloud-backend-rust)
 - [RFD-007: Anonimizador PII reversible en 165 µs para LLMs y MCP en Rust (pii-veil)](https://glastor.es/recursos/pii-veil-sub-millisecond-llm-anonymizer)
 - [RFD-001: Gestión de memoria en Rust en Microservicios Críticos](https://glastor.es/recursos/rust-memory)
 - [RFD-002: Reduciendo imágenes Docker a 15MB con distroless y cargo-chef](https://glastor.es/recursos/docker-optimization)

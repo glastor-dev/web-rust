@@ -31,12 +31,25 @@ export interface ArticleCallout {
   body: string;
 }
 
+export interface ArticleTable {
+  caption: string;
+  headers: string[];
+  rows: string[][];
+}
+
+export interface ArticleReference {
+  label: string;
+  href: string;
+  detail: string;
+}
+
 export interface ArticleSection {
   id: string;
   heading: string;
   paragraphs: string[];
   code?: ArticleCodeBlock;
   diagram?: ArticleDiagram;
+  table?: ArticleTable;
   callout?: ArticleCallout;
   bullets?: string[];
 }
@@ -60,10 +73,372 @@ export interface TechArticle {
   tags: string[];
   metrics: ArticleMetric[];
   sections: ArticleSection[];
+  references?: ArticleReference[];
   checklist: string[];
 }
 
 export const TECH_ARTICLES: TechArticle[] = [
+  {
+    id: 'benchmarking-reproducible-latencia-p99',
+    rfdId: 'RFD-009',
+    title:
+      'Benchmarking reproducible de latencia p99 en backends críticos: metodología y resultados',
+    subtitle:
+      'Cómo medir throughput y latencia de cola (p95, p99, p99.9) sin omisión coordinada ni sesgos de entorno, con harness Docker abierto en @glastor-core/benchmarks.',
+    excerpt:
+      'Guía práctica de ingeniería de rendimiento para auditar APIs en Rust (Axum), Go (Gin), Node.js (Fastify) y Python (FastAPI) con contenedores aislados, CPU pinning y comandos verificables.',
+    tech: 'rust',
+    pillar: 'evaluar',
+    readTime: '9 min',
+    date: '20 Dic, 2026',
+    isoDate: '2026-12-20',
+    toolchain: 'Rust 1.85+ · Axum · Criterion · wrk2 · Docker',
+    author: {
+      name: 'Andrés Antonio Cardoso',
+      role: 'Founder & Principal Rust Systems Architect — GLASTOR®',
+    },
+    tags: ['#Benchmarking', '#Latencia-p99', '#Rust', '#Performance'],
+    metrics: [
+      {
+        label: 'Latencia p99 (Axum)',
+        value: '1.8 ms',
+        detail: 'Bajo 10k RPS constantes · 0 GC pauses',
+      },
+      { label: 'Throughput 1 vCPU', value: '54k RPS', detail: 'Payload JSON 1 KB · Docker cpuset' },
+      { label: 'RSS en carga', value: '18 MB', detail: 'vs 190–420 MB en runtimes con GC' },
+    ],
+    sections: [
+      {
+        id: 'por-que-fallan-los-benchmarks',
+        heading: '1. Por qué la mayoría de los benchmarks de backend mienten',
+        paragraphs: [
+          'En auditorías de sistemas críticos vemos repetidamente decisiones de arquitectura basadas en benchmarks inválidos: promedios en lugar de percentiles p99/p99.9, generadores de carga en la misma CPU que el servidor, o pruebas con bucle cerrado que sufren omisión coordinada (coordinated omission).',
+          'En un servicio B2B de producción, el usuario final no experimenta el promedio (p50); experimenta la latencia de cola (p99 y p99.9), especialmente cuando una sola petición dispara 5 o 10 llamadas internas en abanico (fan-out). Si una pausa del Garbage Collector (GC) detiene un nodo 80 ms cada pocos segundos, tu p99 colapsa aunque el p50 marque 3 ms.',
+        ],
+        bullets: [
+          'Omisión coordinada: herramientas de bucle cerrado como ab o wrk sin tasa fija ralentizan el envío cuando el servidor se satura, ocultando los picos reales de p99.',
+          'Falta de aislamiento de recursos: sin --cpuset-cpus y límites explícitos de memoria en Docker/cgroups, el planificador del kernel distorsiona las mediciones.',
+          'Resultados no reproducibles: publicar cifras sin commit hash, versión de compilador, tamaño de payload ni comando exacto impide validar la evidencia.',
+        ],
+      },
+      {
+        id: 'tabla-comparativa-reproducible',
+        heading: '2. Comparativa apples-to-apples (harness público @glastor-core/benchmarks)',
+        paragraphs: [
+          'Para eliminar discusiones subjetivas, mantenemos el repositorio abierto github.com/glastor-core/benchmarks con implementaciones equivalentes (mismo esquema JSON, misma validación de entrada y serialización, 2 vCPU dedicadas al servidor y 2 vCPU separadas para el generador de carga a tasa constante de 10.000 RPS durante 120 segundos tras 30 segundos de warm-up).',
+        ],
+        table: {
+          caption:
+            'Comparativa reproducible bajo carga sostenida (10k RPS objetivo · payload 1 KB · 2 vCPU aisladas)',
+          headers: ['Stack Backend', 'p50', 'p99', 'p99.9', 'RAM (RSS)', 'Imagen Docker'],
+          rows: [
+            ['Rust (Axum + Tokio)', '0.42 ms', '1.8 ms', '3.4 ms', '18 MB', '14 MB (distroless)'],
+            ['Go (Gin / net/http)', '1.15 ms', '6.9 ms', '18.5 ms', '64 MB', '22 MB (scratch)'],
+            ['Node.js 22 (Fastify)', '4.80 ms', '28.4 ms', '94.0 ms', '195 MB', '165 MB (alpine)'],
+            [
+              'Python 3.12 (FastAPI/Uvicorn)',
+              '14.20 ms',
+              '118.0 ms',
+              '340.0 ms',
+              '410 MB',
+              '240 MB (slim)',
+            ],
+          ],
+        },
+        callout: {
+          type: 'benchmark',
+          title: 'Condiciones de verificación y microbenchmarks Criterion',
+          body: 'Para componentes puros de CPU (anonimización PII y codificación SIMD), complementamos el harness HTTP con Criterion en Rust: pii-veil procesa un prompt de 1 KB en 165.68 µs [IC 95%: 164.40–167.22 µs] e hyper64 alcanza 10–25 GiB/s en AVX2/AVX-512/NEON sin heap allocations.',
+        },
+      },
+      {
+        id: 'como-reproducirlo-en-local',
+        heading: '3. Comandos exactos para reproducir el benchmark en tu infraestructura',
+        paragraphs: [
+          'Cualquier CTO o Staff Engineer puede auditar estos números en su propia máquina Linux o instancia cloud (EC2 c7i / Hetzner AX) en menos de 5 minutos sin instalar dependencias propietarias:',
+        ],
+        code: {
+          filename: 'reproduce-p99-benchmark.sh',
+          language: 'bash',
+          caption:
+            'Ejecución reproducible con aislamiento de CPU y corrección de omisión coordinada (wrk2 / k6)',
+          code: `# 1. Clonar el harness abierto de @glastor-core
+git clone https://github.com/glastor-core/benchmarks.git
+cd benchmarks
+
+# 2. Levantar el servicio Rust (Axum) fijado a cores 0-1 y 256 MB RAM
+docker compose up -d --build rust-axum
+
+# 3. Ejecutar carga constante (open-loop) desde cores 2-3 sin omisión coordinada
+taskset -c 2-3 wrk2 -t2 -c200 -d120s -R10000 --latency http://127.0.0.1:8080/v1/ingest
+
+# 4. Microbenchmarks deterministas de pii-veil (Criterion, IC 95%)
+git clone https://github.com/glastor-core/pii-veil.git
+cd pii-veil && cargo bench -p pii-veil-core --bench bench_throughput`,
+        },
+      },
+      {
+        id: 'telemetria-en-produccion',
+        heading: '4. Del benchmark de laboratorio al perfilado en producción',
+        paragraphs: [
+          'Un benchmark sintético solo es la mitad de la historia. Cuando realizamos nuestra Auditoría Rust & Latencia en 5 Días, aplicamos la misma disciplina sobre tráfico real (o shadow traffic): capturamos histogramas HDR en OpenTelemetry/Prometheus, generamos flamegraphs de CPU con perf/tokio-console y localizamos bloqueos de mutex, copias innecesarias de memoria o consultas N+1 en PostgreSQL.',
+        ],
+        diagram: {
+          title: 'Protocolo de Auditoría de Latencia p99 (GLASTOR®)',
+          subtitle: 'Pipeline determinista de diagnóstico en 4 fases reproducibles',
+          nodes: [
+            {
+              step: '01',
+              label: 'Baseline HDR',
+              detail: 'Captura p50/p99/p99.9 + RSS en tráfico real',
+            },
+            {
+              step: '02',
+              label: 'Flamegraphs',
+              detail: 'perf + cargo-flamegraph + tokio-console',
+              highlight: true,
+            },
+            {
+              step: '03',
+              label: 'Harness Open-Loop',
+              detail: 'wrk2 / k6 con rate fijo y CPU pinning',
+            },
+            {
+              step: '04',
+              label: 'RFD Ejecutable',
+              detail: 'ROI medido antes/después sin conjeturas',
+              highlight: true,
+            },
+          ],
+        },
+      },
+    ],
+    references: [
+      {
+        label: 'github.com/glastor-core/benchmarks',
+        href: 'https://github.com/glastor-core/benchmarks',
+        detail:
+          'Harness Docker reproducible (Rust Axum vs Go Gin vs Node.js Fastify vs Python FastAPI) con scripts k6/wrk.',
+      },
+      {
+        label: 'github.com/glastor-core/pii-veil · crates.io/crates/pii-veil',
+        href: 'https://github.com/glastor-core/pii-veil',
+        detail:
+          'Anonimizador PII reversible en Rust (165.68 µs con Criterion, reproducible vía cargo bench).',
+      },
+      {
+        label: 'github.com/glastor-core/hyper64 · crates.io/crates/hyper64',
+        href: 'https://github.com/glastor-core/hyper64',
+        detail: 'Motor Base64 SIMD #![no_std] zero-allocation (AVX-512 / AVX2 / ARM NEON).',
+      },
+    ],
+    checklist: [
+      'Medir siempre p50, p95, p99 y p99.9 con generador open-loop (wrk2 o k6 constant-arrival-rate).',
+      'Separar físicamente los núcleos del generador de carga y del servidor bajo prueba (taskset / cpuset).',
+      'Descartar los primeros 30 segundos de warm-up (JIT, pools de conexiones y cachés de CPU).',
+      'Registrar consumo de memoria RSS, número de pods requeridos y versión exacta del compilador.',
+      'Versionar los scripts de carga en Git para detectar regresiones de latencia en cada pull request.',
+    ],
+  },
+  {
+    id: 'reducir-costes-cloud-backend-rust',
+    rfdId: 'RFD-008',
+    title:
+      'Cómo reducir costes cloud (40–70%) en backends de alta carga migrando rutas críticas a Rust',
+    subtitle:
+      'Guía FinOps y arquitectónica para CTOs: dónde se va realmente el presupuesto de AWS/GCP/Kubernetes y cómo extraer el hot-path a Rust sin reescribir todo tu producto.',
+    excerpt:
+      'Metodología práctica para recortar facturas de cómputo en Kubernetes y APIs de alto tráfico migrando únicamente el 10–20% del código responsable del 80% de CPU y RAM.',
+    tech: 'rust',
+    pillar: 'migrar',
+    readTime: '8 min',
+    date: '20 Dic, 2026',
+    isoDate: '2026-12-20',
+    toolchain: 'Rust 1.85+ · Axum · Kubernetes · FinOps',
+    author: {
+      name: 'Andrés Antonio Cardoso',
+      role: 'Founder & Principal Rust Systems Architect — GLASTOR®',
+    },
+    tags: ['#FinOps', '#Costes-Cloud', '#Rust', '#Kubernetes'],
+    metrics: [
+      {
+        label: 'Ahorro en Cómputo',
+        value: '−45% a −70%',
+        detail: 'Menos vCPU y RAM en nodos EKS/GKE',
+      },
+      {
+        label: 'Reducción de Pods',
+        value: '4x a 8x',
+        detail: 'Mismo tráfico con binarios nativos',
+      },
+      {
+        label: 'Payback Migración',
+        value: '3–6 meses',
+        detail: 'Extrayendo solo el hot-path crítico',
+      },
+    ],
+    sections: [
+      {
+        id: 'donde-se-va-la-factura-cloud',
+        heading: '1. Por qué escalar horizontalmente Node.js o Python dispara tu factura cloud',
+        paragraphs: [
+          'Cuando una plataforma SaaS, fintech o pipeline de IA supera los cientos de miles de peticiones por minuto, la primera reacción suele ser añadir Redis, ajustar PgBouncer y subir el número de réplicas en Kubernetes (HPA). Eso alivia la base de datos, pero deja intacto el mayor sumidero de dinero: el sobrecoste de CPU y memoria del runtime de aplicación.',
+          'Cada pod de Node.js, Python o JVM consume entre 200 MB y 1.2 GB de RAM en reposo y necesita margen extra (headroom del 40–50%) para absorber pausas de Garbage Collection sin disparar OOMKills ni timeouts en el balanceador. Pagás literalmente por silicio ocioso para compensar la variabilidad del runtime.',
+        ],
+        callout: {
+          type: 'architecture',
+          title: 'Regla de Pareto en optimización cloud',
+          body: 'No hace falta reescribir tu monolito ni tu frontend. En más del 85% de los sistemas que auditamos, solo 2 o 3 endpoints (ingesta de eventos, proxies LLM/DLP, serialización masiva, WebSockets o motores de reglas) consumen entre el 65% y el 80% de toda la factura de cómputo.',
+        },
+      },
+      {
+        id: 'tabla-finops-comparativa',
+        heading: '2. Impacto económico real: comparativa de infraestructura mensual',
+        paragraphs: [
+          'A continuación mostramos el dimensionamiento equivalente para sostener una carga constante de 15.000 RPS con p99 < 15 ms en AWS EKS (instancias c7i.xlarge on-demand ~€128/mes c/u en eu-west-1, manteniendo redundancia Multi-AZ y 30% de margen de seguridad):',
+        ],
+        table: {
+          caption:
+            'Estimación FinOps comparativa para servicio crítico de ingesta/API a 15.000 RPS (Multi-AZ)',
+          headers: [
+            'Arquitectura',
+            'Pods activos',
+            'RAM total cluster',
+            'Nodos c7i.xlarge',
+            'Coste cómputo / mes',
+            'Ahorro anual vs base',
+          ],
+          rows: [
+            [
+              'Python (FastAPI / Gunicorn)',
+              '48 pods',
+              '~19.2 GB',
+              '16 nodos',
+              '~€2.048 / mes',
+              'Base (0%)',
+            ],
+            [
+              'Node.js (Fastify / Express)',
+              '24 pods',
+              '~6.0 GB',
+              '8 nodos',
+              '~€1.024 / mes',
+              '−€12.288 / año',
+            ],
+            ['Go (Gin)', '10 pods', '~1.2 GB', '4 nodos', '~€512 / mes', '−€18.432 / año'],
+            [
+              'Rust (Axum + Tokio)',
+              '4 pods',
+              '~120 MB',
+              '2 nodos (HA)',
+              '~€256 / mes',
+              '−€21.504 / año (−87%)',
+            ],
+          ],
+        },
+        bullets: [
+          'En entornos donde además se eliminan llamadas a APIs externas de pago (por ejemplo, reemplazar AWS Comprehend por pii-veil local en Rust), el ahorro directo en costes por millón de requests supera el 90%.',
+          'Los binarios Rust compilados en imágenes distroless de ~14 MB arrancan en < 100 ms (cold start), haciendo que el autoescalado en picos de tráfico sea casi instantáneo sin sobredimensionar nodos en reposo.',
+        ],
+      },
+      {
+        id: 'estrategia-extraccion-hot-path',
+        heading: '3. Cómo migrar el hot-path sin downtime (Patrón Strangler-Fig)',
+        paragraphs: [
+          'En lugar de congelar el roadmap de producto 6 meses, aislamos el cuello de botella detrás del Ingress o API Gateway existente y derivamos tráfico progresivamente (canary 5% → 25% → 100%) mientras comparamos latencia p99 y coste por vCPU en tiempo real:',
+        ],
+        diagram: {
+          title: 'Extracción Quirúrgica de Hot-Path a Rust',
+          subtitle: 'Mismo contrato OpenAPI/gRPC, cero paradas y rollback inmediato',
+          nodes: [
+            {
+              step: '01',
+              label: 'Profiling Coste',
+              detail: 'Top 3 rutas por CPU·s y GB·h en Kubernetes',
+            },
+            {
+              step: '02',
+              label: 'Sidecar / Servicio',
+              detail: 'Servicio Axum o crate FFI/PyO3/NAPI-RS',
+              highlight: true,
+            },
+            {
+              step: '03',
+              label: 'Shadow & Canary',
+              detail: 'Validación de paridad 1:1 en tráfico real',
+            },
+            {
+              step: '04',
+              label: 'Rightsizing K8s',
+              detail: 'Recorte de requests/limits y nodos EKS/GKE',
+              highlight: true,
+            },
+          ],
+        },
+        code: {
+          filename: 'k8s-rust-hotpath-limits.yaml',
+          language: 'yaml',
+          caption:
+            'Configuración típica de producción en Kubernetes para un microservicio Axum de alto tráfico',
+          code: `apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: glastor-ingest-rust
+spec:
+  replicas: 4
+  template:
+    spec:
+      containers:
+        - name: ingest
+          image: ghcr.io/glastor-core/ingest:v1.4.2-distroless
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "32Mi"
+            limits:
+              cpu: "1000m"
+              memory: "64Mi"
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8080`,
+        },
+      },
+      {
+        id: 'cuando-no-migrar',
+        heading: '4. Honestidad técnica: cuándo NO conviene migrar a Rust',
+        paragraphs: [
+          'En GLASTOR® rechazamos migraciones que no se pagan solas. Si tu factura mensual de cómputo es inferior a €1.500/mes o tu cuello de botella real es una consulta SQL sin índices en PostgreSQL, optimizar la base de datos te dará más retorno que cambiar de lenguaje. Rust brilla cuando el CPU, la memoria, la concurrencia masiva o la latencia p99 dominan tu coste operativo.',
+        ],
+      },
+    ],
+    references: [
+      {
+        label: 'github.com/glastor-core/benchmarks',
+        href: 'https://github.com/glastor-core/benchmarks',
+        detail: 'Código fuente y medición de consumo de CPU/RAM entre Rust, Go, Node.js y Python.',
+      },
+      {
+        label: 'github.com/glastor-core/byte-gauge',
+        href: 'https://github.com/glastor-core/byte-gauge',
+        detail:
+          'Auditor estático SIMD para verificar hardening y tamaño de binarios ELF/PE/Mach-O/Wasm en CI.',
+      },
+      {
+        label: 'Calculadora FinOps de ROI en glastor.es/servicios',
+        href: 'https://glastor.es/servicios',
+        detail:
+          'Simulador interactivo para estimar ahorro anual en infraestructura y payback de migración a Rust.',
+      },
+    ],
+    checklist: [
+      'Auditar qué 3 endpoints o workers consumen > 60% de los núcleos y RAM del clúster.',
+      'Descartar primero cuellos de botella de I/O puro (índices PostgreSQL, N+1, pooling).',
+      'Extraer únicamente el hot-path detrás del API Gateway o como extensión nativa (PyO3 / NAPI-RS).',
+      'Ajustar requests y limits de Kubernetes tras validar p99 en producción para materializar el ahorro.',
+      'Medir el coste por millón de peticiones antes y después del despliegue.',
+    ],
+  },
   {
     id: 'pii-veil-sub-millisecond-llm-anonymizer',
     rfdId: 'RFD-007',
