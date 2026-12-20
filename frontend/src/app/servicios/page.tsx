@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/ui/PageHero';
 import { TrustBar } from '@/components/ui/TrustBar';
-import { ROICalculator } from '@/components/ui/ROICalculator';
+import { RustRoiCalculator } from '@/components/sections/RustRoiCalculator';
 
 import { RustServicesSection } from '@/components/sections/RustServicesSection';
 import ServicesListSection from '@/components/sections/ServicesListSection';
@@ -19,10 +19,16 @@ export const metadata: Metadata = {
     canonical: 'https://glastor.es/servicios',
   },
   openGraph: {
+    type: 'website',
+    locale: 'es_ES',
+    siteName: 'Glastor',
     title: 'Servicios de Ingeniería en Rust & Auditoría 5 Días | Glastor',
     description:
       'Backends en Rust de latencia sub-milisegundo, migraciones zero-downtime, DLP para LLMs (pii-veil) y Auditoría de Arquitectura en 5 días.',
     url: 'https://glastor.es/servicios',
+    images: [
+      { url: '/images/glastor-logo.webp', width: 1200, height: 630, alt: 'Glastor Servicios Rust' },
+    ],
   },
 };
 
@@ -39,13 +45,15 @@ export default function Servicios() {
         }
         titleClass="text-[clamp(2.5rem,8vw,5rem)]"
         description="Construimos sistemas críticos que escalan, optimizamos infraestructura que cuesta demasiado, y migramos aplicaciones legacy a arquitecturas modernas en Rust."
-        ctaPrimary={{ text: 'Ver casos de éxito', href: '/proyectos' }}
-        ctaSecondary={{ text: 'Solicitar presupuesto', href: '#contacto' }}
-        visualElement={<ROICalculator />}
-        minHeight="min-h-150"
+        ctaPrimary={{ text: 'Auditoría Rust 5 Días (€2.500)', href: '#auditoria-5-dias' }}
+        ctaSecondary={{ text: 'Ver casos de éxito', href: '/proyectos' }}
+        minHeight="min-h-120"
       />
 
       <TrustBar variant="tech" />
+
+      {/* 1.5 Calculadora FinOps de ROI en Rust */}
+      <RustRoiCalculator />
 
       {/* 2. Catálogo General de Servicios */}
       <ServicesListSection />

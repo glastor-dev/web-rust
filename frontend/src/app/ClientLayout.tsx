@@ -29,17 +29,19 @@ const CookieConsentBanner = dynamic(
   { ssr: false },
 );
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 1000 * 30, // 30 segundos
-      refetchOnWindowFocus: false,
-      retry: 1, // Reducir reintentos para no saturar si hay error
-    },
-  },
-});
-
 export function ClientLayout({ children }: { children: React.ReactNode }) {
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            staleTime: 1000 * 30,
+            refetchOnWindowFocus: false,
+            retry: 1,
+          },
+        },
+      }),
+  );
   const pathname = usePathname();
   const [isIdle, setIsIdle] = useState(false);
 

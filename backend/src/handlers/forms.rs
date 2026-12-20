@@ -216,7 +216,29 @@ pub async fn send_arrepentimiento(
     State(state): State<Arc<AppState>>,
     Json(payload): Json<RevocationRequest>,
 ) -> Result<impl IntoResponse, AppError> {
-    info!("Received Arrepentimiento form from: {}", payload.email);
+    info!(
+        "Received Arrepentimiento form from: {}",
+        mask_email_for_log(&payload.email)
+    );
+
+    if !payload.declaration_accepted {
+        return Ok((
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "status": "error", "message": "Debe aceptar la declaración jurada" })),
+        )
+            .into_response());
+    }
+
+    if !is_valid_email(&payload.email)
+        || payload.order_id.trim().is_empty()
+        || payload.order_id.len() > 120
+    {
+        return Ok((
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "status": "error", "message": "Datos de solicitud inválidos" })),
+        )
+            .into_response());
+    }
 
     let is_human = verify_turnstile(
         &payload.turnstile_token,
@@ -232,12 +254,8 @@ pub async fn send_arrepentimiento(
             .into_response());
     }
 
-    if !payload.declaration_accepted {
-        return Ok((
-            StatusCode::BAD_REQUEST,
-            Json(json!({ "status": "error", "message": "Debe aceptar la declaración jurada" })),
-        )
-            .into_response());
+    if state.resend_api_key.trim().is_empty() {
+        return Err(AppError::InternalServerError);
     }
 
     let is_baja = payload.request_type.eq_ignore_ascii_case("baja");

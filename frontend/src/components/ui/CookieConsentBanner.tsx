@@ -81,7 +81,7 @@ const COPY = {
 
 export function CookieConsentBanner() {
   const pathname = usePathname();
-  const isEn = pathname === '/en';
+  const isEn = pathname === '/en' || pathname.startsWith('/en/');
   const t = COPY[isEn ? 'en' : 'es'];
   const [visible, setVisible] = useState(false);
 

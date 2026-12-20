@@ -44,8 +44,16 @@ export async function generateMetadata({ params }: EnglishArticlePageProps): Pro
       description: article.subtitle,
       type: 'article',
       locale: 'en_US',
+      siteName: 'Glastor',
       publishedTime: article.isoDate,
       url: `https://glastor.es/en/resources/${article.id}`,
+      images: [{ url: '/images/glastor-logo.webp', width: 1200, height: 630, alt: article.title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${article.rfdId}: ${article.title}`,
+      description: article.subtitle,
+      images: ['/images/glastor-logo.webp'],
     },
   };
 }
@@ -114,7 +122,7 @@ export default async function EnglishArticleDetailPage({ params }: EnglishArticl
   };
 
   return (
-    <main
+    <div
       lang="en"
       className="min-h-screen bg-[#050505] text-white pt-32 pb-24 px-6 md:px-12 selection:bg-brand selection:text-black"
     >
@@ -264,6 +272,6 @@ export default async function EnglishArticleDetailPage({ params }: EnglishArticl
           </Link>
         </section>
       </article>
-    </main>
+    </div>
   );
 }

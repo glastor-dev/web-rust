@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { toast } from 'sonner';
-import { captureClientException } from '@/providers/PostHogProvider';
+import { captureClientException, trackEvent } from '@/providers/PostHogProvider';
 import { SOWModal } from '@/components/ui/SOWModal';
 import { SOWTemplate } from '@/components/ui/SOWTemplate';
 import { ModuleGrid } from '@/components/sections/Configurador/ModuleGrid';
@@ -62,6 +62,11 @@ export default function Configurador() {
       // Descarga inmediata del documento PDF para el usuario (static-first, sin dependencia de backend)
       const safeCompanyName = data.company ? data.company.replace(/\s+/g, '_') : 'Glastor';
       pdf.save(`Glastor-Propuesta-${safeCompanyName}.pdf`);
+      const { selectedModuleIds, totalPrice } = useConfiguratorStore.getState();
+      trackEvent('sow_pdf_generated', {
+        module_count: selectedModuleIds.length,
+        total_eur: totalPrice,
+      });
 
       toast.success(
         'Propuesta técnica generada con éxito. Se descargó tu copia en PDF; puedes enviarla a founder@glastor.es si necesitas ajustar alcance.',

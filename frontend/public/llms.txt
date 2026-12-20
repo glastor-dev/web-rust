@@ -18,8 +18,8 @@
 - [pii-veil](https://crates.io/crates/pii-veil) ([Demo WASM](https://pii-veil.glastor.es) · [GitHub](https://github.com/glastor-core/pii-veil)): Anonimizador reversible de PII y secretos en Rust para LLMs, agentes MCP y streams SSE (165 µs · ~212x más rápido que Microsoft Presidio).
 - [hyper64](https://crates.io/crates/hyper64): Motor Base64 SIMD zero-allocation (`#![no_std]`, AVX-512 / ARM NEON, 10–25 GiB/s).
 - [byte-gauge](https://crates.io/crates/byte-gauge): Auditor estático SIMD para binarios ELF/PE/Mach-O/Wasm con hardening `checksec`, SBOM CycloneDX 1.5 y SARIF.
-- [glastor-aria-core](https://crates.io/crates/glastor-aria-core): Primitivas determinísticas de accesibilidad WAI-ARIA 1.2 en Rust puro sin dependencias Node.
-- [spec-stream](https://github.com/glastor-core/spec-stream): Streaming determinístico y validación de contratos para pipelines de ingeniería.
+- [glastor-aria-core](https://crates.io/crates/glastor-aria-core): Primitivas deterministas de accesibilidad WAI-ARIA 1.2 en Rust puro sin dependencias Node.
+- [spec-stream](https://github.com/glastor-core/spec-stream): Streaming determinista y validación de contratos para pipelines de ingeniería.
 - [Harness Reproducible de Benchmarks (k6 / wrk / Docker)](https://github.com/glastor-core/benchmarks): Comparativa apples-to-apples entre Rust (Axum), Go (Gin), Node.js (Fastify) y Python (FastAPI).
 
 ## RFDs y Deep-Dives Técnicos (/recursos · RSS)
@@ -31,6 +31,12 @@
 - [RFD-004: Optimizando SQLx y PostgreSQL para 100k RPS](https://glastor.es/recursos/postgresql-rust-sqlx)
 - [RFD-005: WebSockets a escala masiva con Tokio + Axum](https://glastor.es/recursos/rust-websockets)
 - [RFD-006: Patrones para migrar Oracle/ERP Legacy con Strangler Fig](https://glastor.es/recursos/legacy-migration)
+
+## English Engineering RFDs (/en/resources)
+- [English RFD Hub](https://glastor.es/en/resources)
+- [RFD-007 (EN): 165 µs Reversible PII Anonymizer for LLMs & MCP in Rust](https://glastor.es/en/resources/pii-veil-sub-millisecond-llm-anonymizer)
+- [RFD-006 (EN): Zero-Downtime Strangler-Fig Migration from Node.js / Python to Rust](https://glastor.es/en/resources/legacy-migration)
+- [RFD-002 (EN): 15 MB Distroless Rust Docker Images & Supply-Chain Hardening](https://glastor.es/en/resources/docker-optimization)
 
 ## Contacto Directo de Ingeniería (Sin Comerciales)
 - Email directo del fundador: founder@glastor.es

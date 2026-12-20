@@ -20,22 +20,28 @@ export function AnimatedCounter({
   prefix = '',
   decimals = 0,
 }: AnimatedCounterProps) {
-  // Use framer-motion's useInView for reliable triggering (works with Lenis)
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true });
+  const hasAnimated = useRef(false);
 
-  // Set initial value to 0 for animation, but if JS fails it would render `from`.
-  // Actually, we bind the motion value to `from` initially.
-  const count = useMotionValue(from);
+  // Initialize at `to` so SSR HTML, crawlers, and reduced-motion users always see real metrics (never 0+)
+  const count = useMotionValue(to);
   const rounded = useTransform(count, (latest) => `${prefix}${latest.toFixed(decimals)}${suffix}`);
 
   useEffect(() => {
-    if (isInView) {
-      animate(count, to, { duration, ease: 'easeOut' });
-    }
-  }, [count, isInView, to, duration]);
+    if (!isInView || hasAnimated.current) return;
+    hasAnimated.current = true;
 
-  // Si no hay javascript, esto idealmente se renderizaría en el servidor, pero al ser un componente cliente,
-  // el initial state de count es `from`. Para SEO y evitar el 0 estancado, nos aseguramos que isInView detone la animación.
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      count.set(to);
+      return;
+    }
+
+    count.set(from);
+    const controls = animate(count, to, { duration, ease: 'easeOut' });
+    return () => controls.stop();
+  }, [count, isInView, from, to, duration]);
+
   return <motion.span ref={ref}>{rounded}</motion.span>;
 }

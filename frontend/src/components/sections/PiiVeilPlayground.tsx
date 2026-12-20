@@ -256,7 +256,20 @@ export function PiiVeilPlayground({ lang = 'es' }: PiiVeilPlaygroundProps) {
               </div>
 
               <div className="w-full min-h-[118px] bg-[#050505] border border-brand/25 p-4 font-mono text-xs md:text-sm text-white leading-relaxed whitespace-pre-wrap break-words">
-                {displayedOutput}
+                {showRestored
+                  ? displayedOutput
+                  : displayedOutput.split(/(\[[A-Z_]+_\d+\])/g).map((part, idx) =>
+                      /^\[[A-Z_]+_\d+\]$/.test(part) ? (
+                        <span
+                          key={`${part}-${idx}`}
+                          className="inline-block px-1 py-0.5 mx-0.5 bg-brand/15 border border-brand/40 text-brand font-bold"
+                        >
+                          {part}
+                        </span>
+                      ) : (
+                        <span key={`txt-${idx}`}>{part}</span>
+                      ),
+                    )}
               </div>
             </div>
           </div>

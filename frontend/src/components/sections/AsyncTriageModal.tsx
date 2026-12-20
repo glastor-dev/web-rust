@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Copy, Mail, MaterialIcon, ShieldCheck } from '@/components/ui/Icon';
+import { trackEvent } from '@/providers/PostHogProvider';
 
 interface AsyncTriageModalProps {
   open: boolean;
@@ -108,6 +109,7 @@ export function AsyncTriageModal({
         `Para: founder@glastor.es\nAsunto: ${subject}\n\n${body}`,
       );
       setCopied(true);
+      trackEvent('async_triage_channel_selected', { channel: 'copy', needs_nda: needsNda, lang });
       setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(false);
@@ -238,6 +240,13 @@ export function AsyncTriageModal({
                     href={gmailUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent('async_triage_channel_selected', {
+                        channel: 'gmail',
+                        needs_nda: needsNda,
+                        lang,
+                      })
+                    }
                     className="h-12 px-4 bg-brand text-black hover:bg-white font-mono text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
                   >
                     <Mail className="w-4 h-4 shrink-0" />
@@ -248,6 +257,13 @@ export function AsyncTriageModal({
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent('async_triage_channel_selected', {
+                        channel: 'whatsapp',
+                        needs_nda: needsNda,
+                        lang,
+                      })
+                    }
                     className="h-12 px-4 border border-brand/50 bg-brand/10 text-brand hover:bg-brand hover:text-black font-mono text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
                   >
                     <MaterialIcon name="chat_bubble" className="w-4 h-4 shrink-0" />

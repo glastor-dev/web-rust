@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Turnstile } from '@marsidev/react-turnstile';
 import { motion, AnimatePresence } from 'motion/react';
 import { X } from '@/components/ui/Icon';
@@ -29,6 +29,15 @@ export function SOWModal({ isOpen, onClose, onSubmit, isGenerating }: SOWModalPr
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !isGenerating) onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, isGenerating, onClose]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -61,12 +70,16 @@ export function SOWModal({ isOpen, onClose, onSubmit, isGenerating }: SOWModalPr
           role="dialog"
           aria-modal="true"
           aria-labelledby="sow-modal-title"
+          onClick={() => {
+            if (!isGenerating) onClose();
+          }}
           className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            onClick={(e) => e.stopPropagation()}
             className="bg-[#050505] border border-brand/30 w-full max-w-md p-8 relative shadow-[0_0_50px_rgba(0,255,102,0.1)]"
           >
             <button
@@ -86,8 +99,8 @@ export function SOWModal({ isOpen, onClose, onSubmit, isGenerating }: SOWModalPr
               ESTIMACIÓN <span className="text-brand">TÉCNICA</span>
             </h3>
             <p className="text-zinc-400 text-sm mb-8 font-mono">
-              Generaremos el presupuesto técnico en PDF y lo enviaremos a tu correo. Cero spam
-              corporativo, promesa.
+              Generamos tu Statement of Work (SOW) técnico en PDF al instante para descarga directa
+              y revisión interna con tu equipo.
             </p>
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -106,7 +119,7 @@ export function SOWModal({ isOpen, onClose, onSubmit, isGenerating }: SOWModalPr
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className={`w-full bg-black border ${errors.name ? 'border-red-500' : 'border-white/10'} p-3 text-white focus:outline-none focus:border-brand transition-colors font-mono text-sm`}
-                  placeholder="Ej: Elon Musk"
+                  placeholder="Ej: Martín Gómez"
                 />
                 {errors.name && (
                   <span className="text-red-500 text-xs mt-1 block">{errors.name}</span>
@@ -128,7 +141,7 @@ export function SOWModal({ isOpen, onClose, onSubmit, isGenerating }: SOWModalPr
                   value={formData.company}
                   onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                   className={`w-full bg-black border ${errors.company ? 'border-red-500' : 'border-white/10'} p-3 text-white focus:outline-none focus:border-brand transition-colors font-mono text-sm`}
-                  placeholder="Ej: SpaceX"
+                  placeholder="Ej: Acme Fintech S.A."
                 />
                 {errors.company && (
                   <span className="text-red-500 text-xs mt-1 block">{errors.company}</span>
@@ -150,7 +163,7 @@ export function SOWModal({ isOpen, onClose, onSubmit, isGenerating }: SOWModalPr
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className={`w-full bg-black border ${errors.email ? 'border-red-500' : 'border-white/10'} p-3 text-white focus:outline-none focus:border-brand transition-colors font-mono text-sm`}
-                  placeholder="elon@spacex.com"
+                  placeholder="cto@empresa.com"
                 />
                 {errors.email && (
                   <span className="text-red-500 text-xs mt-1 block">{errors.email}</span>
@@ -161,6 +174,8 @@ export function SOWModal({ isOpen, onClose, onSubmit, isGenerating }: SOWModalPr
                 <Turnstile
                   siteKey={turnstileSiteKey}
                   onSuccess={(token) => setTurnstileToken(token)}
+                  onExpire={() => setTurnstileToken(null)}
+                  onError={() => setTurnstileToken(null)}
                   options={{ theme: 'dark' }}
                 />
                 {errors.turnstile && (
@@ -175,7 +190,7 @@ export function SOWModal({ isOpen, onClose, onSubmit, isGenerating }: SOWModalPr
                 }
                 className="w-full mt-4 h-14 bg-brand text-black hover:bg-white transition-colors uppercase tracking-wider font-bold rounded-sm disabled:opacity-50 disabled:pointer-events-none"
               >
-                {isGenerating ? 'GENERANDO PDF Y ENVIANDO...' : 'ENVIAR ESTIMACIÓN AL CORREO'}
+                {isGenerating ? 'GENERANDO SOW PDF...' : 'DESCARGAR PROPUESTA SOW PDF'}
               </button>
             </form>
           </motion.div>

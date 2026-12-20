@@ -15,10 +15,16 @@ export const metadata: Metadata = {
     canonical: 'https://glastor.es/nosotros',
   },
   openGraph: {
+    type: 'website',
+    locale: 'es_ES',
+    siteName: 'Glastor',
     title: 'Nosotros & Liderazgo Técnico Directo | Glastor',
     description:
       'Boutique de ingeniería Rust liderada directamente por el fundador desde 2010. Sin intermediarios ni delegación a juniors.',
     url: 'https://glastor.es/nosotros',
+    images: [
+      { url: '/images/glastor-logo.webp', width: 1200, height: 630, alt: 'Glastor Nosotros' },
+    ],
   },
 };
 

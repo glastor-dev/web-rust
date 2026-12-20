@@ -1,5 +1,3 @@
-'use client';
-
 import Link from 'next/link';
 import { ArrowUpRight } from '@/components/ui/Icon';
 
@@ -9,6 +7,7 @@ const NAVIGATION_LINKS = [
   { label: 'Proyectos', href: '/proyectos' },
   { label: 'Nosotros', href: '/nosotros' },
   { label: 'Configurador B2B', href: '/arquitectura' },
+  { label: 'English (EN)', href: '/en' },
 ];
 
 const RESOURCE_LINKS = [
@@ -17,17 +16,16 @@ const RESOURCE_LINKS = [
     href: 'https://github.com/glastor-core',
     external: true,
   },
+  { label: 'Todos los RFDs (/recursos)', href: '/recursos' },
+  { label: 'English RFDs (/en/resources)', href: '/en/resources' },
   { label: 'Ecosistema Rust', href: '/recursos?tech=rust' },
   { label: 'Docker & Microservicios', href: '/recursos?tech=docker' },
-  { label: 'Kubernetes & Clústeres', href: '/recursos?tech=kubernetes' },
-  { label: 'PostgreSQL & Persistencia', href: '/recursos?tech=postgresql' },
   { label: 'Portal Legal', href: '/legales' },
 ];
 
 export function FooterNav() {
   return (
     <nav aria-label="Navegación del pie de página" className="contents">
-      {/* Columna 1: Navegación Principal */}
       <div>
         <p className="text-xs font-bold text-white tracking-widest uppercase mb-5">
           Ingeniería & Soluciones
@@ -46,7 +44,6 @@ export function FooterNav() {
         </ul>
       </div>
 
-      {/* Columna 2: Recursos Técnicos & Stack */}
       <div>
         <p className="text-xs font-bold text-white tracking-widest uppercase mb-5">
           Stack & Recursos

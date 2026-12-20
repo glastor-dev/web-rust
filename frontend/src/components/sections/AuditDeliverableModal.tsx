@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { CheckCircle2, MaterialIcon, ShieldCheck } from '@/components/ui/Icon';
+import { trackEvent } from '@/providers/PostHogProvider';
 
 interface AuditDeliverableModalProps {
   open: boolean;
@@ -265,7 +266,10 @@ export function AuditDeliverableModal({ open, onClose, lang = 'es' }: AuditDeliv
                     role="tab"
                     aria-selected={isActive}
                     aria-controls={`audit-panel-${tab.id}`}
-                    onClick={() => setActiveTab(tab.id)}
+                    onClick={() => {
+                      setActiveTab(tab.id);
+                      trackEvent('audit_sample_tab_viewed', { tab: tab.id, lang });
+                    }}
                     className={`px-4 py-3.5 font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 border-b-2 transition-colors cursor-pointer ${
                       isActive
                         ? 'border-brand text-brand bg-brand/5 font-bold'
@@ -291,20 +295,24 @@ export function AuditDeliverableModal({ open, onClose, lang = 'es' }: AuditDeliv
                   <div className="overflow-x-auto border border-white/10">
                     <table className="w-full text-left border-collapse">
                       <thead>
-                        <tr className="border-b border-white/10 bg-[#0a0a0a] font-mono text-[11px] uppercase tracking-widest text-zinc-400">
-                          <th className="p-3.5">{t.tableHeaders.metric}</th>
-                          <th className="p-3.5">{t.tableHeaders.before}</th>
-                          <th className="p-3.5">{t.tableHeaders.after}</th>
-                          <th className="p-3.5 text-right">{t.tableHeaders.impact}</th>
+                        <tr className="border-b border-white/10 bg-[#0a0a0a] font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-zinc-400">
+                          <th className="p-2.5 sm:p-3.5">{t.tableHeaders.metric}</th>
+                          <th className="p-2.5 sm:p-3.5">{t.tableHeaders.before}</th>
+                          <th className="p-2.5 sm:p-3.5">{t.tableHeaders.after}</th>
+                          <th className="p-2.5 sm:p-3.5 text-right">{t.tableHeaders.impact}</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-white/10 text-sm">
+                      <tbody className="divide-y divide-white/10 text-xs sm:text-sm">
                         {t.latencyMetrics.map((row) => (
                           <tr key={row.metric} className="hover:bg-white/[0.02]">
-                            <td className="p-3.5 font-medium text-white">{row.metric}</td>
-                            <td className="p-3.5 font-mono text-zinc-400">{row.before}</td>
-                            <td className="p-3.5 font-mono text-brand font-bold">{row.after}</td>
-                            <td className="p-3.5 font-mono text-right text-brand">{row.delta}</td>
+                            <td className="p-2.5 sm:p-3.5 font-medium text-white">{row.metric}</td>
+                            <td className="p-2.5 sm:p-3.5 font-mono text-zinc-400">{row.before}</td>
+                            <td className="p-2.5 sm:p-3.5 font-mono text-brand font-bold">
+                              {row.after}
+                            </td>
+                            <td className="p-2.5 sm:p-3.5 font-mono text-right text-brand whitespace-nowrap">
+                              {row.delta}
+                            </td>
                           </tr>
                         ))}
                       </tbody>

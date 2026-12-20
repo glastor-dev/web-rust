@@ -1,52 +1,9 @@
-'use client';
-
-import { useState, useEffect } from 'react';
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowRight01Icon } from '@/components/ui/Icon';
-
 import { ClientMarquee } from './ui/ClientMarquee';
-
-const DataOrb = dynamic(() => import('./ui/DataOrb').then((mod) => mod.DataOrb), {
-  ssr: false,
-  loading: () => (
-    <div className="w-full h-full flex items-center justify-center text-brand/50 font-mono text-sm animate-pulse">
-      Iniciando WebGL...
-    </div>
-  ),
-});
+import { HeroTelemetryPanel } from './ui/HeroTelemetryPanel';
 
 export default function HeroSection() {
-  const [showDesktopOrb, setShowDesktopOrb] = useState(false);
-
-  useEffect(() => {
-    const mqDesktop = window.matchMedia('(min-width: 1024px)');
-    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    if (!mqDesktop.matches || mqReduced.matches) return;
-
-    // Mount WebGL 3D orb only after first real user interaction on desktop
-    // so initial paint, LCP, and TBT remain near-zero.
-    const activate = () => {
-      if (mqDesktop.matches && !mqReduced.matches) {
-        setShowDesktopOrb(true);
-      }
-    };
-
-    window.addEventListener('pointermove', activate, { once: true, passive: true });
-    window.addEventListener('pointerdown', activate, { once: true, passive: true });
-    window.addEventListener('scroll', activate, { once: true, passive: true });
-    window.addEventListener('keydown', activate, { once: true, passive: true });
-
-    return () => {
-      window.removeEventListener('pointermove', activate);
-      window.removeEventListener('pointerdown', activate);
-      window.removeEventListener('scroll', activate);
-      window.removeEventListener('keydown', activate);
-    };
-  }, []);
-
   // Constante para el titular
   const headlineParts = ['Desarrollo de', 'Backend en Rust'];
 
@@ -74,11 +31,10 @@ export default function HeroSection() {
         {/* Left Column: Text & CTA — painted immediately at opacity: 1 for sub-second LCP */}
         <div className="text-left">
           <h1 className="text-fluid-display font-extrabold tracking-tight text-zinc-100 leading-[1.1]">
-            {headlineParts.map((part, index) => (
-              <span key={part} className="block">
-                {index === 1 ? <span className="text-brand">{part}</span> : part}
-              </span>
-            ))}
+            <span className="block">{headlineParts[0]} </span>
+            <span className="block">
+              <span className="text-brand">{headlineParts[1]}</span>
+            </span>
           </h1>
 
           <p className="mt-6 text-xl text-zinc-300 max-w-xl font-sans leading-relaxed">
@@ -102,12 +58,6 @@ export default function HeroSection() {
             >
               Ver proyectos
             </Link>
-            <Link
-              href="/recursos"
-              className="inline-flex items-center justify-center px-8 py-4 text-sm font-bold uppercase tracking-widest bg-transparent border border-white/20 text-white hover:border-brand hover:text-brand hover:shadow-[0_0_20px_rgba(0,255,102,0.2)] hover:bg-brand/5 backdrop-blur-sm transition-all duration-300"
-            >
-              Recursos técnicos
-            </Link>
           </div>
 
           <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center gap-6 border-t border-white/10 pt-6">
@@ -126,8 +76,8 @@ export default function HeroSection() {
                 <span>@glastor-core (OSS)</span>
               </a>
               <div
-                className="block opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-pointer text-white"
-                title="AWS Advanced Partner"
+                className="block opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 text-white"
+                title="AWS Cloud Infrastructure"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -152,8 +102,8 @@ export default function HeroSection() {
                 </svg>
               </div>
               <div
-                className="block opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-pointer text-white"
-                title="Certificación Tecnológica"
+                className="block opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 text-white"
+                title="Docker Distroless Containers"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -165,7 +115,7 @@ export default function HeroSection() {
                 </svg>
               </div>
               <div
-                className="block opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-pointer text-white"
+                className="block opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 text-white"
                 title="GitKraken"
               >
                 <svg
@@ -180,8 +130,8 @@ export default function HeroSection() {
                 </svg>
               </div>
               <div
-                className="block opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-pointer text-white"
-                title="Partner Alliance"
+                className="block opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 text-white"
+                title="Rust Systems Engineering"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -199,30 +149,15 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Right Column: WebGL Interactive Orb or Static Logo */}
-        <div className="relative w-full h-[320px] sm:h-[400px] lg:h-[620px] flex items-center justify-center">
-          {/* Subtle Glow behind the Orb */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] bg-brand/10 blur-[100px] rounded-full transform-gpu pointer-events-none z-0" />
-
-          {showDesktopOrb ? (
-            <div className="w-full h-full relative z-10 cursor-grab active:cursor-grabbing">
-              <DataOrb />
-            </div>
-          ) : (
-            <div className="relative z-10 w-[45vw] min-w-30 max-w-50 aspect-square flex items-center justify-center">
-              <div className="w-full h-full relative drop-shadow-[0_0_20px_rgba(0,255,102,0.28)]">
-                <Image
-                  src="/images/isologo-copm.webp"
-                  alt="Glastor"
-                  fill
-                  priority
-                  quality={60}
-                  sizes="(max-width: 768px) 200px, 200px"
-                  className="object-contain opacity-90"
-                />
-              </div>
-            </div>
-          )}
+        {/* Right Column: Interactive Dual-Core Systems Telemetry HUD */}
+        <div className="relative w-full flex items-center justify-center">
+          <div
+            aria-hidden="true"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-brand/10 blur-[110px] rounded-full pointer-events-none z-0"
+          />
+          <div className="relative z-10 w-full max-w-xl">
+            <HeroTelemetryPanel />
+          </div>
         </div>
       </div>
 

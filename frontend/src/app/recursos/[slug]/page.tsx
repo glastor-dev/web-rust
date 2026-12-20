@@ -136,7 +136,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-[#050505] pt-28 sm:pt-36 pb-24 selection:bg-brand selection:text-black">
+    <div className="min-h-screen bg-[#050505] pt-28 sm:pt-36 pb-24 selection:bg-brand selection:text-black">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -412,6 +412,6 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
       <div className="mt-24">
         <FinalCTA />
       </div>
-    </main>
+    </div>
   );
 }

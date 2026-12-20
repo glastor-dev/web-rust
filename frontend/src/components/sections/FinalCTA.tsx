@@ -21,7 +21,7 @@ export function FinalCTA() {
             ¿Listo para Construir Algo <span className="text-brand">Inquebrantable?</span>
           </h2>
           <p className="text-zinc-400 text-lg md:text-xl font-light mb-12">
-            Cuéntanos tu proyecto y te daremos una estimación técnica en 48 horas. Sin compromiso.
+            Cuéntanos tu proyecto y te daremos una estimación técnica en 24 horas. Sin compromiso.
             Sin comerciales. Hablarás directamente con ingenieros.
           </p>
         </motion.div>
@@ -38,7 +38,11 @@ export function FinalCTA() {
             variant="default"
             className="h-12 px-6 sm:px-7 text-xs sm:text-sm font-bold uppercase tracking-widest rounded-none w-full sm:w-auto flex items-center justify-center gap-2.5 shadow-[0_0_20px_rgba(0,255,102,0.18)] hover:shadow-[0_0_28px_rgba(0,255,102,0.32)] hover:scale-[1.02] active:scale-[0.98] transition-all"
           >
-            <a href="https://cal.com/glastor" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://cal.com/glastor?utm_source=glastor&utm_medium=web&utm_content=final_cta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Calendar className="w-4 h-4" aria-hidden="true" /> Agendar Discovery (20 min)
             </a>
           </Button>

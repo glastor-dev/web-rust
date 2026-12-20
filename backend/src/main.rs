@@ -63,7 +63,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     let frontend_url = env::var("FRONTEND_URL").unwrap_or_else(|_| default_frontend.to_string());
 
-    let mut allowed_origins = vec![frontend_url.parse::<HeaderValue>().unwrap()];
+    let parsed_frontend = frontend_url
+        .parse::<HeaderValue>()
+        .map_err(|err| format!("Invalid FRONTEND_URL header value '{frontend_url}': {err}"))?;
+    let mut allowed_origins = vec![parsed_frontend];
     if cfg!(debug_assertions) {
         if let Ok(local_next) = "http://localhost:3000".parse::<HeaderValue>() {
             allowed_origins.push(local_next);
@@ -84,7 +87,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .per_second(2)
             .burst_size(10)
             .finish()
-            .unwrap(),
+            .ok_or("Failed to build tower_governor rate-limit configuration")?,
     );
 
     let app = Router::new()

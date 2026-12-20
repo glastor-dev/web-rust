@@ -18,7 +18,7 @@ export default function GlobalError({ error, reset }: ErrorPageProps) {
   }, [error]);
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white flex items-center justify-center px-6 py-24">
+    <div className="min-h-screen bg-[#050505] text-white flex items-center justify-center px-6 py-24">
       <div className="max-w-xl w-full border border-white/15 bg-zinc-950/90 p-8 md:p-10">
         <p className="text-xs font-mono uppercase tracking-widest text-brand mb-3">
           FAULT ISOLATION · RUNTIME RECOVERY
@@ -51,6 +51,6 @@ export default function GlobalError({ error, reset }: ErrorPageProps) {
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

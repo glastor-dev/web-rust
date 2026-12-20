@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Mail, MaterialIcon } from '@/components/ui/Icon';
 import { AsyncTriageModal } from './AsyncTriageModal';
+import { trackEvent } from '@/providers/PostHogProvider';
 
 interface RustRoiCalculatorProps {
   lang?: 'es' | 'en';
@@ -154,7 +155,10 @@ export function RustRoiCalculator({ lang = 'es' }: RustRoiCalculatorProps) {
                   <button
                     key={id}
                     type="button"
-                    onClick={() => setStack(id)}
+                    onClick={() => {
+                      setStack(id);
+                      trackEvent('roi_calculator_updated', { stack: id, lang });
+                    }}
                     aria-pressed={active}
                     className={`p-3.5 text-left border font-mono text-xs transition-colors cursor-pointer ${
                       active
@@ -284,7 +288,15 @@ export function RustRoiCalculator({ lang = 'es' }: RustRoiCalculatorProps) {
 
           <button
             type="button"
-            onClick={() => setTriageOpen(true)}
+            onClick={() => {
+              trackEvent('async_triage_opened', {
+                source: 'roi_calculator',
+                stack,
+                annual_saving_eur: metrics.annualSavings,
+                lang,
+              });
+              setTriageOpen(true);
+            }}
             className="w-full h-12 px-5 bg-brand text-black hover:bg-white font-mono text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 text-center cursor-pointer"
           >
             <Mail className="w-4 h-4 shrink-0" />

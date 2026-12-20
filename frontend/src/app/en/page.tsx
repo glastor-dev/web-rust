@@ -29,10 +29,10 @@ const RustAuditOfferSection = dynamic(() =>
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Glastor | Rust Systems Engineering Boutique & Creators of @glastor-core',
+    absolute: 'Glastor | Rust Systems Engineering & Cloud Optimization',
   },
   description:
-    'Independent Rust software engineering consultancy based in Buenos Aires (Remote Global — EU / US / LATAM). Creators of @glastor-core: sub-millisecond backends, SIMD engines (hyper64), LLM PII redaction (pii-veil), and mission-critical migrations.',
+    'Independent Rust backend consultancy (EU / US / LATAM). Cut cloud bills up to 76%, eliminate p99 spikes, and ship AI privacy (pii-veil).',
   alternates: {
     canonical: 'https://glastor.es/en',
     languages: {
@@ -49,6 +49,21 @@ export const metadata: Metadata = {
     description:
       'Dual-Core Architecture: verifiable open-source Rust crates on crates.io and mission-critical B2B backend engineering.',
     siteName: 'Glastor',
+    images: [
+      {
+        url: '/images/glastor-logo.webp',
+        width: 1200,
+        height: 630,
+        alt: 'Glastor — Rust Systems Engineering Boutique',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Glastor | Rust Systems Engineering & @glastor-core',
+    description:
+      'Sub-millisecond Rust backends, 165 µs LLM PII redaction (pii-veil), and 5-day fixed-price architecture audits.',
+    images: ['/images/glastor-logo.webp'],
   },
 };
 

@@ -67,7 +67,8 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: '/favicon/favicon.ico',
+    icon: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
   },
 };
 
@@ -174,7 +175,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           title="GLASTOR® RFDs & Ingeniería Rust"
           href="https://glastor.es/rss.xml"
         />
-        <link rel="preconnect" href="https://us.i.posthog.com" />
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <SEO />
       </head>

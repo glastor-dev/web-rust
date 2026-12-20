@@ -21,12 +21,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ({ route, priority, changeFrequency }) => {
       const alternates =
         route === '/' || route === '/en'
-          ? { languages: { es: `${baseUrl}/`, en: `${baseUrl}/en` } }
+          ? { languages: { es: `${baseUrl}/`, en: `${baseUrl}/en`, 'x-default': `${baseUrl}/` } }
           : route === '/recursos' || route === '/en/resources'
             ? {
                 languages: {
                   es: `${baseUrl}/recursos`,
                   en: `${baseUrl}/en/resources`,
+                  'x-default': `${baseUrl}/recursos`,
                 },
               }
             : undefined;
@@ -56,6 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
               languages: {
                 es: `${baseUrl}/recursos/${article.id}`,
                 en: `${baseUrl}/en/resources/${enId}`,
+                'x-default': `${baseUrl}/recursos/${article.id}`,
               },
             },
           }
@@ -72,6 +74,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       languages: {
         en: `${baseUrl}/en/resources/${article.id}`,
         es: `${baseUrl}/recursos/${article.esSlug}`,
+        'x-default': `${baseUrl}/recursos/${article.esSlug}`,
       },
     },
   }));

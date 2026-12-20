@@ -1,87 +1,109 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { COOKIE_CONSENT_EVENT, readCookieConsent } from '@/components/ui/CookieConsentBanner';
+
+let posthogInstance: typeof import('posthog-js').default | null = null;
+let initPromise: Promise<typeof import('posthog-js').default | null> | null = null;
 
 function hasAnalyticsConsent(): boolean {
   return readCookieConsent() === 'analytics';
 }
 
-export function captureClientException(error: unknown, context?: Record<string, unknown>): void {
-  const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
-  if (!hasAnalyticsConsent() || !posthogKey || posthogKey === 'phc_dummy_key') {
-    return;
+function getValidPostHogKey(): string | null {
+  const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+  if (!key || key === 'phc_dummy_key') return null;
+  return key;
+}
+
+async function ensurePostHog(): Promise<typeof import('posthog-js').default | null> {
+  if (typeof window === 'undefined') return null;
+  const key = getValidPostHogKey();
+  if (!key || !hasAnalyticsConsent()) return null;
+
+  if (posthogInstance) {
+    posthogInstance.opt_in_capturing();
+    return posthogInstance;
   }
-  import('posthog-js')
-    .then(({ default: posthog }) => {
-      if (typeof posthog.captureException === 'function') {
-        posthog.captureException(error, context);
-      }
-    })
-    .catch(() => {
-      // Non-blocking telemetry
-    });
+
+  if (!initPromise) {
+    initPromise = import('posthog-js')
+      .then(({ default: posthog }) => {
+        posthog.init(key, {
+          api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com',
+          person_profiles: 'identified_only',
+          autocapture: false,
+          disable_session_recording: true,
+          capture_pageview: false,
+          capture_pageleave: true,
+          capture_exceptions: {
+            capture_unhandled_errors: true,
+            capture_unhandled_rejections: true,
+            capture_console_errors: false,
+          },
+        });
+        posthogInstance = posthog;
+        if (!hasAnalyticsConsent()) {
+          posthog.opt_out_capturing();
+          posthog.reset();
+          return null;
+        }
+        return posthog;
+      })
+      .catch(() => {
+        initPromise = null;
+        return null;
+      });
+  }
+
+  return initPromise;
+}
+
+export function trackEvent(event: string, properties?: Record<string, unknown>): void {
+  if (!hasAnalyticsConsent() || !getValidPostHogKey()) return;
+  void ensurePostHog().then((ph) => {
+    if (ph && hasAnalyticsConsent()) {
+      ph.capture(event, properties);
+    }
+  });
+}
+
+export function captureClientException(error: unknown, context?: Record<string, unknown>): void {
+  if (!hasAnalyticsConsent() || !getValidPostHogKey()) return;
+  void ensurePostHog().then((ph) => {
+    if (ph && hasAnalyticsConsent() && typeof ph.captureException === 'function') {
+      ph.captureException(error, context);
+    }
+  });
 }
 
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+
   useEffect(() => {
-    const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
-    if (typeof window === 'undefined' || !posthogKey || posthogKey === 'phc_dummy_key') {
-      return;
-    }
-
-    let initialized = false;
-    let posthogInstance: typeof import('posthog-js').default | null = null;
-
-    const syncPostHogWithConsent = () => {
-      const consented = hasAnalyticsConsent();
-
-      if (!consented) {
+    const syncConsent = () => {
+      if (!hasAnalyticsConsent()) {
         if (posthogInstance) {
           posthogInstance.opt_out_capturing();
           posthogInstance.reset();
         }
         return;
       }
-
-      if (initialized) {
-        if (posthogInstance) {
-          posthogInstance.opt_in_capturing();
-        }
-        return;
-      }
-
-      initialized = true;
-      import('posthog-js')
-        .then((posthogModule) => {
-          const posthog = posthogModule.default;
-          posthogInstance = posthog;
-          posthog.init(posthogKey, {
-            api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com',
-            person_profiles: 'identified_only',
-            capture_pageview: false,
-            capture_pageleave: true,
-            capture_exceptions: {
-              capture_unhandled_errors: true,
-              capture_unhandled_rejections: true,
-              capture_console_errors: false,
-            },
+      void ensurePostHog().then((ph) => {
+        if (ph && hasAnalyticsConsent()) {
+          ph.capture('$pageview', {
+            $current_url: window.location.href,
+            lang: pathname.startsWith('/en') ? 'en' : 'es',
           });
-          if (!hasAnalyticsConsent()) {
-            posthog.opt_out_capturing();
-            posthog.reset();
-          }
-        })
-        .catch((err) => {
-          initialized = false;
-          console.debug('Failed to load PostHog', err);
-        });
+        }
+      });
     };
 
-    syncPostHogWithConsent();
-    window.addEventListener(COOKIE_CONSENT_EVENT, syncPostHogWithConsent);
-    return () => window.removeEventListener(COOKIE_CONSENT_EVENT, syncPostHogWithConsent);
-  }, []);
+    syncConsent();
+    window.addEventListener(COOKIE_CONSENT_EVENT, syncConsent);
+    return () => window.removeEventListener(COOKIE_CONSENT_EVENT, syncConsent);
+  }, [pathname]);
 
   return <>{children}</>;
 }

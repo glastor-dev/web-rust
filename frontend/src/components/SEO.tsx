@@ -30,7 +30,7 @@ const ENTITY_GRAPH = {
       url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/icons/favicon-512x512.png`,
+        url: `${SITE_URL}/favicon/android-chrome-512x512.png`,
       },
       foundingDate: '2010',
       founder: { '@id': `${SITE_URL}/#founder` },

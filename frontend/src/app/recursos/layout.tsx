@@ -14,10 +14,16 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    type: 'website',
+    locale: 'es_ES',
+    siteName: 'Glastor',
     title: 'Glastor Labs — RFDs & Deep-Dives en Rust',
     description:
       'RFDs técnicos de ingeniería de sistemas, benchmarks reproducibles y arquitectura Rust en producción.',
     url: 'https://glastor.es/recursos',
+    images: [
+      { url: '/images/glastor-logo.webp', width: 1200, height: 630, alt: 'Glastor Labs RFDs' },
+    ],
   },
 };
 

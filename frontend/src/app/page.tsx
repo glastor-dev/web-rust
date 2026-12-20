@@ -19,10 +19,10 @@ const RustAuditOfferSection = dynamic(() =>
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Glastor | Ingeniería de Software en Rust & Creadores de @glastor-core',
+    absolute: 'Glastor | Consultoría Rust, Latencia p99 & Ahorro Cloud',
   },
   description:
-    'Consultora de ingeniería de software en Rust. Creadores del ecosistema open-source GLASTOR® Core: motores SIMD (hyper64), runtimes de sub-milisegundo y arquitecturas backend de misión crítica.',
+    'Consultora de ingeniería backend en Rust. Reducimos hasta un 76% tu factura cloud y eliminamos picos de latencia p99. Creadores de @glastor-core.',
   alternates: {
     canonical: 'https://glastor.es/',
     languages: {
@@ -32,10 +32,21 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Glastor | Ingeniería de Software en Rust & Ecosistema GLASTOR® Core',
+    type: 'website',
+    locale: 'es_ES',
+    title: 'Glastor | Consultoría Rust, Latencia p99 & Ahorro Cloud',
     description:
       'Arquitectura Dual-Core: Fundaciones open-source en Rust (@glastor-core) e ingeniería backend B2B de alto rendimiento.',
     url: 'https://glastor.es/',
+    siteName: 'Glastor',
+    images: [
+      {
+        url: '/images/glastor-logo.webp',
+        width: 1200,
+        height: 630,
+        alt: 'Glastor — Ingeniería de Software en Rust',
+      },
+    ],
   },
 };
 

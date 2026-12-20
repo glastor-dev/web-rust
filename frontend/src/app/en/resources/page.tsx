@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     absolute: 'Rust Systems Engineering RFDs & Benchmarks | Glastor',
   },
   description:
-    'Production Rust Request for Discussion (RFD) technical papers by Glastor: 165 µs LLM PII redaction, zero-downtime Strangler-Fig migrations, and 15 MB distroless Docker builds.',
+    'Production Rust RFD papers by Glastor: 165 µs LLM PII redaction, zero-downtime migrations, and 15 MB distroless Docker builds.',
   alternates: {
     canonical: 'https://glastor.es/en/resources',
     languages: {
@@ -20,16 +20,27 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
+    siteName: 'Glastor',
     url: 'https://glastor.es/en/resources',
     title: 'Rust Systems Engineering RFDs | Glastor',
     description:
       'Reproducible benchmarks and production architecture guides for Rust backends, AI privacy, and DevSecOps.',
+    images: [
+      { url: '/images/glastor-logo.webp', width: 1200, height: 630, alt: 'Glastor Rust RFDs' },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Rust Systems Engineering RFDs | Glastor',
+    description:
+      'Production Rust RFDs: 165 µs LLM PII redaction, zero-downtime migrations, and 15 MB distroless Docker.',
+    images: ['/images/glastor-logo.webp'],
   },
 };
 
 export default function EnglishResourcesPage() {
   return (
-    <main
+    <div
       lang="en"
       className="min-h-screen bg-[#050505] text-white pt-36 pb-24 px-6 md:px-12 selection:bg-brand selection:text-black"
     >
@@ -86,6 +97,6 @@ export default function EnglishResourcesPage() {
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

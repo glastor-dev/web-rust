@@ -286,6 +286,8 @@ export default function Arrepentimiento() {
                 <Turnstile
                   siteKey={turnstileSiteKey}
                   onSuccess={(token) => setTurnstileToken(token)}
+                  onExpire={() => setTurnstileToken(null)}
+                  onError={() => setTurnstileToken(null)}
                   options={{ theme: 'dark' }}
                 />
               </div>
