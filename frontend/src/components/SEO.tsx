@@ -48,7 +48,16 @@ const ENTITY_GRAPH = {
         postalCode: '1806',
         addressCountry: 'AR',
       },
-      areaServed: ['Europe', 'Latin America', 'United States'],
+      areaServed: [
+        { '@type': 'Country', name: 'Argentina' },
+        { '@type': 'Country', name: 'Spain' },
+        { '@type': 'Country', name: 'United States' },
+        { '@type': 'Country', name: 'Mexico' },
+        { '@type': 'Country', name: 'Chile' },
+        { '@type': 'Country', name: 'Colombia' },
+        { '@type': 'Country', name: 'Uruguay' },
+        { '@type': 'AdministrativeArea', name: 'European Union' },
+      ],
       knowsAbout: [
         'Rust Programming Language',
         'Systems Engineering',

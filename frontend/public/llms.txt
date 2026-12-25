@@ -10,6 +10,7 @@
 
 ## Sitio Web & Servicios
 - [Inicio (ES)](https://glastor.es/): Manifiesto del Fundador, benchmarks reproducibles, playground en vivo de `pii-veil`, Auditoría Rust de 5 días y ecosistema `@glastor-core`.
+- [Argentina (es-AR)](https://glastor.es/argentina): Consultoría backend en Rust desde Buenos Aires (horario ART), cotización en ARS/EUR, fintech de baja latencia y cumplimiento Ley 25.326 (DNI/CUIT/CUIL) con `pii-veil`.
 - [International Landing (EN)](https://glastor.es/en): English executive overview for Europe & US CTOs, live `pii-veil` sandbox, crates.io proof, and 5-Day Fixed-Price Rust Audit.
 - [Servicios B2B](https://glastor.es/servicios): Desarrollo backend en Rust (Tokio, Axum, gRPC), AI Privacy & MCP DLP, migraciones legacy sin downtime, calculadora de ROI y Auditoría Rust & Latencia en 5 Días (€2.500 precio fijo).
 - [Proyectos & Casos de Éxito](https://glastor.es/proyectos): Arquitectura Dual-Core con pruebas técnicas reproducibles, comandos verificables y playground interactivo `pii-veil`.
@@ -30,6 +31,7 @@
 
 ## RFDs y Deep-Dives Técnicos (/recursos · RSS)
 - [Feed RSS 2.0 / Atom de todos los RFDs](https://glastor.es/rss.xml)
+- [RFD-010: Ley 25.326 en Argentina: anonimizar DNI y CUIT/CUIL en LLMs en 165 µs con Rust](https://glastor.es/recursos/ley-25326-argentina-anonimizar-dni-cuit-llm-rust)
 - [RFD-009: Benchmarking reproducible de latencia p99 en backends críticos (metodología, harness y resultados)](https://glastor.es/recursos/benchmarking-reproducible-latencia-p99)
 - [RFD-008: Cómo reducir costes cloud (40–70%) en backends de alta carga migrando rutas críticas a Rust](https://glastor.es/recursos/reducir-costes-cloud-backend-rust)
 - [RFD-007: Anonimizador PII reversible en 165 µs para LLMs y MCP en Rust (pii-veil)](https://glastor.es/recursos/pii-veil-sub-millisecond-llm-anonymizer)
@@ -42,6 +44,8 @@
 
 ## English Engineering RFDs (/en/resources)
 - [English RFD Hub](https://glastor.es/en/resources)
+- [RFD-009 (EN): Reproducible p99 Latency Benchmarking for Critical Backends](https://glastor.es/en/resources/reproducible-p99-latency-benchmarking)
+- [RFD-008 (EN): How to Cut Cloud Compute Costs by 40–70% Moving Critical Hot-Paths to Rust](https://glastor.es/en/resources/cloud-cost-reduction-rust-backend)
 - [RFD-007 (EN): 165 µs Reversible PII Anonymizer for LLMs & MCP in Rust](https://glastor.es/en/resources/pii-veil-sub-millisecond-llm-anonymizer)
 - [RFD-006 (EN): Zero-Downtime Strangler-Fig Migration from Node.js / Python to Rust](https://glastor.es/en/resources/legacy-migration)
 - [RFD-002 (EN): 15 MB Distroless Rust Docker Images & Supply-Chain Hardening](https://glastor.es/en/resources/docker-optimization)

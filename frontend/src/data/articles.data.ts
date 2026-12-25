@@ -79,6 +79,142 @@ export interface TechArticle {
 
 export const TECH_ARTICLES: TechArticle[] = [
   {
+    id: 'ley-25326-argentina-anonimizar-dni-cuit-llm-rust',
+    rfdId: 'RFD-010',
+    title: 'Ley 25.326 en Argentina: cómo anonimizar DNI y CUIT/CUIL en LLMs en 165 µs con Rust',
+    subtitle:
+      'Guía práctica de privacidad de datos (PDPA Argentina) para fintechs, bancos y SaaS: redacción reversible de DNI, CUIT/CUIL con validación Mod-11 y restauración SSE en vivo con pii-veil.',
+    excerpt:
+      'Cómo cumplir la Ley 25.326 de Protección de Datos Personales al integrar OpenAI, Anthropic o Gemini en Argentina sin enviar DNI ni CUIT en texto plano ni sumar latencia perceptible.',
+    tech: 'rust',
+    pillar: 'optimizar',
+    readTime: '7 min',
+    date: '25 Dic, 2026',
+    isoDate: '2026-12-25',
+    toolchain: 'Rust 1.85+ · pii-veil · WASM · Ley 25.326',
+    author: {
+      name: 'Andrés Antonio Cardoso',
+      role: 'Founder & Principal Rust Systems Architect — GLASTOR®',
+    },
+    tags: ['#Ley-25326', '#Argentina', '#AI-Privacy', '#pii-veil'],
+    metrics: [
+      {
+        label: 'Latencia Redacción',
+        value: '165 µs',
+        detail: 'Prompt 1 KB con DNI + CUIT + Email',
+      },
+      { label: 'Falsos Positivos', value: '~0%', detail: 'Validador matemático Mod-11 nativo' },
+      { label: 'Huella RAM', value: '< 15 MB', detail: 'Sidecar Rust o WebAssembly local' },
+    ],
+    sections: [
+      {
+        id: 'riesgo-ley-25326-llms',
+        heading: '1. El riesgo legal y técnico al usar LLMs externos desde Argentina',
+        paragraphs: [
+          'En Argentina, la Ley 25.326 de Protección de Datos Personales (supervisada por la AAIP) y las disposiciones del BCRA para entidades financieras restringen la transferencia internacional de datos personales y financieros sin garantías adecuadas.',
+          'Cuando un asistente de soporte, copilot interno o pipeline RAG envía prompts con DNI, CUIT/CUIL, correos o números de tarjeta directo a APIs externas (OpenAI, Anthropic, Gemini), se produce una transferencia internacional de PII sin anonimización previa. Las regex ingenuas fallan: bloquean códigos postales o IDs internos por falsos positivos y rompen el streaming de respuesta.',
+        ],
+        callout: {
+          type: 'architecture',
+          title: 'Por qué los validadores matemáticos importan en Argentina',
+          body: 'Un CUIT/CUIL argentino (XX-XXXXXXXX-X) tiene un dígito verificador calculado por Módulo 11. pii-veil valida matemáticamente cada candidato antes de anonimizarlo, evitando redactar números de orden, teléfonos o montos por error.',
+        },
+      },
+      {
+        id: 'comparativa-dlp-argentina',
+        heading: '2. Comparativa de enfoques para cumplimiento Ley 25.326 en producción',
+        paragraphs: [
+          'Comparamos las 3 alternativas reales que evalúan los CTOs y CISOs en Argentina para proteger prompts hacia LLMs:',
+        ],
+        table: {
+          caption:
+            'Comparativa DLP para LLMs con identificadores argentinos (DNI / CUIT / CUIL / Tarjetas)',
+          headers: [
+            'Solución',
+            'Latencia 1 KB',
+            'Soporte CUIT Mod-11',
+            'Restauración SSE',
+            'Coste API externa',
+          ],
+          rows: [
+            [
+              'pii-veil (Rust / WASM — @glastor-core)',
+              '165 µs',
+              'Nativo (Mod-11)',
+              'Sí (69.6 µs)',
+              '$0 USD (local)',
+            ],
+            [
+              'Microsoft Presidio (Python + spaCy)',
+              '~35,000 µs',
+              'Regla custom regex',
+              'No nativo',
+              '$0 (450 MB RAM)',
+            ],
+            [
+              'Cloud DLP (AWS Comprehend / GCP)',
+              '80,000–250,000 µs',
+              'Limitado',
+              'No',
+              '> $100 / 1M req',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'ejemplo-rust-cuit-dni',
+        heading: '3. Integración reversible en tu gateway Rust (o WASM en Node/Edge)',
+        paragraphs: [
+          'Podés probar pii-veil directamente en el navegador sin enviar datos a ningún servidor en pii-veil.glastor.es, o integrarlo como crate Rust en tu proxy LLM/MCP en menos de 20 líneas:',
+        ],
+        code: {
+          filename: 'src/middleware/ley25326_dlp.rs',
+          language: 'rust',
+          caption:
+            'Anonimización reversible de CUIT/CUIL, DNI y email antes de llamar al proveedor LLM',
+          code: `use pii_veil_core::{PiiVeil, SessionVault};
+
+pub fn redact_prompt_ar(raw_prompt: &str) -> (String, SessionVault) {
+    let veil = PiiVeil::default();
+    // Detecta y valida CUIT/CUIL (Mod-11), DNI, emails, tarjetas e IBAN en ~165 µs
+    let (sanitized, vault) = veil.redact(raw_prompt);
+    // Ejemplo: "Cliente CUIT [CUIT_1] con email [EMAIL_1] solicita resumen"
+    (sanitized, vault)
+}
+
+// Al recibir chunks SSE del LLM, StreamingRestorer recompone [CUIT_1] en 69.6 µs
+// sin exponer nunca el dato original fuera de tu infraestructura en Argentina.`,
+        },
+      },
+    ],
+    references: [
+      {
+        label: 'pii-veil.glastor.es (Demo interactiva 100% WebAssembly)',
+        href: 'https://pii-veil.glastor.es',
+        detail:
+          'Probá la redacción local de CUIT/CUIL, DNI, tarjetas y secretos sin salir de tu navegador.',
+      },
+      {
+        label: 'github.com/glastor-core/pii-veil · crates.io/crates/pii-veil',
+        href: 'https://github.com/glastor-core/pii-veil',
+        detail:
+          'Código fuente abierto, benchmarks Criterion reproducibles y GitHub Action verificada.',
+      },
+      {
+        label: 'GLASTOR® Argentina — Consultoría Rust & Ley 25.326',
+        href: 'https://glastor.es/argentina',
+        detail:
+          'Servicios de ingeniería Rust desde Buenos Aires (horario ART, cotización ARS/EUR).',
+      },
+    ],
+    checklist: [
+      'Interceptar prompts en un gateway propio antes de cualquier llamada a OpenAI, Anthropic o Gemini.',
+      'Validar CUIT/CUIL mediante checksum Mod-11 para evitar falsos positivos en tickets o montos.',
+      'Mantener el SessionVault efímero en memoria (RAM) con TTL corto y sin persistir PII en logs.',
+      'Usar restauración en streaming SSE para no degradar el Time-To-First-Token (TTFT) percibido.',
+    ],
+  },
+  {
     id: 'benchmarking-reproducible-latencia-p99',
     rfdId: 'RFD-009',
     title:

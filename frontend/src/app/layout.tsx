@@ -33,6 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'es_ES',
+    alternateLocale: ['es_AR', 'en_US'],
     url: 'https://glastor.es',
     title: 'Glastor | Agencia de Ingeniería de Software en Rust',
     description:

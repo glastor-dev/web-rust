@@ -47,13 +47,11 @@ export async function generateMetadata({ params }: EnglishArticlePageProps): Pro
       siteName: 'Glastor',
       publishedTime: article.isoDate,
       url: `https://glastor.es/en/resources/${article.id}`,
-      images: [{ url: '/images/glastor-logo.webp', width: 1200, height: 630, alt: article.title }],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${article.rfdId}: ${article.title}`,
       description: article.subtitle,
-      images: ['/images/glastor-logo.webp'],
     },
   };
 }
@@ -223,6 +221,55 @@ export default async function EnglishArticleDetailPage({ params }: EnglishArticl
                 </div>
               )}
 
+              {section.table && (
+                <div className="my-6 border border-white/10 bg-[#090909] overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <caption className="px-5 py-3 text-left font-mono text-[11px] uppercase tracking-widest text-brand border-b border-white/10 bg-[#0a0a0a]">
+                      {section.table.caption}
+                    </caption>
+                    <thead>
+                      <tr className="border-b border-white/10 bg-white/[0.02]">
+                        {section.table.headers.map((header) => (
+                          <th
+                            key={header}
+                            scope="col"
+                            className="px-4 py-3 font-mono text-[11px] uppercase tracking-widest text-zinc-300 font-semibold whitespace-nowrap"
+                          >
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/10 text-xs sm:text-sm font-mono">
+                      {section.table.rows.map((row, rowIdx) => (
+                        <tr
+                          key={`${section.id}-row-${rowIdx}`}
+                          className="hover:bg-white/[0.02] transition-colors"
+                        >
+                          {row.map((cell, cellIdx) => (
+                            <td
+                              key={`${section.id}-cell-${rowIdx}-${cellIdx}`}
+                              className={`px-4 py-3 ${
+                                cellIdx === 0
+                                  ? 'text-white font-semibold'
+                                  : cell.includes('Rust') ||
+                                      cell.includes('µs') ||
+                                      cell.includes('−') ||
+                                      cell.startsWith('-')
+                                    ? 'text-brand'
+                                    : 'text-zinc-300'
+                              }`}
+                            >
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
               {section.code && (
                 <CodeBlockCard
                   filename={section.code.filename}
@@ -234,6 +281,46 @@ export default async function EnglishArticleDetailPage({ params }: EnglishArticl
             </section>
           ))}
         </div>
+
+        {article.references && article.references.length > 0 && (
+          <section
+            aria-label="Verifiable repositories and benchmarks"
+            className="mt-14 border border-white/10 bg-[#0a0a0a] p-6 sm:p-8"
+          >
+            <span className="text-[10px] font-mono uppercase tracking-widest text-brand block mb-2">
+              // VERIFIABLE EVIDENCE (@GLASTOR-CORE)
+            </span>
+            <h2 className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight mb-5">
+              Open-Source Repositories & Reproducible Benchmarks
+            </h2>
+            <ul className="space-y-3">
+              {article.references.map((ref) => (
+                <li
+                  key={ref.href}
+                  className="border border-white/10 bg-[#050505] p-4 hover:border-brand/40 transition-colors"
+                >
+                  <a
+                    href={ref.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-start justify-between gap-4"
+                  >
+                    <div>
+                      <div className="font-mono text-xs sm:text-sm font-bold text-brand group-hover:underline">
+                        {ref.label}
+                      </div>
+                      <p className="text-xs sm:text-sm text-zinc-400 mt-1">{ref.detail}</p>
+                    </div>
+                    <ArrowUpRight
+                      className="w-4 h-4 text-zinc-400 group-hover:text-brand shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Production Checklist */}
         <section className="mt-14 border border-brand/30 bg-[#080808] p-6 sm:p-8">

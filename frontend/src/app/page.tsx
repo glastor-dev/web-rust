@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     canonical: 'https://glastor.es/',
     languages: {
       es: 'https://glastor.es/',
+      'es-AR': 'https://glastor.es/argentina',
       en: 'https://glastor.es/en',
       'x-default': 'https://glastor.es/',
     },
@@ -34,19 +35,12 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'es_ES',
+    alternateLocale: ['es_AR', 'en_US'],
     title: 'Glastor | Consultoría Rust, Latencia p99 & Ahorro Cloud',
     description:
-      'Arquitectura Dual-Core: Fundaciones open-source en Rust (@glastor-core) e ingeniería backend B2B de alto rendimiento.',
+      'Reducimos hasta un 76% tu factura cloud y eliminamos picos de latencia p99. Ingeniería backend en Rust y ecosistema @glastor-core.',
     url: 'https://glastor.es/',
     siteName: 'Glastor',
-    images: [
-      {
-        url: '/images/glastor-logo.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Glastor — Ingeniería de Software en Rust',
-      },
-    ],
   },
 };
 

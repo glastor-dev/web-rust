@@ -38,25 +38,25 @@ export default function HeroSection() {
           </h1>
 
           <p className="mt-6 text-xl text-zinc-300 max-w-xl font-sans leading-relaxed">
-            Ingeniería en Rust y creadores de{' '}
-            <strong className="text-white font-bold">@glastor-core</strong>. Arquitectura Dual-Core:
-            motores SIMD de latencia submilisegundo, ejecución determinista y sistemas backend de
-            misión crítica para empresas.
+            Reducimos entre un <strong className="text-white font-bold">45% y 76%</strong> tu
+            factura cloud (AWS/GCP), eliminamos picos de latencia p99 y blindamos tus LLMs con{' '}
+            <strong className="text-white font-bold">@glastor-core</strong>. Ingeniería backend en
+            Rust liderada directo por el fundador.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link
-              href="/arquitectura"
+            <a
+              href="#auditoria-5-dias"
               className="group inline-flex items-center justify-center gap-3 px-8 py-4 text-sm font-bold uppercase tracking-widest bg-brand text-black hover:bg-white transition-colors duration-300"
             >
-              Cotizar ahora
+              Auditoría en 5 días
               <ArrowRight01Icon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
+            </a>
             <Link
-              href="/proyectos"
+              href="/arquitectura"
               className="inline-flex items-center justify-center px-8 py-4 text-sm font-bold uppercase tracking-widest bg-transparent border border-white/20 text-white hover:border-brand hover:text-brand hover:shadow-[0_0_20px_rgba(0,255,102,0.2)] hover:bg-brand/5 backdrop-blur-sm transition-all duration-300"
             >
-              Ver proyectos
+              Calcular ahorro / Cotizar
             </Link>
           </div>
 

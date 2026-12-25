@@ -8,6 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const routes = [
     { route: '/', priority: 1.0, changeFrequency: 'weekly' as const },
+    { route: '/argentina', priority: 0.95, changeFrequency: 'weekly' as const },
     { route: '/en', priority: 0.95, changeFrequency: 'weekly' as const },
     { route: '/servicios', priority: 0.9, changeFrequency: 'weekly' as const },
     { route: '/proyectos', priority: 0.9, changeFrequency: 'weekly' as const },
@@ -20,8 +21,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = routes.map(
     ({ route, priority, changeFrequency }) => {
       const alternates =
-        route === '/' || route === '/en'
-          ? { languages: { es: `${baseUrl}/`, en: `${baseUrl}/en`, 'x-default': `${baseUrl}/` } }
+        route === '/' || route === '/argentina' || route === '/en'
+          ? {
+              languages: {
+                es: `${baseUrl}/`,
+                'es-AR': `${baseUrl}/argentina`,
+                en: `${baseUrl}/en`,
+                'x-default': `${baseUrl}/`,
+              },
+            }
           : route === '/recursos' || route === '/en/resources'
             ? {
                 languages: {

@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     canonical: 'https://glastor.es/en',
     languages: {
       es: 'https://glastor.es/',
+      'es-AR': 'https://glastor.es/argentina',
       en: 'https://glastor.es/en',
       'x-default': 'https://glastor.es/',
     },

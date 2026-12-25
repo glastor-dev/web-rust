@@ -7,6 +7,7 @@ const NAVIGATION_LINKS = [
   { label: 'Proyectos', href: '/proyectos' },
   { label: 'Nosotros', href: '/nosotros' },
   { label: 'Configurador B2B', href: '/arquitectura' },
+  { label: 'Argentina (AR)', href: '/argentina' },
   { label: 'English (EN)', href: '/en' },
 ];
 
