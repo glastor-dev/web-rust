@@ -14,6 +14,7 @@
 - [International Landing (EN)](https://glastor.es/en): English executive overview for Europe & US CTOs, live `pii-veil` sandbox, crates.io proof, and 5-Day Fixed-Price Rust Audit.
 - [Servicios B2B](https://glastor.es/servicios): Desarrollo backend en Rust (Tokio, Axum, gRPC), AI Privacy & MCP DLP, migraciones legacy sin downtime, calculadora de ROI y Auditoría Rust & Latencia en 5 Días (€2.500 precio fijo).
 - [Proyectos & Casos de Éxito](https://glastor.es/proyectos): Arquitectura Dual-Core con pruebas técnicas reproducibles, comandos verificables y playground interactivo `pii-veil`.
+- [Open Source (@glastor-core)](https://glastor.es/open-source): Catálogo oficial de crates en Rust (`pii-veil`, `hyper64`, `byte-gauge`, `specter-cli`, `glastor-aria-core`), 5 GitHub Marketplace Verified Actions y modelo Dual-Core.
 - [Configurador de Arquitectura B2B](https://glastor.es/arquitectura): Estimador interactivo en EUR y ARS (Euro Oficial venta) con exportación a PDF (SOW).
 - [Nosotros](https://glastor.es/nosotros): Liderazgo técnico directo del fundador (Andrés A. Cardoso — sin intermediarios ni delegación a juniors) y trayectoria desde 2010.
 - [Portal Legal](https://glastor.es/legales): Privacidad, condiciones B2B y marco RGPD.

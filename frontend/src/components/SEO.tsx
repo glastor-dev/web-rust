@@ -95,6 +95,7 @@ const ENTITY_GRAPH = {
         'https://www.youtube.com/@glastor-es',
         'https://wa.me/5491132578591',
         'https://www.instagram.com/glastorgroup/',
+        'https://clutch.co/profile/glastor',
       ],
     },
     {

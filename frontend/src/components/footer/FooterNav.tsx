@@ -12,6 +12,7 @@ const NAVIGATION_LINKS = [
 ];
 
 const RESOURCE_LINKS = [
+  { label: 'Glastor Open Source (/open-source)', href: '/open-source' },
   {
     label: 'Organización @glastor-core (OSS)',
     href: 'https://github.com/glastor-core',
