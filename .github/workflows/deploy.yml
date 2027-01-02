@@ -171,3 +171,11 @@ jobs:
               docker compose build frontend
               docker compose up -d frontend backend
             fi
+
+            # Limpiar imágenes huérfanas y caché vieja para evitar disco lleno en el Droplet
+            docker image prune -f
+            docker builder prune -f --filter "until=168h" || true
+
+            # Verificación inmediata de salud local tras el despliegue
+            sleep 3
+            curl -fsS http://127.0.0.1:80/api/health > /dev/null
